@@ -728,9 +728,9 @@ const P = [
   { id:'piktwo', name:'PIK Two', cat:'Residential', state:'idea', status:'Conceptual', role:'Design & Build',
     desc:'The house is articulated through layers of panels that sheath the interior spaces, bringing vitality to the architecture, while the color palette is curated to convey a subtle masculine character.',
     imgs:['PIK two/2.jpg','PIK two/3.jpg','PIK two/5.jpg'] },
-  { id:'bekasiboarding', name:'Bekasi Boarding', cat:'Housing', state:'build', status:'Ongoing construction', role:'Design & Build',
-    desc:'A boarding house set within a green and tranquil setting, conceived as a gentle place to rest. Soft white tones shape the architecture, creating a light, clean, and bright atmosphere that feels calm and welcoming, allowing the building to sit quietly within its natural surroundings.',
-    imgs:['Bekasi Boarding/1.jpg'] },
+  { id:'bekasiboarding', name:'Living in a Cloud', cat:'Housing', state:'build', status:'Ongoing construction', role:'Design & Build',
+    desc:'A boarding house in Bekasi, where the ground soaks up the sun all day. So the rooms leave the ground: the building starts as a simple box, then lifts off and hovers above the site, leaving a shaded, cooler space underneath. The box splits in two, bringing daylight into the middle and giving the breeze a path straight through. Then it softens. Rounded bays push out from the walls, so the rooms behind them gain a soft nook that feels different from an ordinary box room, while warm light frames every window. A cloud you can live in.',
+    imgs:['Bekasi Boarding/1.jpg', 'Bekasi Boarding/2.mp4', 'Bekasi Boarding/3.jpg', 'Bekasi Boarding/4.jpg'] },
   { id:'wangsa', name:'The Wangsa', cat:'Masterplanning', state:'build', status:'Ongoing construction', role:'Design', area:'2.6 ha',
     desc:'A gated housing cluster in Singkawang, where rows of two-storey homes face quiet internal streets, set apart from the main road by a perimeter wall. Pitched roofs and a restrained palette give the neighbourhood a calm and unified character, while a shared pool at the corner offers residents a place to gather.',
     imgs:['The Wangsa/1.jpg'] },
@@ -783,8 +783,8 @@ const ICONS = {
   bednco: '<rect x="14" y="4" width="24" height="9"/><rect x="8" y="16" width="26" height="9"/><path d="M6 28h36v14h-5v-5a4 4 0 0 0-8 0v5h-3v-5a4 4 0 0 0-8 0v5h-3v-5a4 4 0 0 0-8 0v5H6z"/>',
   // layers of panels sheathing the rooms
   piktwo: '<g fill="none" stroke="currentColor" stroke-width="3"><path d="M6.5 42V6.5H36"/><path d="M13.5 42V13.5H42"/></g><rect x="20" y="20" width="22" height="22"/>',
-  // white block with window frames pushed out
-  bekasiboarding: '<rect x="14" y="6" width="28" height="36"/><g fill="#fff" stroke="currentColor" stroke-width="3"><rect x="6.5" y="11.5" width="15" height="10"/><rect x="6.5" y="26.5" width="15" height="10"/></g>',
+  // a cloud you can live in: box split in two, soft rounded bays, hovering above the ground
+  bekasiboarding: '<path d="M9 6h13v26H9zM26 6h13v26H26z"/><path d="M9 11H7a4 4 0 0 0-4 4v3a4 4 0 0 0 4 4h2zM39 17h2a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4h-2z"/><path d="M14 36h2.5v6H14zM22.75 36h2.5v6h-2.5zM31.5 36h2.5v6h-2.5z"/>',
   // rows of homes inside a perimeter wall, pool in the corner
   wangsa: '<rect x="4.5" y="4.5" width="39" height="39" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 10h5v6h-5zM17 10h5v6h-5zM24 10h5v6h-5zM31 10h5v6h-5zM10 21h5v6h-5zM17 21h5v6h-5zM24 21h5v6h-5zM31 21h5v6h-5zM10 32h5v6h-5zM17 32h5v6h-5zM24 32h5v6h-5z"/><rect x="31.5" y="32.5" width="7" height="6" fill="none" stroke="currentColor" stroke-width="2"/>',
   // three families, one roof
@@ -804,7 +804,7 @@ const ICONS = {
 const icon = (id, cls = 'pi') => ICONS[id]
   ? `<svg class="${cls}" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${ICONS[id]}</svg>`
   : ''
-const IMG_V = 'wm15'   // bump when the photos are regenerated, so browsers fetch the new files
+const IMG_V = 'wm18'   // bump when the photos are regenerated, so browsers fetch the new files
 const src = (p, w) => encodeURI(DIR + (w ? '_' + w + '/' : '') + p) + '?v=' + IMG_V
 const card = p => src(p, 'card')   // 4:3 crop with its own corner mark
 const srcset = p => src(p, 700) + ' 700w, ' + src(p, 1200) + ' 1200w, ' + src(p) + ' 1920w'
@@ -874,7 +874,7 @@ grid.querySelectorAll('.card-img').forEach(ci => {
     const i = at(); dots.forEach((d, k) => d.classList.toggle('on', k === i))
     ci.classList.toggle('on-vid', !!items[i] && items[i].tagName === 'VIDEO')
     items.forEach((el, k) => { if (el.tagName !== 'VIDEO') return
-      if (k === i) { arm(el); el.play().catch(() => {}); ci.classList.toggle('vid-wait', el.readyState < 3) } else el.pause() })
+      if (k === i) { arm(el); if (el.readyState > 0) el.currentTime = 0; el.play().catch(() => {}); ci.classList.toggle('vid-wait', el.readyState < 3) } else el.pause() })
     if (!items[i] || items[i].tagName !== 'VIDEO') ci.classList.remove('vid-wait')
   }
   g.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true })
