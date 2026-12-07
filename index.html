@@ -29,6 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+  <script>(function(){var l="en";try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="id"||q==="zh")localStorage.setItem("bae-lang",q);l=q||localStorage.getItem("bae-lang")||"en"}catch(e){}if(l!=="id"&&l!=="zh")l="en";window.BAE_LANG=l;var h=document.documentElement;h.lang=l==="zh"?"zh-Hans":l;if(l!=="en")h.classList.add("i18n-wait")})()</script>
   <style>
     :root {
       --bg: #FFFFFF;
@@ -440,6 +441,26 @@
       .hero { height: calc(80svh - var(--nav-h)); }
       .hero::after { background: linear-gradient(180deg, rgba(0,0,0,.05) 20%, rgba(0,0,0,.72) 78%); }
     }
+    /* ── language switch (EN / ID / 中文) ── */
+    .lang { display: flex; align-items: center; gap: 2px; }
+    .lang button { font-size: .8rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); padding: 8px 7px; transition: color .2s; }
+    .lang button:hover, .lang button.on { color: var(--ink); }
+    .lang button.on { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+    .nav-lang { display: none; }
+    @media (min-width: 1001px) and (max-width: 1200px) { .nav-menu { gap: 24px; } }
+    @media (max-width: 640px) {
+      .lang-top { display: none; }
+      .nav-lang { display: flex; gap: 8px; padding-top: 10px; }
+      .nav-lang button { font-size: .95rem; padding: 10px 14px 10px 0; }
+    }
+    html.i18n-wait body { visibility: hidden; }
+    /* Chinese: system CJK fonts, no negative tracking, line length counted in characters */
+    html[lang="zh-Hans"] { --sans: 'Inter Tight', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+    html[lang="zh-Hans"] :is(.pg-h, .cta-h, .hero h1, .eco-h, .pm-name, .sv-h, .intro-t, .h2) { letter-spacing: 0; line-height: 1.25; }
+    html[lang="zh-Hans"] .pg-h { max-width: 14em; }
+    html[lang="zh-Hans"] .hero h1 { max-width: 12em; }
+    html[lang="zh-Hans"] .cta-h { max-width: 12em; }
+    html[lang="zh-Hans"] .eco-h { max-width: 20em; }
   </style>
 </head>
 <body>
@@ -452,14 +473,16 @@
       <span>BAE<small>PT. Bangun Asa Eksplorasi</small></span>
     </a>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="#works">Works</a></li>
-      <li><a href="#index">Index</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#works" data-i18n="nav.works">Works</a></li>
+      <li><a href="#index" data-i18n="nav.index">Index</a></li>
+      <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li><a href="#services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      <li class="nav-lang lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="id">ID</button><button data-lang="zh">中文</button></li>
     </ul>
     <div class="nav-right">
-      <a class="btn btn-dark" href="https://wa.me/6287880345945?text=Hi%20BAE%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener">Start a project</a>
+      <div class="lang lang-top" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="id">ID</button><button data-lang="zh">中文</button></div>
+      <a class="btn btn-dark" href="https://wa.me/6287880345945?text=Hi%20BAE%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener" data-i18n="cta.start">Start a project</a>
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -472,24 +495,24 @@
     <div id="heroImgs"></div>
     <div class="wrap hero-in">
       <div>
-        <p class="label">Architecture &middot; Interior &middot; Planning &middot; Construction &middot; Indonesia</p>
-        <h1>Building ideas into reality.</h1>
+        <p class="label" data-i18n="hero.label">Architecture &middot; Interior &middot; Planning &middot; Construction &middot; Indonesia</p>
+        <h1 data-i18n="hero.h1">Building ideas into reality.</h1>
       </div>
-      <div><button class="hero-cap" id="heroCap"><span id="heroName"></span> &middot; View project
+      <div><button class="hero-cap" id="heroCap"><span id="heroName"></span><span data-i18n="hero.view">&middot; View project</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></button><p class="hero-copy">&copy; PT. Bangun Asa Eksplorasi</p></div>
     </div>
   </div>
   <div class="eco-strip">
     <div class="wrap">
-      <div class="es-lead"><img class="es-eco" src="ekosistem-logo.png" alt="The BAE Ecosystem logo"><div><b>The BAE Ecosystem</b></div></div>
-      <a class="es-dv" href="https://instagram.com/andretecture" target="_blank" rel="noopener"><img src="andretecture-logo.png" alt="ANDRETECTURE logo"><div><div class="es-n">ANDRETECTURE</div><div class="es-r">Design studio<span class="es-more"> &middot; Architecture, Interior, Master Planning</span></div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a class="es-dv" href="https://instagram.com/baeconstruction___" target="_blank" rel="noopener"><span class="es-box"><img class="es-wide" src="bae-construction-logo.png" alt="BAE Construction logo"></span><div><div class="es-n">BAE CONSTRUCTION</div><div class="es-r">Construction<span class="es-more"> division &middot; Build only, Design &amp; Build</span></div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <div class="es-lead"><img class="es-eco" src="ekosistem-logo.png" alt="The BAE Ecosystem logo"><div><b data-i18n="eco.name">The BAE Ecosystem</b></div></div>
+      <a class="es-dv" href="https://instagram.com/andretecture" target="_blank" rel="noopener"><img src="andretecture-logo.png" alt="ANDRETECTURE logo"><div><div class="es-n">ANDRETECTURE</div><div class="es-r" data-i18n="es.design">Design studio<span class="es-more"> &middot; Architecture, Interior, Master Planning</span></div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="es-dv" href="https://instagram.com/baeconstruction___" target="_blank" rel="noopener"><span class="es-box"><img class="es-wide" src="bae-construction-logo.png" alt="BAE Construction logo"></span><div><div class="es-n">BAE CONSTRUCTION</div><div class="es-r" data-i18n="es.build">Construction<span class="es-more"> division &middot; Build only, Design &amp; Build</span></div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <h2 class="pg-h">Selected works</h2>
+        <h2 class="pg-h" data-i18n="works.h">Selected works</h2>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     </div>
@@ -503,17 +526,17 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <h2 class="pg-h">Index</h2>
+        <h2 class="pg-h" data-i18n="nav.index">Index</h2>
       </div>
       <p class="ix-count" id="ixCount"></p>
     </div>
     <div class="ix" role="table" aria-label="All projects">
       <div class="ix-h" role="row" id="ixHead">
         <button data-k="no" role="columnheader">No. <i></i></button>
-        <button data-k="name" role="columnheader">Project <i></i></button>
-        <button data-k="cat" class="ix-ca" role="columnheader">Category <i></i></button>
-        <button data-k="role" class="ix-sc" role="columnheader">Scope <i></i></button>
-        <button data-k="state" role="columnheader">Status <i></i></button>
+        <button data-k="name" role="columnheader" data-i18n="ix.project">Project <i></i></button>
+        <button data-k="cat" class="ix-ca" role="columnheader" data-i18n="ix.cat">Category <i></i></button>
+        <button data-k="role" class="ix-sc" role="columnheader" data-i18n="ix.scope">Scope <i></i></button>
+        <button data-k="state" role="columnheader" data-i18n="ix.status">Status <i></i></button>
         <span></span>
       </div>
       <div id="ixList"></div>
@@ -523,43 +546,43 @@
 
 <section id="about" class="view sec">
   <div class="wrap">
-    <p class="label">About BAE</p>
-    <h1 class="pg-h">One team, from the first sketch to the final handover.</h1>
+    <p class="label" data-i18n="about.label">About BAE</p>
+    <h1 class="pg-h" data-i18n="about.h">One team, from the first sketch to the final handover.</h1>
     <div class="intro">
-      <p class="intro-t"><b>PT. Bangun Asa Eksplorasi</b> is a Design and Build company established in 2025. <span>Two core divisions, Design and Construction, work in close collaboration to deliver seamless, fully integrated projects.</span></p>
+      <p class="intro-t" data-i18n="about.intro"><b>PT. Bangun Asa Eksplorasi</b> is a Design and Build company established in 2025. <span>Two core divisions, Design and Construction, work in close collaboration to deliver seamless, fully integrated projects.</span></p>
       <figure class="about-img">
         <img id="aboutImg" alt="Bekasi House, design and build project by BAE" loading="lazy">
-        <figcaption>Bekasi House &middot; Design &amp; Build</figcaption>
+        <figcaption data-i18n="about.cap">Bekasi House &middot; Design &amp; Build</figcaption>
       </figure>
     </div>
 
     <div class="about" style="margin-top:clamp(64px,8vw,112px)">
       <div class="lead">
-        <p>BAE brings designers and builders to the same table. We draw it, then we build it, so what is decided on paper is carried through on site.</p>
-        <p>Our name carries what we stand for.</p>
+        <p data-i18n="about.p1">BAE brings designers and builders to the same table. We draw it, then we build it, so what is decided on paper is carried through on site.</p>
+        <p data-i18n="about.p2">Our name carries what we stand for.</p>
       </div>
       <div class="name-list">
-        <div class="nl"><div class="nl-w">Bangun<small>to build</small></div><p>Our commitment to actively shaping and building every project with purpose and care.</p></div>
-        <div class="nl"><div class="nl-w">Asa<small>hope</small></div><p>Our dedication to turning each client's vision into reality through thoughtful design and precise execution.</p></div>
-        <div class="nl"><div class="nl-w">Eksplorasi<small>exploration</small></div><p>Our drive to keep learning, innovating, and improving, always looking for better ways to create meaningful, lasting spaces.</p></div>
+        <div class="nl"><div class="nl-w">Bangun<small data-i18n="nl.bangun.w">to build</small></div><p data-i18n="nl.bangun">Our commitment to actively shaping and building every project with purpose and care.</p></div>
+        <div class="nl"><div class="nl-w">Asa<small data-i18n="nl.asa.w">hope</small></div><p data-i18n="nl.asa">Our dedication to turning each client's vision into reality through thoughtful design and precise execution.</p></div>
+        <div class="nl"><div class="nl-w">Eksplorasi<small data-i18n="nl.eks.w">exploration</small></div><p data-i18n="nl.eks">Our drive to keep learning, innovating, and improving, always looking for better ways to create meaningful, lasting spaces.</p></div>
       </div>
     </div>
 
     <div class="eco">
-      <p class="label">The BAE Ecosystem</p>
-      <h2 class="eco-h">One group, several studios. <span>Each with its own craft, all under BAE.</span></h2>
+      <p class="label" data-i18n="eco.name">The BAE Ecosystem</p>
+      <h2 class="eco-h" data-i18n="eco.h">One group, several studios. <span>Each with its own craft, all under BAE.</span></h2>
       <div class="eco-grid">
         <article class="dv">
-          <div class="dv-top"><img class="dv-logo" src="andretecture-logo.png" alt="ANDRETECTURE logo"><div><div class="dv-name">ANDRETECTURE</div><div class="dv-kind">Design studio</div></div></div>
-          <p class="dv-line">Architecture that belongs to the people who inhabit it.</p>
-          <div class="dv-tag">Architecture &middot; Interior &middot; Master Planning</div>
-          <div class="dv-meta"><span>Indonesia</span><a href="https://instagram.com/andretecture" target="_blank" rel="noopener">@andretecture</a></div>
+          <div class="dv-top"><img class="dv-logo" src="andretecture-logo.png" alt="ANDRETECTURE logo"><div><div class="dv-name">ANDRETECTURE</div><div class="dv-kind" data-i18n="dv1.kind">Design studio</div></div></div>
+          <p class="dv-line" data-i18n="dv1.line">Architecture that belongs to the people who inhabit it.</p>
+          <div class="dv-tag" data-i18n="dv1.tag">Architecture &middot; Interior &middot; Master Planning</div>
+          <div class="dv-meta"><span data-i18n="indonesia">Indonesia</span><a href="https://instagram.com/andretecture" target="_blank" rel="noopener">@andretecture</a></div>
         </article>
         <article class="dv">
-          <div class="dv-top"><span class="es-box"><img class="es-wide" src="bae-construction-logo.png" alt="BAE Construction logo"></span><div><div class="dv-name">BAE CONSTRUCTION</div><div class="dv-kind">Construction division</div></div></div>
-          <p class="dv-line">Building with care, from the ground up.</p>
-          <div class="dv-tag">Construction</div>
-          <div class="dv-meta"><span>Indonesia</span><a href="https://instagram.com/baeconstruction___" target="_blank" rel="noopener">@baeconstruction___</a></div>
+          <div class="dv-top"><span class="es-box"><img class="es-wide" src="bae-construction-logo.png" alt="BAE Construction logo"></span><div><div class="dv-name">BAE CONSTRUCTION</div><div class="dv-kind" data-i18n="dv2.kind">Construction division</div></div></div>
+          <p class="dv-line" data-i18n="dv2.line">Building with care, from the ground up.</p>
+          <div class="dv-tag" data-i18n="construction">Construction</div>
+          <div class="dv-meta"><span data-i18n="indonesia">Indonesia</span><a href="https://instagram.com/baeconstruction___" target="_blank" rel="noopener">@baeconstruction___</a></div>
         </article>
       </div>
     </div>
@@ -567,18 +590,18 @@
       <article class="fd">
         <div>
           <div class="fd-name">Andreas Christian</div>
-          <div class="fd-role">Registered Architect &middot; Member of IAI (Ikatan Arsitek Indonesia) &middot; Co-founder</div>
+          <div class="fd-role" data-i18n="fd1.role">Registered Architect &middot; Member of IAI (Ikatan Arsitek Indonesia) &middot; Co-founder</div>
         </div>
-        <p class="fd-bio">A graduate of architecture who went on to complete his professional licensure, Andreas spent years at a design consultancy before co-founding BAE. His practice is built on the conviction that architecture should not be imposed. It should belong to those who inhabit it.</p>
-        <blockquote class="fd-q">"A building should never feel like a beautiful alien. It should know its people, fulfilling their dreams through every detail, and leaving a quiet, lasting impact on every living being around it."</blockquote>
+        <p class="fd-bio" data-i18n="fd1.bio">A graduate of architecture who went on to complete his professional licensure, Andreas spent years at a design consultancy before co-founding BAE. His practice is built on the conviction that architecture should not be imposed. It should belong to those who inhabit it.</p>
+        <blockquote class="fd-q" data-i18n="fd1.q">"A building should never feel like a beautiful alien. It should know its people, fulfilling their dreams through every detail, and leaving a quiet, lasting impact on every living being around it."</blockquote>
       </article>
       <article class="fd">
         <div>
           <div class="fd-name">Elang Herlambang</div>
-          <div class="fd-role">Civil Engineer &middot; MSc. Sustainability Construction &middot; Co-founder</div>
+          <div class="fd-role" data-i18n="fd2.role">Civil Engineer &middot; MSc. Sustainability Construction &middot; Co-founder</div>
         </div>
-        <p class="fd-bio">Holding a degree in civil engineering and a master's from the University of Bristol in Sustainability Construction, Elang brings years of industry experience to BAE. He co-founded the company with a clear mission: to make the construction industry a place of true human dignity.</p>
-        <blockquote class="fd-q">"From the ground worker to the senior professional, everyone in this field deserves to prosper. My work is to advance every tier of this industry until that becomes the standard, not the exception."</blockquote>
+        <p class="fd-bio" data-i18n="fd2.bio">Holding a degree in civil engineering and a master's from the University of Bristol in Sustainability Construction, Elang brings years of industry experience to BAE. He co-founded the company with a clear mission: to make the construction industry a place of true human dignity.</p>
+        <blockquote class="fd-q" data-i18n="fd2.q">"From the ground worker to the senior professional, everyone in this field deserves to prosper. My work is to advance every tier of this industry until that becomes the standard, not the exception."</blockquote>
       </article>
     </div>
   </div>
@@ -587,39 +610,39 @@
 <!-- SERVICES -->
 <section id="services" class="view sec">
   <div class="wrap">
-    <p class="label">Services</p>
-    <h1 class="pg-h">Three ways to work with us.</h1>
+    <p class="label" data-i18n="nav.services">Services</p>
+    <h1 class="pg-h" data-i18n="svc.h">Three ways to work with us.</h1>
     <div class="svc" style="margin-top:clamp(40px,5vw,72px)">
       <article class="sv">
         <div class="sv-n">01</div>
-        <h3 class="sv-h">Design only</h3>
-        <p>Architecture, interior design, and master planning rooted in real thought. Every layout and every detail is carefully considered before a single line is drawn.</p>
-        <div class="sv-tag">Architecture &middot; Interior &middot; Planning</div>
-        <div class="sv-by">by <b>ANDRETECTURE</b></div>
+        <h3 class="sv-h" data-i18n="sv1.h">Design only</h3>
+        <p data-i18n="sv1.p">Architecture, interior design, and master planning rooted in real thought. Every layout and every detail is carefully considered before a single line is drawn.</p>
+        <div class="sv-tag" data-i18n="sv1.tag">Architecture &middot; Interior &middot; Planning</div>
+        <div class="sv-by" data-i18n="sv1.by">by <b>ANDRETECTURE</b></div>
       </article>
       <article class="sv">
         <div class="sv-n">02</div>
-        <h3 class="sv-h">Build only</h3>
-        <p>Construction carried out deliberately, with skilled hands and a genuine commitment to getting it right, with the same care and precision that went into every drawing.</p>
-        <div class="sv-tag">Construction</div>
-        <div class="sv-by">by <b>BAE CONSTRUCTION</b></div>
+        <h3 class="sv-h" data-i18n="sv2.h">Build only</h3>
+        <p data-i18n="sv2.p">Construction carried out deliberately, with skilled hands and a genuine commitment to getting it right, with the same care and precision that went into every drawing.</p>
+        <div class="sv-tag" data-i18n="construction">Construction</div>
+        <div class="sv-by" data-i18n="sv2.by">by <b>BAE CONSTRUCTION</b></div>
       </article>
       <article class="sv">
         <div class="sv-n">03</div>
-        <h3 class="sv-h">Design &amp; Build</h3>
-        <p>We build what we design. Designers and builders at the same table, from the first sketch to the final handover.</p>
-        <div class="sv-tag">Design &middot; Construction</div>
-        <div class="sv-by">by <b>ANDRETECTURE</b> + <b>BAE CONSTRUCTION</b></div>
+        <h3 class="sv-h" data-i18n="sv3.h">Design &amp; Build</h3>
+        <p data-i18n="sv3.p">We build what we design. Designers and builders at the same table, from the first sketch to the final handover.</p>
+        <div class="sv-tag" data-i18n="sv3.tag">Design &middot; Construction</div>
+        <div class="sv-by" data-i18n="sv3.by">by <b>ANDRETECTURE</b> + <b>BAE CONSTRUCTION</b></div>
       </article>
     </div>
 
-    <p class="label proc-h">How we work</p>
+    <p class="label proc-h" data-i18n="proc.h">How we work</p>
     <div class="proc">
-      <div class="ps"><div class="ps-n">01</div><div class="ps-h">Survey</div><p>We visit the site and listen to what you need.</p></div>
-      <div class="ps"><div class="ps-n">02</div><div class="ps-h">Proposal</div><p>A clear scope and offer, before anything starts.</p></div>
-      <div class="ps"><div class="ps-n">03</div><div class="ps-h">Design</div><p>Concept, design, and detailed working drawings.</p></div>
-      <div class="ps"><div class="ps-n">04</div><div class="ps-h">Build</div><p>Construction on site, following the drawings.</p></div>
-      <div class="ps"><div class="ps-n">05</div><div class="ps-h">Handover</div><p>Keys in your hands. Welcome home.</p></div>
+      <div class="ps"><div class="ps-n">01</div><div class="ps-h" data-i18n="ps1.h">Survey</div><p data-i18n="ps1.p">We visit the site and listen to what you need.</p></div>
+      <div class="ps"><div class="ps-n">02</div><div class="ps-h" data-i18n="ps2.h">Proposal</div><p data-i18n="ps2.p">A clear scope and offer, before anything starts.</p></div>
+      <div class="ps"><div class="ps-n">03</div><div class="ps-h" data-i18n="ps3.h">Design</div><p data-i18n="ps3.p">Concept, design, and detailed working drawings.</p></div>
+      <div class="ps"><div class="ps-n">04</div><div class="ps-h" data-i18n="ps4.h">Build</div><p data-i18n="ps4.p">Construction on site, following the drawings.</p></div>
+      <div class="ps"><div class="ps-n">05</div><div class="ps-h" data-i18n="ps5.h">Handover</div><p data-i18n="ps5.p">Keys in your hands. Welcome home.</p></div>
     </div>
   </div>
 </section>
@@ -627,20 +650,20 @@
 <!-- CONTACT -->
 <section id="contact" class="view sec">
   <div class="wrap">
-    <p class="label">Contact</p>
-    <h1 class="cta-h">Let's discuss your project.</h1>
-    <p class="cta-p">Tell us about your site, your needs, and your timeline. We will get back to you to arrange a first conversation.</p>
+    <p class="label" data-i18n="nav.contact">Contact</p>
+    <h1 class="cta-h" data-i18n="ct.h">Let's discuss your project.</h1>
+    <p class="cta-p" data-i18n="ct.p">Tell us about your site, your needs, and your timeline. We will get back to you to arrange a first conversation.</p>
 
     <div class="contact-grid">
       <div><div class="ci-l">WhatsApp</div><div class="ci-v"><a href="https://wa.me/6287880345945?text=Hi%20BAE%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener">+62 878 8034 5945</a></div></div>
-      <div><div class="ci-l">Email</div><div class="ci-v"><a href="mailto:bangunasa@bangunasaecos.com?subject=Project%20Inquiry&body=Hi%20BAE%2C%0A%0AI%27d%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AName%3A%0AProject%20type%3A%0ALocation%3A%0A%0AThank%20you." data-email>bangunasa@<wbr>bangunasaecos.com</a></div></div>
+      <div><div class="ci-l" data-i18n="ct.email">Email</div><div class="ci-v"><a href="mailto:bangunasa@bangunasaecos.com?subject=Project%20Inquiry&body=Hi%20BAE%2C%0A%0AI%27d%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AName%3A%0AProject%20type%3A%0ALocation%3A%0A%0AThank%20you." data-email>bangunasa@<wbr>bangunasaecos.com</a></div></div>
       <div><div class="ci-l">Instagram</div><div class="ci-v"><a href="https://instagram.com/baeconstruction___" target="_blank" rel="noopener">@baeconstruction___</a><br><a href="https://instagram.com/andretecture" target="_blank" rel="noopener">@andretecture</a></div></div>
-      <div><div class="ci-l">Office</div><div class="ci-v"><a href="https://share.google/ACEKeEdCkEgM0AtcK" target="_blank" rel="noopener">Bekasi, Indonesia</a><br><a class="sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=PT.%20Bangun%20Asa%20Eksplorasi%2C%20Jl.%20Setia%20Warga%20I%20No.98A%2C%20Jatimurni%2C%20Kota%20Bekasi" target="_blank" rel="noopener">Get directions</a></div></div>
+      <div><div class="ci-l" data-i18n="ct.office">Office</div><div class="ci-v"><a href="https://share.google/ACEKeEdCkEgM0AtcK" target="_blank" rel="noopener" data-i18n="ct.city">Bekasi, Indonesia</a><br><a class="sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=PT.%20Bangun%20Asa%20Eksplorasi%2C%20Jl.%20Setia%20Warga%20I%20No.98A%2C%20Jatimurni%2C%20Kota%20Bekasi" target="_blank" rel="noopener" data-i18n="ct.dir">Get directions</a></div></div>
     </div>
 
     <div class="cta-row">
-      <a href="https://wa.me/6287880345945?text=Hi%20BAE%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener" class="btn btn-light">Start a project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <a href="mailto:bangunasa@bangunasaecos.com?subject=Project%20Inquiry&body=Hi%20BAE%2C%0A%0AI%27d%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AName%3A%0AProject%20type%3A%0ALocation%3A%0A%0AThank%20you." data-email class="btn btn-ghost-light">Send an email</a>
+      <a href="https://wa.me/6287880345945?text=Hi%20BAE%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener" class="btn btn-light"><span data-i18n="cta.start">Start a project</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="mailto:bangunasa@bangunasaecos.com?subject=Project%20Inquiry&body=Hi%20BAE%2C%0A%0AI%27d%20like%20to%20discuss%20a%20project%20with%20you.%0A%0AName%3A%0AProject%20type%3A%0ALocation%3A%0A%0AThank%20you." data-email class="btn btn-ghost-light" data-i18n="ct.send">Send an email</a>
     </div>
   </div>
 </section>
@@ -648,14 +671,14 @@
 
 <footer>
   <div class="wrap ft-row">
-    <span>&copy; 2025-<span id="yr">2026</span> PT. Bangun Asa Eksplorasi. All rights reserved.</span>
+    <span>&copy; 2025-<span id="yr">2026</span> PT. Bangun Asa Eksplorasi. <span data-i18n="ft.rights">All rights reserved.</span></span>
     <div class="ft-links">
       <a href="https://instagram.com/baeconstruction___" target="_blank" rel="noopener">Instagram @baeconstruction___</a>
       <a href="https://instagram.com/andretecture" target="_blank" rel="noopener">Instagram @andretecture</a>
       
     </div>
   </div>
-  <p class="wrap ft-legal">All photographs, drawings, and designs on this website are the intellectual property of PT. Bangun Asa Eksplorasi and are protected by copyright. Reproduction, redistribution, or use for any purpose without written permission is prohibited.</p>
+  <p class="wrap ft-legal" data-i18n="ft.legal">All photographs, drawings, and designs on this website are the intellectual property of PT. Bangun Asa Eksplorasi and are protected by copyright. Reproduction, redistribution, or use for any purpose without written permission is prohibited.</p>
 </footer>
 
 <!-- PROJECT MODAL -->
@@ -663,19 +686,19 @@
   <div class="pm-info">
     <div class="pm-bar">
       <span class="label" id="pm-cat"></span>
-      <button class="pm-x" id="pm-x" aria-label="Close project">Close
+      <button class="pm-x" id="pm-x" aria-label="Close project"><span data-i18n="pm.close">Close</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <span class="pm-icon" id="pm-icon"></span>
     <h2 class="pm-name" id="pm-name"></h2>
     <div class="pm-meta" id="pm-meta"></div>
     <p class="pm-desc" id="pm-desc"></p>
-    <p class="pm-legal">&copy; PT. Bangun Asa Eksplorasi. Photos and design may not be used without permission.<span id="pm-credit"></span></p>
+    <p class="pm-legal">&copy; PT. Bangun Asa Eksplorasi. <span data-i18n="pm.legal">Photos and design may not be used without permission.</span><span id="pm-credit"></span></p>
     <div class="pm-foot">
       <span class="pm-count" id="pm-count"></span>
       <span class="pm-pn">
-        <button class="pm-prevp" id="pm-prevp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Previous</button>
-        <button class="pm-nextp" id="pm-nextp">Next project
+        <button class="pm-prevp" id="pm-prevp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span data-i18n="pm.prev">Previous</span></button>
+        <button class="pm-nextp" id="pm-nextp"><span data-i18n="pm.next">Next project</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
       </span>
     </div>
@@ -686,6 +709,215 @@
     <button class="pm-nav" id="pm-next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
   </div>
 </div>
+
+<script>
+/* ─── Languages: English is the HTML itself; Indonesian and Chinese are swapped in here ─── */
+const LANG = window.BAE_LANG || 'en'
+const I18N = {
+  'nav.works': { id: 'Karya', zh: '作品' },
+  'nav.index': { id: 'Indeks', zh: '索引' },
+  'nav.about': { id: 'Tentang', zh: '关于' },
+  'nav.services': { id: 'Layanan', zh: '服务' },
+  'nav.contact': { id: 'Kontak', zh: '联系' },
+  'cta.start': { id: 'Mulai proyek', zh: '洽谈项目' },
+  'hero.label': { id: 'Arsitektur &middot; Interior &middot; Perencanaan &middot; Konstruksi &middot; Indonesia', zh: '建筑 &middot; 室内 &middot; 规划 &middot; 施工 &middot; 印度尼西亚' },
+  'hero.h1': { id: 'Mewujudkan gagasan menjadi nyata.', zh: '将构想筑成现实。' },
+  'hero.view': { id: '&middot; Lihat proyek', zh: '&middot; 查看项目' },
+  'eco.name': { id: 'Ekosistem BAE', zh: 'BAE 生态体系' },
+  'es.design': { id: 'Studio desain<span class="es-more"> &middot; Arsitektur, Interior, Master Plan</span>', zh: '设计工作室<span class="es-more"> &middot; 建筑、室内、总体规划</span>' },
+  'es.build': { id: 'Konstruksi<span class="es-more"> &middot; Konstruksi saja, Design &amp; Build</span>', zh: '施工<span class="es-more">部门 &middot; 仅施工、设计与施工</span>' },
+  'works.h': { id: 'Karya pilihan', zh: '精选作品' },
+  'ix.project': { id: 'Proyek <i></i>', zh: '项目 <i></i>' },
+  'ix.cat': { id: 'Kategori <i></i>', zh: '类别 <i></i>' },
+  'ix.scope': { id: 'Lingkup <i></i>', zh: '范围 <i></i>' },
+  'ix.status': { id: 'Status <i></i>', zh: '状态 <i></i>' },
+  'about.label': { id: 'Tentang BAE', zh: '关于 BAE' },
+  'about.h': { id: 'Satu tim, dari sketsa pertama hingga serah terima.', zh: '一个团队，从第一张草图到最终交付。' },
+  'about.intro': {
+    id: '<b>PT. Bangun Asa Eksplorasi</b> adalah perusahaan Design and Build yang berdiri pada tahun 2025. <span>Dua divisi utama, Desain dan Konstruksi, bekerja sama erat untuk menghadirkan proyek yang mulus dan terintegrasi penuh.</span>',
+    zh: '<b>PT. Bangun Asa Eksplorasi</b> 是一家成立于 2025 年的设计与施工一体化公司。<span>设计与施工两大核心部门紧密协作，交付衔接顺畅、完整统一的项目。</span>' },
+  'about.cap': { id: 'Bekasi House &middot; Design &amp; Build', zh: 'Bekasi House &middot; 设计与施工' },
+  'about.p1': {
+    id: 'BAE mempertemukan perancang dan pelaksana di satu meja. Kami yang menggambar, kami pula yang membangun, sehingga apa yang diputuskan di atas kertas terlaksana di lapangan.',
+    zh: 'BAE 让设计师与建造者同坐一桌。我们亲手绘图，也亲手建造，让图纸上的每一个决定都在现场得到落实。' },
+  'about.p2': { id: 'Nama kami memuat apa yang kami yakini.', zh: '我们的名字，承载着我们的信念。' },
+  'nl.bangun.w': { id: 'membangun', zh: '建造' },
+  'nl.asa.w': { id: 'harapan', zh: '希望' },
+  'nl.eks.w': { id: 'penjelajahan', zh: '探索' },
+  'nl.bangun': { id: 'Komitmen kami untuk membentuk dan membangun setiap proyek dengan tujuan dan kepedulian.', zh: '我们承诺以明确的目标与用心，积极塑造并建造每一个项目。' },
+  'nl.asa': { id: 'Dedikasi kami untuk mewujudkan visi setiap klien melalui desain yang matang dan pelaksanaan yang presisi.', zh: '我们致力于以周密的设计与精准的执行，将每一位客户的愿景变为现实。' },
+  'nl.eks': { id: 'Semangat kami untuk terus belajar, berinovasi, dan berkembang, selalu mencari cara yang lebih baik untuk menciptakan ruang yang bermakna dan bertahan lama.', zh: '我们不断学习、创新与精进，始终寻找更好的方式，创造有意义且经久的空间。' },
+  'eco.h': { id: 'Satu grup, beberapa studio. <span>Masing-masing dengan keahliannya, semua di bawah BAE.</span>', zh: '一个集团，多个工作室。<span>各有所长，同属 BAE。</span>' },
+  'dv1.kind': { id: 'Studio desain', zh: '设计工作室' },
+  'dv1.line': { id: 'Arsitektur yang menjadi milik mereka yang menghuninya.', zh: '属于居住者的建筑。' },
+  'dv1.tag': { id: 'Arsitektur &middot; Interior &middot; Master Plan', zh: '建筑 &middot; 室内 &middot; 总体规划' },
+  'indonesia': { zh: '印度尼西亚' },
+  'dv2.kind': { id: 'Divisi konstruksi', zh: '施工部门' },
+  'dv2.line': { id: 'Membangun dengan penuh kepedulian, dari fondasi.', zh: '用心建造，从地基开始。' },
+  'construction': { id: 'Konstruksi', zh: '施工' },
+  'fd1.role': { id: 'Arsitek Berlisensi &middot; Anggota IAI (Ikatan Arsitek Indonesia) &middot; Co-founder', zh: '注册建筑师 &middot; 印尼建筑师协会 (IAI) 会员 &middot; 联合创始人' },
+  'fd1.bio': {
+    id: 'Lulusan arsitektur yang kemudian menuntaskan lisensi profesinya, Andreas berkarya bertahun-tahun di sebuah konsultan desain sebelum ikut mendirikan BAE. Praktiknya berangkat dari keyakinan bahwa arsitektur tidak semestinya dipaksakan. Arsitektur harus menjadi milik mereka yang menghuninya.',
+    zh: 'Andreas 毕业于建筑学专业，随后取得执业资格，在设计顾问公司工作多年后，与伙伴共同创立了 BAE。他的实践源于一个信念：建筑不应被强加于人，而应属于居住其中的人。' },
+  'fd1.q': {
+    id: '"Sebuah bangunan tidak boleh terasa seperti makhluk asing yang indah. Ia harus mengenal penghuninya, mewujudkan impian mereka lewat setiap detail, dan meninggalkan dampak yang tenang serta bertahan lama bagi setiap makhluk hidup di sekitarnya."',
+    zh: '“建筑绝不应让人觉得像一个美丽的异类。它应当了解它的人们，在每一处细节中实现他们的梦想，并为周围的每一个生命留下安静而持久的影响。”' },
+  'fd2.role': { id: 'Insinyur Sipil &middot; MSc. Sustainability Construction &middot; Co-founder', zh: '土木工程师 &middot; 可持续建造理学硕士 &middot; 联合创始人' },
+  'fd2.bio': {
+    id: 'Berbekal gelar teknik sipil dan gelar master Sustainability Construction dari University of Bristol, Elang membawa pengalaman industri bertahun-tahun ke BAE. Ia ikut mendirikan perusahaan ini dengan misi yang jelas: menjadikan industri konstruksi tempat yang benar-benar menjunjung martabat manusia.',
+    zh: 'Elang 拥有土木工程学位，并获英国布里斯托大学可持续建造硕士学位，为 BAE 带来多年的行业经验。他参与创立公司，使命十分明确：让建筑行业成为真正尊重人的尊严的地方。' },
+  'fd2.q': {
+    id: '"Dari pekerja lapangan hingga profesional senior, setiap orang di bidang ini berhak sejahtera. Tugas saya adalah memajukan setiap lapisan industri ini sampai hal itu menjadi standar, bukan pengecualian."',
+    zh: '“从一线工人到资深专业人士，这个行业里的每一个人都理应过上富足的生活。我的工作，是推动这个行业的每一个层级向前发展，直到这成为标准，而不是例外。”' },
+  'svc.h': { id: 'Tiga cara bekerja sama dengan kami.', zh: '三种合作方式。' },
+  'sv1.h': { id: 'Desain saja', zh: '仅设计' },
+  'sv1.p': {
+    id: 'Arsitektur, desain interior, dan master plan yang berakar pada pemikiran yang sungguh-sungguh. Setiap tata letak dan setiap detail dipertimbangkan dengan cermat sebelum satu garis pun digambar.',
+    zh: '建筑、室内设计与总体规划，皆源于真切的思考。每一处布局、每一个细节，都在落笔之前经过仔细推敲。' },
+  'sv1.tag': { id: 'Arsitektur &middot; Interior &middot; Perencanaan', zh: '建筑 &middot; 室内 &middot; 规划' },
+  'sv1.by': { id: 'oleh <b>ANDRETECTURE</b>', zh: '由 <b>ANDRETECTURE</b> 负责' },
+  'sv2.h': { id: 'Konstruksi saja', zh: '仅施工' },
+  'sv2.p': {
+    id: 'Konstruksi yang dikerjakan dengan penuh pertimbangan, oleh tangan-tangan terampil dan komitmen tulus untuk mengerjakannya dengan benar, dengan ketelitian dan presisi yang sama seperti pada setiap gambar.',
+    zh: '施工严谨从容，凭借熟练的工艺与把事情做对的真诚承诺，以与每一张图纸同样的用心与精准完成。' },
+  'sv2.by': { id: 'oleh <b>BAE CONSTRUCTION</b>', zh: '由 <b>BAE CONSTRUCTION</b> 负责' },
+  'sv3.h': { zh: '设计与施工' },
+  'sv3.p': {
+    id: 'Kami membangun apa yang kami rancang. Perancang dan pelaksana di satu meja, dari sketsa pertama hingga serah terima.',
+    zh: '我们建造自己设计的作品。设计师与建造者同坐一桌，从第一张草图到最终交付。' },
+  'sv3.tag': { id: 'Desain &middot; Konstruksi', zh: '设计 &middot; 施工' },
+  'sv3.by': { id: 'oleh <b>ANDRETECTURE</b> + <b>BAE CONSTRUCTION</b>', zh: '由 <b>ANDRETECTURE</b> + <b>BAE CONSTRUCTION</b> 负责' },
+  'proc.h': { id: 'Cara kami bekerja', zh: '工作流程' },
+  'ps1.h': { id: 'Survei', zh: '现场勘察' },
+  'ps1.p': { id: 'Kami mengunjungi lokasi dan mendengarkan kebutuhan Anda.', zh: '我们到现场勘察，倾听您的需求。' },
+  'ps2.h': { id: 'Proposal', zh: '方案报价' },
+  'ps2.p': { id: 'Lingkup dan penawaran yang jelas, sebelum apa pun dimulai.', zh: '在一切开始之前，明确范围与报价。' },
+  'ps3.h': { id: 'Desain', zh: '设计' },
+  'ps3.p': { id: 'Konsep, desain, dan gambar kerja yang detail.', zh: '概念、设计与详细施工图。' },
+  'ps4.h': { id: 'Pembangunan', zh: '施工' },
+  'ps4.p': { id: 'Pembangunan di lokasi, mengikuti gambar.', zh: '按图纸进行现场施工。' },
+  'ps5.h': { id: 'Serah terima', zh: '交付' },
+  'ps5.p': { id: 'Kunci di tangan Anda. Selamat datang di rumah.', zh: '钥匙交到您手中。欢迎回家。' },
+  'ct.h': { id: 'Mari diskusikan proyek Anda.', zh: '聊聊您的项目。' },
+  'ct.p': { id: 'Ceritakan lokasi, kebutuhan, dan jadwal Anda. Kami akan menghubungi Anda kembali untuk mengatur percakapan pertama.', zh: '请告诉我们您的场地、需求与时间安排。我们会与您联系，安排第一次沟通。' },
+  'ct.email': { zh: '邮箱' },
+  'ct.office': { id: 'Kantor', zh: '办公室' },
+  'ct.city': { zh: 'Bekasi，印度尼西亚' },
+  'ct.dir': { id: 'Petunjuk arah', zh: '获取路线' },
+  'ct.send': { id: 'Kirim email', zh: '发送邮件' },
+  'ft.rights': { id: 'Hak cipta dilindungi undang-undang.', zh: '版权所有。' },
+  'ft.legal': {
+    id: 'Seluruh foto, gambar, dan desain di situs web ini merupakan kekayaan intelektual PT. Bangun Asa Eksplorasi dan dilindungi hak cipta. Dilarang memperbanyak, menyebarluaskan, atau menggunakannya untuk tujuan apa pun tanpa izin tertulis.',
+    zh: '本网站上的所有照片、图纸与设计均为 PT. Bangun Asa Eksplorasi 的知识产权，受版权保护。未经书面许可，禁止以任何目的复制、传播或使用。' },
+  'pm.close': { id: 'Tutup', zh: '关闭' },
+  'pm.legal': { id: 'Foto dan desain tidak boleh digunakan tanpa izin.', zh: '未经许可，不得使用照片与设计。' },
+  'pm.prev': { id: 'Sebelumnya', zh: '上一个' },
+  'pm.next': { id: 'Proyek berikutnya', zh: '下一个项目' }
+}
+/* short labels the lists and the project view print (keyed by the English word) */
+const LBL = {
+  'All': { id: 'Semua', zh: '全部' },
+  'Residential': { id: 'Residensial', zh: '住宅' },
+  'Housing': { id: 'Hunian Bersama', zh: '集合住宅' },
+  'Masterplanning': { id: 'Master Plan', zh: '总体规划' },
+  'Commercial': { id: 'Komersial', zh: '商业' },
+  'Institutional': { id: 'Institusional', zh: '公共建筑' },
+  'Completed': { id: 'Selesai', zh: '已竣工' },
+  'Ongoing construction': { id: 'Dalam pembangunan', zh: '施工中' },
+  'In design': { id: 'Dalam desain', zh: '设计中' },
+  'Concept': { id: 'Konsep', zh: '概念' },
+  'Conceptual': { id: 'Konsep', zh: '概念方案' },
+  'Conceptual, ongoing': { id: 'Konsep, masih berjalan', zh: '概念方案，进行中' },
+  'Design': { id: 'Desain', zh: '设计' },
+  'Design & Build': { zh: '设计与施工' },
+  'Category': { id: 'Kategori', zh: '类别' },
+  'Status': { zh: '状态' },
+  'Scope': { id: 'Lingkup', zh: '范围' },
+  'Site area': { id: 'Luas lahan', zh: '用地面积' },
+  'View project': { id: 'Lihat proyek', zh: '查看项目' },
+  'projects': { id: 'proyek', zh: '个项目' },
+  'River map data © OpenStreetMap contributors': { id: 'Data peta sungai © kontributor OpenStreetMap', zh: '河流地图数据 © OpenStreetMap 贡献者' }
+}
+const T = s => (LBL[s] && LBL[s][LANG]) || s
+const TS = s => { const m = String(s).match(/^(.*?)(\s\d{4})?$/); return T(m[1]) + (m[2] || '') }   /* "Completed 2025": the year stays */
+/* project descriptions */
+const PROJ_T = {
+  strozzi: {
+    id: 'Rumah dengan suasana hangat dan ramah, yang memberi penghuninya ruang untuk menikmati hidup, menemukan kenyamanan, bahkan menciptakan kenyamanannya sendiri. Ruang-ruangnya dibalut kabinet fungsional, sementara palet yang dipilih dengan cermat mempertegas rasa hangat yang mendalam. Pergeseran volume yang halus membentuk sudut-sudut intim dan ruang-ruang lapang, menghadirkan pengalaman ruang yang khas di setiap bagian rumah.',
+    zh: '一座氛围温暖而亲切的住宅，让居住者享受生活、找到舒适，甚至创造属于自己的舒适。空间以实用的柜体包裹，细心挑选的色调加深了温暖的感受。体量的细微变化塑造出私密的角落与开阔的场景，让住宅的每一处都有独特的空间体验。' },
+  bekasi: {
+    id: 'Palet putih dan hijau menciptakan suasana yang segar dan menenangkan. Bukaan geometris pada beberapa sumbu membentuk komposisi ruang yang dinamis melalui kontras dan lapisan. Bukaan yang ditempatkan dengan cermat memaksimalkan ventilasi dan cahaya alami, menghadirkan pengalaman ruang yang nyaman dan menyeluruh.',
+    zh: '白与绿的色调营造出清新宁静的氛围。多条轴线上的几何开口，通过对比与层叠形成富有动感的空间构成。精心布置的开口增强了自然通风与采光，带来舒适而沉浸的空间体验。' },
+  schoolhall: {
+    id: 'Ruang serbaguna dengan suasana tenang dan berlapis yang memperkenalkan tipologi ruang baru di dalam sekolah. Kesannya futuristik dan modern, sementara bentuknya secara halus menjawab kebutuhan kenyamanan akustik di dalam ruang.',
+    zh: '一个氛围沉静、层次丰富的多功能空间，为校园带来一种新的空间类型。它呈现出未来感与现代感，其形态也巧妙地回应了空间内的声学舒适需求。' },
+  sunter: { id: 'Rumah modern dengan kesan sederhana, minimalis, dan elegan.', zh: '一座简洁、极简而优雅的现代住宅。' },
+  fayt: { id: 'Toko yang seru dan tematik, dirancang berangkat dari pengalaman pelanggannya.', zh: '一家有趣的主题店铺，围绕顾客的体验而设计。' },
+  jhouse: {
+    id: 'Satu kotak yang tegas menjadi titik fokus. Keterbukaan dan kelapangan memandu desainnya, sementara material alami menghadirkan kesan yang lebih nyaman.',
+    zh: '一个鲜明的方盒成为视觉焦点。开放与宽敞主导着设计，天然材料则带来更舒适的感受。' },
+  honolulu: { id: 'Apartemen mungil yang dibentuk oleh tepi-tepi melengkung, dengan sentuhan sederhana dan anggun.', zh: '一间以弧形边缘塑造的小户型公寓，简洁而优雅。' },
+  kg: {
+    id: 'Apartemen yang diubah menjadi tempat beristirahat, di mana setiap komponen ruang dioptimalkan menjadi ruang yang fungsional dan bermakna.',
+    zh: '一间被改造为休憩之所的公寓，每一个空间构件都被优化为实用而有意义的空间。' },
+  tacondo: {
+    id: 'Apartemen kondominium yang dirancang dengan sengaja menghindari sudut tajam, mengutamakan elemen lengkung untuk membentuk bahasa ruang dan bentuknya. Desainnya menonjolkan ekspresi minimalis dan modern, di mana geometri yang mengalir diolah dengan terkendali untuk menghadirkan identitas yang tenang dan halus.',
+    zh: '一套刻意避开尖角的公寓，以弧形元素塑造其空间与形式语言。设计强调极简而现代的表达，流畅的几何以克制的方式呈现，形成沉静而精致的气质。' },
+  padel: {
+    id: 'Dengan mengangkat program utama ke atas, bangunan ini membuat lantai bawah dapat bekerja lebih efisien untuk kebutuhan operasional sekaligus mengurangi dampaknya terhadap lingkungan sekitar. Fasad dirancang sebagai antarmuka yang penting, untuk menarik perhatian publik dan menegaskan identitas arsitektur komersial ini.',
+    zh: '建筑将主要功能抬升至上层，使底层能更高效地满足运营需求，同时减少对周边环境的影响。立面被视为关键的界面，用以吸引公众目光，并确立这座商业建筑的形象。' },
+  bednco: {
+    id: 'Komposisi massa bangunan bertumpuk yang dikembangkan melalui studi gubahan massa, di mana setiap lantai mewadahi program fungsi yang berbeda. Bangunan ini menjadi kerangka ruang bagi perusahaan furnitur multi-merek, dengan ekspresi yang menyeimbangkan kehangatan dan kemegahan.',
+    zh: '通过建筑体量研究发展而成的叠加体块构成，每一层容纳不同的功能。建筑是一家多品牌家具公司的空间框架，其表达在温暖与纪念性之间取得平衡。' },
+  piktwo: {
+    id: 'Rumah ini dibentuk oleh lapisan-lapisan panel yang menyelubungi ruang dalamnya dan menghidupkan arsitekturnya, sementara palet warna dipilih untuk menghadirkan karakter maskulin yang halus.',
+    zh: '住宅以层层面板包裹室内空间，为建筑注入活力；色彩经过精心挑选，传达出含蓄的阳刚气质。' },
+  bekasiboarding: {
+    id: 'Rumah kost di Bekasi, tempat tanah menyerap panas matahari sepanjang hari. Maka kamar-kamarnya meninggalkan tanah: bangunan berawal dari kotak sederhana, lalu terangkat dan melayang di atas lahan, menyisakan ruang teduh yang lebih sejuk di bawahnya. Kotak itu terbelah dua, membawa cahaya matahari ke tengah dan memberi jalan bagi angin untuk mengalir lurus. Kemudian bentuknya melunak. Tonjolan-tonjolan membulat keluar dari dinding, sehingga kamar di baliknya mendapat ceruk lembut yang terasa berbeda dari kamar kotak biasa, sementara cahaya hangat membingkai setiap jendela. Awan yang dapat dihuni.',
+    zh: '位于勿加泗 (Bekasi) 的一栋寄宿公寓，这里的地面整日吸收阳光的热量。于是房间离开了地面：建筑起初是一个简单的方盒，随后被抬起、悬浮在场地之上，在下方留出更阴凉的空间。方盒一分为二，把日光引入中间，也让微风径直穿过。接着，它变得柔和。圆润的凸窗从墙面探出，让其后的房间多了一处柔软的角落，不同于普通的方盒房间，暖光则勾勒出每一扇窗。一朵可以居住的云。' },
+  wangsa: {
+    id: 'Klaster perumahan berpagar di Singkawang, di mana deretan rumah dua lantai menghadap jalan lingkungan yang tenang, terpisah dari jalan utama oleh dinding keliling. Atap miring dan palet warna yang sederhana memberi kawasan ini karakter yang tenang dan menyatu, sementara kolam renang bersama di sudut menjadi tempat berkumpul bagi penghuni.',
+    zh: '位于山口洋 (Singkawang) 的封闭式住宅组团，成排的两层住宅面向安静的内部街道，以围墙与主干道相隔。坡屋顶与克制的色调赋予社区沉静统一的气质，转角处的共享泳池则是居民相聚的地方。' },
+  grawisa: { id: 'Tiga keluarga tinggal di bawah satu atap, masing-masing membawa karakternya sendiri ke dalam satu bangunan.', zh: '三个家庭同住一个屋檐下，各自将自己的个性带入同一座建筑。' },
+  chouse: {
+    id: 'Berangkat dari ketidakpuasan pemilik terhadap kondisi eksisting, rumah ini diubah melalui renovasi, menambah kapasitas ruangnya dan menghadirkan ekspresi material yang lebih kontemporer.',
+    zh: '源于业主对现状的不满，住宅经翻新而焕然一新，扩大了空间容量，并采用更具当代感的材料表达。' },
+  rrrhouse: { id: 'Rumah renovasi yang didefinisikan ulang dengan bahasa arsitektur modern, menonjolkan kesan kokoh dan solid.', zh: '一座经翻新的住宅，以现代建筑语言重新定义，强调坚实厚重的存在感。' },
+  java: {
+    id: 'Konsep perumahan yang membawa kehangatan kehidupan desa ke dalam lingkungan yang terencana. Kelompok rumah beratap miring ditata di sepanjang jalan bertepi hijau, sementara tepi lahan terbuka menjadi lanskap bersama berisi paviliun, kolam renang, dan rumah kaca, ruang bersama bagi komunitas. Deretan ruko di pintu masuk menyambut kehidupan sehari-hari ke dalam lingkungan ini.',
+    zh: '一个将乡村生活的温情带入规划社区的住宅概念。成组的坡屋顶住宅沿着绿意相伴的街道排布，场地边缘则敞开为一片共享景观，设有亭阁、泳池与温室，成为社区的公共场所。入口处的一排店屋，把日常生活迎入社区。' },
+  townhouse: {
+    id: 'Klaster ringkas berisi sepuluh townhouse dua lantai yang berkumpul di sekitar satu jalan pribadi. Setiap rumah dibingkai volume putih yang bersih dan carport beratap, sementara gerbang masuk menjaga jalan tetap tenang dan aman bagi keluarga di dalamnya.',
+    zh: '十栋两层联排住宅围绕一条私家小巷，组成紧凑的组团。每栋住宅都以简洁的白色体量和带顶棚的车位为框，设有门禁的入口让小巷保持安静，也让住在其中的家庭安心。' },
+  musifork: {
+    id: 'Rumah kost di Palembang, kota yang tumbuh di atas air. Denahnya meminjam pertemuan dua sungai: dua deret kamar berawal lurus, lalu salah satunya bergeser masuk ke arah jalan, seperti sungai yang berbelok untuk bertemu sungai lain. Celah yang terbentuk membawa cahaya matahari hingga ke lantai dasar dan membiarkan angin mengalir di tengah bangunan, sementara tangga bundar berwarna terakota menandai titik temu di pintu masuk.',
+    zh: '位于巨港 (Palembang) 的一栋寄宿公寓，这是一座依水而生的城市。平面借用了两河交汇的意象：两排房间起初笔直并行，随后其中一排向街道一侧逐级内收，如同河流转弯汇入另一条河。由此留出的空隙把日光引到地面，让微风穿过建筑中部，入口处的赤陶色圆形楼梯则标示出交汇点。' }
+}
+/* message that opens in WhatsApp / email */
+const MSG = {
+  en: { wa: 'Hi BAE, I\'d like to discuss a project with you.', su: 'Project Inquiry', body: 'Hi BAE,\n\nI\'d like to discuss a project with you.\n\nName:\nProject type:\nLocation:\n\nThank you.' },
+  id: { wa: 'Halo BAE, saya ingin mendiskusikan sebuah proyek.', su: 'Pertanyaan Proyek', body: 'Halo BAE,\n\nSaya ingin mendiskusikan sebuah proyek.\n\nNama:\nJenis proyek:\nLokasi:\n\nTerima kasih.' },
+  zh: { wa: '您好 BAE，我想与您讨论一个项目。', su: '项目咨询', body: '您好 BAE，\n\n我想与您讨论一个项目。\n\n姓名：\n项目类型：\n地点：\n\n谢谢。' }
+}[LANG]
+try {
+  if (LANG !== 'en') {
+    document.querySelectorAll('[data-i18n]').forEach(el => { const t = I18N[el.dataset.i18n]; if (t && t[LANG]) el.innerHTML = t[LANG] })
+    document.querySelectorAll('a[href*="wa.me"]').forEach(a => { a.href = 'https://wa.me/6287880345945?text=' + encodeURIComponent(MSG.wa) })
+    document.querySelectorAll('[data-email]').forEach(a => { a.href = 'mailto:bangunasa@bangunasaecos.com?subject=' + encodeURIComponent(MSG.su) + '&body=' + encodeURIComponent(MSG.body) })
+    if (LANG === 'zh') document.title = 'BAE - Bangun Asa Ekosistem | 印度尼西亚设计与施工'
+  }
+} finally { document.documentElement.classList.remove('i18n-wait') }
+document.querySelectorAll('[data-lang]').forEach(b => {
+  const on = b.dataset.lang === LANG
+  b.classList.toggle('on', on); b.setAttribute('aria-pressed', on)
+  b.addEventListener('click', () => {
+    if (on) return
+    const u = new URL(location.href); u.searchParams.set('lang', b.dataset.lang); location.href = u.href
+  })
+})
+/* the choice is remembered, so the address can stay clean */
+try { if (localStorage.getItem('bae-lang') === LANG && location.search.includes('lang=')) { const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null, '', u.href) } } catch (e) {}
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
 <script>
@@ -756,6 +988,7 @@ const P = [
     desc:'A boarding house in Palembang, a city that grew on water. The plan borrows the meeting of two rivers: two rows of rooms start out straight, then one steps inward toward the street, the way a river bends to join another. The gaps this leaves bring daylight down to the ground and let the breeze move through the middle of the building, while a round terracotta stair marks the meeting point at the entrance.', credit:'River map data © OpenStreetMap contributors',
     imgs:['The Musi Fork/1.jpg', 'The Musi Fork/2.mp4', 'The Musi Fork/3.jpg', 'The Musi Fork/4.jpg'] }
 ]
+if (LANG !== 'en') P.forEach(p => { const t = PROJ_T[p.id]; if (t && t[LANG]) p.desc = t[LANG]; if (p.credit) p.credit = T(p.credit) })
 /* Project icons: one simple pictogram per project, drawn from the project's key form or idea.
    48x48 viewBox, ink only (currentColor), so they follow the text colour wherever they sit. */
 const ICONS = {
@@ -849,8 +1082,8 @@ grid.innerHTML = WORKS.map(p => `
     <span class="card-img">${cardGallery(p)}</span>
     <span class="card-meta">
       <span class="card-name">${icon(p.id, 'pi card-pi')}${p.name}</span>
-      <span class="card-st ${p.state}"><i></i>${STATE_LABEL[p.state]}</span>
-      <span class="card-sub">${p.cat}${p.role ? ' &middot; ' + p.role : ''}</span>
+      <span class="card-st ${p.state}"><i></i>${T(STATE_LABEL[p.state])}</span>
+      <span class="card-sub">${T(p.cat)}${p.role ? ' &middot; ' + T(p.role) : ''}</span>
     </span>
   </button>`).join('')
 
@@ -885,7 +1118,7 @@ grid.querySelectorAll('.card-img').forEach(ci => {
   }))
 })
 const filters = $('#filters')
-filters.innerHTML = [['all','All',P.length], ...CATS.map(c => [c, c, P.filter(p => p.cat === c).length])]
+filters.innerHTML = [['all',T('All'),P.length], ...CATS.map(c => [c, T(c), P.filter(p => p.cat === c).length])]
   .map(([k,l,n], i) => `<button class="fbtn${i ? '' : ' active'}" data-cat="${k}" aria-pressed="${!i}">${l}<sup>${n}</sup></button>`).join('')
 
 // the first two visible projects get the wide slots
@@ -914,7 +1147,7 @@ function ixRender() {
     const A = a.p, B = b.p
     const v = ixKey === 'no'    ? a.i - b.i
             : ixKey === 'state' ? STATE_ORDER[A.state] - STATE_ORDER[B.state]
-            : String(A[ixKey] || '~').localeCompare(String(B[ixKey] || '~'))
+            : String(T(A[ixKey] || '') || '~').localeCompare(String(T(B[ixKey] || '') || '~'))
     return (v || a.i - b.i) * ixDir
   })
   // the number belongs to the project (its place in P), so it stays the same whichever way the list is sorted
@@ -922,18 +1155,18 @@ function ixRender() {
     <div class="ix-it" role="row" data-id="${p.id}">
       <button class="ix-r" aria-expanded="false">
         <span class="ix-no">${String(i + 1).padStart(2, '0')}</span>
-        <span class="ix-n">${icon(p.id, 'pi ix-pi')}${p.name}<small>${p.cat}</small></span>
-        <span class="ix-ca">${p.cat}</span>
-        <span class="ix-sc">${p.role || '-'}</span>
-        <span class="ix-st ${p.state}"><i></i>${STATE_LABEL[p.state]}</span>
+        <span class="ix-n">${icon(p.id, 'pi ix-pi')}${p.name}<small>${T(p.cat)}</small></span>
+        <span class="ix-ca">${T(p.cat)}</span>
+        <span class="ix-sc">${p.role ? T(p.role) : '-'}</span>
+        <span class="ix-st ${p.state}"><i></i>${T(STATE_LABEL[p.state])}</span>
         <span class="ix-pl" aria-hidden="true"></span>
       </button>
       <div class="ix-d">
         <span class="ix-th"><img data-src="${card(p.imgs[0])}" alt="${p.name}, ${p.cat.toLowerCase()} project by BAE"></span>
         <div class="ix-tx">
           ${p.desc ? `<p>${p.desc}</p>` : ''}
-          <span class="ix-meta">${[p.cat, p.role, p.area ? 'Site area ' + p.area : '', p.status].filter(Boolean).join(' &middot; ')}</span>
-          <button class="ix-go" data-open="${p.id}">View project
+          <span class="ix-meta">${[T(p.cat), p.role && T(p.role), p.area ? T('Site area') + ' ' + p.area : '', TS(p.status)].filter(Boolean).join(' &middot; ')}</span>
+          <button class="ix-go" data-open="${p.id}">${T('View project')}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
         </div>
       </div>
@@ -944,7 +1177,7 @@ function ixRender() {
     b.querySelector('i').textContent = on ? (ixDir > 0 ? '↑' : '↓') : ''
   })
 }
-$('#ixCount').textContent = P.length + ' projects'
+$('#ixCount').textContent = P.length + ' ' + T('projects')
 ixRender()
 $('#ixHead').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return
@@ -1003,13 +1236,13 @@ function openProject(id, push = true, start = 0) {
   const idx = P.findIndex(p => p.id === id); if (idx < 0) return
   const p = P[idx]; cur = idx
   lastFocus = lastFocus || document.activeElement
-  $('#pm-cat').textContent = p.cat
+  $('#pm-cat').textContent = T(p.cat)
   $('#pm-name').textContent = p.name
   $('#pm-icon').innerHTML = icon(p.id, 'pi')
-  $('#pm-meta').innerHTML = `<div><small>Category</small><b>${p.cat}</b></div><div><small>Status</small><b>${p.status}</b></div>` + (p.role ? `<div><small>Scope</small><b>${p.role}</b></div>` : '') + (p.area ? `<div><small>Site area</small><b>${p.area}</b></div>` : '')
+  $('#pm-meta').innerHTML = `<div><small>${T('Category')}</small><b>${T(p.cat)}</b></div><div><small>${T('Status')}</small><b>${TS(p.status)}</b></div>` + (p.role ? `<div><small>${T('Scope')}</small><b>${T(p.role)}</b></div>` : '') + (p.area ? `<div><small>${T('Site area')}</small><b>${p.area}</b></div>` : '')
   $('#pm-desc').textContent = p.desc
   $('#pm-desc').hidden = !p.desc
-  $('#pm-credit').textContent = p.credit ? ' ' + p.credit + '.' : ''
+  $('#pm-credit').textContent = p.credit ? ' ' + p.credit + (LANG === 'zh' ? '。' : '.') : ''
   $('#pm-slides').innerHTML = p.imgs.map((s, i) => /\.mp4$/i.test(s)
     ? `<div class="swiper-slide"><video src="${src(s)}" poster="${src(s.replace(/\.mp4$/i, '-poster.jpg'))}" autoplay muted loop playsinline preload="metadata" aria-label="${p.name}, diagram animation" controlslist="nodownload" disablepictureinpicture></video></div>`
     : `<div class="swiper-slide"><img src="${src(s, 1200)}" srcset="${srcset(s)}" sizes="(max-width: 1000px) 100vw, 70vw" alt="${p.name}, photo ${i + 1}" ${i ? 'loading="lazy"' : ''}></div>`).join('')
