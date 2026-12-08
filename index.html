@@ -1403,8 +1403,8 @@ const gmailTo = (su, body) => 'https://mail.google.com/mail/?view=cm&fs=1&to=ban
           <a href="https://wa.me/?text=${encodeURIComponent(CR.wa(j.en.t, shareUrl(j)))}" target="_blank" rel="noopener">WhatsApp</a>
           <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl(j))}" target="_blank" rel="noopener">LinkedIn</a>
           <button type="button" data-copy="${shareUrl(j)}">${CR.copy}</button>
-          <a href="careers/${j.slug}/post.jpg" download="BAE - ${j.en.t} - post.jpg">${CR.post}</a>
-          <a href="careers/${j.slug}/story.jpg" download="BAE - ${j.en.t} - story.jpg">${CR.story}</a>
+          <a href="careers/${j.slug}/post.jpg" data-img download="BAE - ${j.en.t} - post.jpg">${CR.post}</a>
+          <a href="careers/${j.slug}/story.jpg" data-img download="BAE - ${j.en.t} - story.jpg">${CR.story}</a>
           </div>
         </div>
       </div>
@@ -1413,10 +1413,23 @@ const gmailTo = (su, body) => 'https://mail.google.com/mail/?view=cm&fs=1&to=ban
     </article>`
   }).join('') : `<p class="jobs-none">${CR.none}</p>`
   $('#crGen').href = gmailTo(CR.gsu, CR.gbody)
+  const IMG = {}
   const shut = () => document.querySelectorAll('.job-shm').forEach(m => { m.hidden = true; m.previousElementSibling.setAttribute('aria-expanded', 'false') })
   document.addEventListener('click', e => {
     const t = e.target.closest('.job-shb'), c = e.target.closest('[data-copy]')
-    if (t) { const m = t.nextElementSibling, was = m.hidden; shut(); m.hidden = !was; t.setAttribute('aria-expanded', String(was)); return }
+    if (t) {
+      const m = t.nextElementSibling, was = m.hidden; shut(); m.hidden = !was; t.setAttribute('aria-expanded', String(was))
+      if (was && navigator.share && navigator.canShare) m.querySelectorAll('[data-img]').forEach(a => {
+        if (!IMG[a.href]) fetch(a.href).then(r => r.blob()).then(b => { IMG[a.href] = new File([b], a.download, { type: 'image/jpeg' }) }).catch(() => {})
+      })
+      return
+    }
+    const g = e.target.closest('[data-img]')
+    if (g) {
+      const f = IMG[g.href]
+      if (f && navigator.canShare({ files: [f] })) { e.preventDefault(); navigator.share({ files: [f] }).then(shut, () => {}) }
+      return
+    }
     if (c) {
       const done = () => { c.textContent = CR.copied; setTimeout(() => { c.textContent = CR.copy; shut() }, 1200) }
       if (navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(done, () => prompt(CR.copy, c.dataset.copy))
