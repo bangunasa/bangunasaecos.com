@@ -1372,15 +1372,15 @@ const JOBS = [
       d: ['计算建筑与室内工程量', '编制工程量清单 (BoQ) 与预算 (RAB)', '调查材料价格与供应商', '现场进度核量及增减工程核算'] } }
 ]
 const CR = {
-  en: { q: 'Qualifications', d: 'Responsibilities', apply: 'Apply by email', share: 'Share', file: 'CV and portfolio in one PDF, max. 10 MB', copy: 'Copy link', copied: 'Link copied', post: 'Instagram post', story: 'Instagram story',
+  en: { q: 'Qualifications', d: 'Responsibilities', apply: 'Apply by email', share: 'Share', file: 'CV and portfolio in one PDF, max. 10 MB', copy: 'Copy link', copied: 'Link copied', ig: 'Instagram image',
         wa: (t, u) => `BAE is hiring: ${t}, Bekasi. Details and how to apply: ${u}`, none: 'There are no open positions at the moment.', loc: 'en-GB',
         su: 'Application: ', body: p => `Hi BAE,\n\nI would like to apply for the ${p} position.\n\nName:\nPhone:\n\nMy CV and portfolio are attached.\n\nThank you.`,
         gsu: 'Career Inquiry', gbody: 'Hi BAE,\n\nI would like to introduce myself.\n\nName:\nPhone:\nField:\n\nMy CV and portfolio are attached.\n\nThank you.' },
-  id: { q: 'Kualifikasi', d: 'Tugas', apply: 'Lamar lewat email', share: 'Bagikan', file: 'CV dan portofolio dalam satu PDF, maks. 10 MB', copy: 'Salin tautan', copied: 'Tautan tersalin', post: 'Post Instagram', story: 'Story Instagram',
+  id: { q: 'Kualifikasi', d: 'Tugas', apply: 'Lamar lewat email', share: 'Bagikan', file: 'CV dan portofolio dalam satu PDF, maks. 10 MB', copy: 'Salin tautan', copied: 'Tautan tersalin', ig: 'Gambar Instagram',
         wa: (t, u) => `BAE membuka lowongan: ${t}, Bekasi. Detail dan cara melamar: ${u}`, none: 'Saat ini belum ada posisi yang dibuka.', loc: 'id-ID',
         su: 'Lamaran: ', body: p => `Halo BAE,\n\nSaya ingin melamar posisi ${p}.\n\nNama:\nNomor telepon:\n\nCV dan portofolio saya lampirkan.\n\nTerima kasih.`,
         gsu: 'Lamaran Kerja', gbody: 'Halo BAE,\n\nSaya ingin memperkenalkan diri.\n\nNama:\nNomor telepon:\nBidang:\n\nCV dan portofolio saya lampirkan.\n\nTerima kasih.' },
-  zh: { q: '任职要求', d: '工作职责', apply: '通过邮件申请', share: '分享', file: '简历与作品集请合并为一个 PDF，不超过 10 MB', copy: '复制链接', copied: '链接已复制', post: 'Instagram 帖子', story: 'Instagram 快拍',
+  zh: { q: '任职要求', d: '工作职责', apply: '通过邮件申请', share: '分享', file: '简历与作品集请合并为一个 PDF，不超过 10 MB', copy: '复制链接', copied: '链接已复制', ig: 'Instagram 图片',
         wa: (t, u) => `BAE 正在招聘：${t}，Bekasi。详情及申请方式：${u}`, none: '目前暂无招聘职位。', loc: 'zh-CN',
         su: '职位申请：', body: p => `您好 BAE，\n\n我想申请 ${p} 职位。\n\n姓名：\n电话：\n\n随信附上我的简历与作品集。\n\n谢谢。`,
         gsu: '求职咨询', gbody: '您好 BAE，\n\n我想向您介绍自己。\n\n姓名：\n电话：\n专业领域：\n\n随信附上我的简历与作品集。\n\n谢谢。' }
@@ -1405,9 +1405,8 @@ const gmailTo = (su, body) => 'https://mail.google.com/mail/?view=cm&fs=1&to=ban
           <a href="https://wa.me/?text=${encodeURIComponent(CR.wa(j.en.t, shareUrl(j)))}" target="_blank" rel="noopener">WhatsApp</a>
           <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl(j))}" target="_blank" rel="noopener">LinkedIn</a>
           <button type="button" data-copy="${shareUrl(j)}">${CR.copy}</button>
-          ${PHONE ? `<a href="careers/${j.slug}/post.jpg" data-img download="BAE - ${j.en.t}.jpg">Instagram</a>`
-            : `<a href="careers/${j.slug}/post.jpg" download="BAE - ${j.en.t} - post.jpg">${CR.post}</a>
-          <a href="careers/${j.slug}/story.jpg" download="BAE - ${j.en.t} - story.jpg">${CR.story}</a>`}
+          ${PHONE ? `<a href="careers/${j.slug}/instagram.jpg" data-img download="BAE - ${j.en.t}.jpg">Instagram</a>`
+            : `<a href="careers/${j.slug}/instagram.jpg" download="BAE - ${j.en.t}.jpg">${CR.ig}</a>`}
           </div>
         </div>
       </div>
