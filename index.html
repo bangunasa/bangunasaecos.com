@@ -250,6 +250,25 @@
       .es-r { font-size: .72rem; line-height: 1.3; margin-top: 1px; }
     }
 
+    /* ── careers ── */
+    .cr-p { color: var(--ink-2); margin-top: 20px; max-width: 56ch; font-size: 1.05rem; }
+    .cr-l { margin-top: clamp(48px, 6vw, 80px); }
+    .jobs { margin-top: 16px; border-top: 1px solid var(--ink); }
+    .job { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); padding: 28px 0 36px; border-bottom: 1px solid var(--line); }
+    .job-t { font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+    .job-s { color: var(--ink-2); margin-top: 4px; }
+    .job-m { font-size: .85rem; color: var(--muted); margin-top: 14px; line-height: 1.6; }
+    .job .btn { margin-top: 22px; }
+    .job h3 { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .job ul { list-style: none; }
+    .job li { padding: 9px 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .95rem; }
+    .job li:first-child { border-top: 0; padding-top: 0; }
+    .jobs-none { padding: 28px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+    .cr-gen { margin-top: clamp(40px, 5vw, 72px); display: flex; justify-content: space-between; align-items: center; gap: 24px 32px; flex-wrap: wrap; }
+    .cr-gh { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 600; letter-spacing: -.02em; }
+    .cr-gen p { color: var(--ink-2); margin-top: 6px; max-width: 52ch; }
+    @media (max-width: 1000px) { .job { grid-template-columns: 1fr; gap: 28px; } }
+
     /* ── services ── */
     
     .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
@@ -477,6 +496,7 @@
       <li><a href="#index" data-i18n="nav.index">Index</a></li>
       <li><a href="#about" data-i18n="nav.about">About</a></li>
       <li><a href="#services" data-i18n="nav.services">Services</a></li>
+<li><a href="#careers" data-i18n="nav.careers">Careers</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       <li class="nav-lang lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="id">ID</button><button data-lang="zh">中文</button></li>
     </ul>
@@ -648,6 +668,24 @@
   </div>
 </section>
 
+<!-- CAREERS -->
+<section id="careers" class="view sec">
+  <div class="wrap">
+    <p class="label" data-i18n="nav.careers">Careers</p>
+    <h1 class="pg-h" data-i18n="cr.h">Build your career where design meets construction.</h1>
+    <p class="cr-p" data-i18n="cr.p">BAE brings designers and builders to the same table. If you want to be part of that, we would like to hear from you.</p>
+    <p class="label cr-l" data-i18n="cr.open">Open positions</p>
+    <div class="jobs" id="jobs"></div>
+    <div class="cr-gen">
+      <div>
+        <h2 class="cr-gh" data-i18n="cr.gen.h">No role that fits right now?</h2>
+        <p data-i18n="cr.gen.p">You are welcome to send your CV and portfolio at any time.</p>
+      </div>
+      <a class="btn btn-dark" id="crGen" target="_blank" rel="noopener"><span data-i18n="cr.gen.btn">Send your CV</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact" class="view sec">
   <div class="wrap">
@@ -720,6 +758,13 @@ const I18N = {
   'nav.about': { id: 'Tentang', zh: '关于' },
   'nav.services': { id: 'Layanan', zh: '服务' },
   'nav.contact': { id: 'Kontak', zh: '联系' },
+  'nav.careers': { id: 'Karier', zh: '招聘' },
+  'cr.h': { id: 'Berkarier di tempat desain bertemu konstruksi.', zh: '在设计与施工交汇之处，发展您的事业。' },
+  'cr.p': { id: 'BAE mempertemukan perancang dan pelaksana di satu meja. Jika Anda ingin menjadi bagian darinya, kami ingin mengenal Anda.', zh: 'BAE 让设计师与建造者同坐一桌。如果您希望成为其中一员，我们期待认识您。' },
+  'cr.open': { id: 'Posisi yang dibuka', zh: '招聘职位' },
+  'cr.gen.h': { id: 'Belum ada posisi yang sesuai?', zh: '暂时没有合适的职位？' },
+  'cr.gen.p': { id: 'Anda dipersilakan mengirimkan CV dan portofolio kapan saja.', zh: '欢迎您随时发送简历与作品集。' },
+  'cr.gen.btn': { id: 'Kirim CV', zh: '发送简历' },
   'cta.start': { id: 'Mulai proyek', zh: '洽谈项目' },
   'hero.label': { id: 'Arsitektur &middot; Interior &middot; Perencanaan &middot; Konstruksi &middot; Indonesia', zh: '建筑 &middot; 室内 &middot; 规划 &middot; 施工 &middot; 印度尼西亚' },
   'hero.h1': { id: 'Mewujudkan gagasan menjadi nyata.', zh: '将构想筑成现实。' },
@@ -1065,7 +1110,7 @@ const $ = s => document.querySelector(s)
 const stacked = matchMedia('(max-width: 1000px)').matches   // project view as one scrolling column
 
 /* ─── Tabs: the hash picks the page (#works, #about, #services, #contact) ── */
-const VIEWS = ['works','index','about','services','contact']
+const VIEWS = ['works','index','about','services','careers','contact']
 function show() {
   const h = location.hash.slice(1)
   const v = VIEWS.includes(h) ? h : 'works'
@@ -1305,6 +1350,50 @@ $('#pm-nextp').addEventListener('click', () => openProject(WORKS[(wIdx() + 1) % 
 $('#pm-prevp').addEventListener('click', () => openProject(WORKS[(wIdx() - 1 + WORKS.length) % WORKS.length].id))
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pm.classList.contains('open')) closeProject() })
 if (location.hash.startsWith('#project-')) openProject(location.hash.slice(9), false)
+
+/* ─── Careers: open positions. No closing date is shown; take a position out of JOBS to close it ── */
+const JOBS = [
+  { key: 'qs', loc: 'Bekasi, Indonesia',
+    en: { t: 'Quantity Surveyor', s: 'Architecture & Interior',
+      q: ['Diploma (D3) or bachelor\'s degree in Civil Engineering, Architecture, or a related field', 'Fresh graduates are welcome', 'Able to read working drawings', 'Proficient in Excel; AutoCAD and BIM are a plus', 'Detail-oriented and ready to work on site'],
+      d: ['Calculate work volumes for architecture and interior', 'Prepare the bill of quantities (BoQ) and cost estimate (RAB)', 'Survey material prices and vendors', 'Record site progress and variation orders'] },
+    id: { t: 'Quantity Surveyor', s: 'Arsitektur & Interior',
+      q: ['D3/S1 Teknik Sipil, Arsitektur, atau bidang terkait', 'Fresh graduate dipersilakan', 'Mampu membaca gambar kerja', 'Menguasai Excel; AutoCAD dan BIM menjadi nilai tambah', 'Teliti dan siap bekerja di lapangan'],
+      d: ['Menghitung volume pekerjaan arsitektur dan interior', 'Menyusun BoQ dan RAB', 'Melakukan survei harga material dan vendor', 'Melakukan opname progres serta pekerjaan tambah kurang'] },
+    zh: { t: 'Quantity Surveyor（工料测量师）', s: '建筑与室内',
+      q: ['土木工程、建筑学或相关专业大专 (D3) 或本科学历', '欢迎应届毕业生', '能够读懂施工图', '熟练使用 Excel，会 AutoCAD 或 BIM 者优先', '细致认真，可到工地现场工作'],
+      d: ['计算建筑与室内工程量', '编制工程量清单 (BoQ) 与预算 (RAB)', '调查材料价格与供应商', '现场进度核量及增减工程核算'] } }
+]
+const CR = {
+  en: { q: 'Qualifications', d: 'Responsibilities', apply: 'Apply by email', none: 'There are no open positions at the moment.', loc: 'en-GB',
+        su: 'Application: ', body: p => `Hi BAE,\n\nI would like to apply for the ${p} position.\n\nName:\nPhone:\n\nMy CV and portfolio are attached.\n\nThank you.`,
+        gsu: 'Career Inquiry', gbody: 'Hi BAE,\n\nI would like to introduce myself.\n\nName:\nPhone:\nField:\n\nMy CV and portfolio are attached.\n\nThank you.' },
+  id: { q: 'Kualifikasi', d: 'Tugas', apply: 'Lamar lewat email', none: 'Saat ini belum ada posisi yang dibuka.', loc: 'id-ID',
+        su: 'Lamaran: ', body: p => `Halo BAE,\n\nSaya ingin melamar posisi ${p}.\n\nNama:\nNomor telepon:\n\nCV dan portofolio saya lampirkan.\n\nTerima kasih.`,
+        gsu: 'Lamaran Kerja', gbody: 'Halo BAE,\n\nSaya ingin memperkenalkan diri.\n\nNama:\nNomor telepon:\nBidang:\n\nCV dan portofolio saya lampirkan.\n\nTerima kasih.' },
+  zh: { q: '任职要求', d: '工作职责', apply: '通过邮件申请', none: '目前暂无招聘职位。', loc: 'zh-CN',
+        su: '职位申请：', body: p => `您好 BAE，\n\n我想申请 ${p} 职位。\n\n姓名：\n电话：\n\n随信附上我的简历与作品集。\n\n谢谢。`,
+        gsu: '求职咨询', gbody: '您好 BAE，\n\n我想向您介绍自己。\n\n姓名：\n电话：\n专业领域：\n\n随信附上我的简历与作品集。\n\n谢谢。' }
+}[LANG]
+const gmailTo = (su, body) => 'https://mail.google.com/mail/?view=cm&fs=1&to=bangunasa@bangunasaecos.com&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body)
+{
+  const open = JOBS
+  const ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
+  $('#jobs').innerHTML = open.length ? open.map(j => {
+    const t = j[LANG] || j.en
+    return `<article class="job">
+      <div>
+        <h2 class="job-t">${t.t}</h2>
+        <p class="job-s">${t.s}</p>
+        <p class="job-m">${LANG === 'zh' ? 'Bekasi，印度尼西亚' : j.loc}</p>
+        <a class="btn btn-dark" href="${gmailTo(CR.su + j.en.t, CR.body(j.en.t))}" target="_blank" rel="noopener">${CR.apply} ${ARROW}</a>
+      </div>
+      <div><h3>${CR.q}</h3><ul>${t.q.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div><h3>${CR.d}</h3><ul>${t.d.map(x => `<li>${x}</li>`).join('')}</ul></div>
+    </article>`
+  }).join('') : `<p class="jobs-none">${CR.none}</p>`
+  $('#crGen').href = gmailTo(CR.gsu, CR.gbody)
+}
 
 /* ─── Nav ── */
 const menu = $('#navMenu'), ham = $('#hamburger')
