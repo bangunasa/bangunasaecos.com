@@ -265,6 +265,8 @@
     .job-shm { position: absolute; left: 0; top: 100%; margin-top: 6px; min-width: 100%; width: max-content; background: #fff; border: 1px solid var(--ink); z-index: 5; }
     .job-shm a, .job-shm button { display: block; width: 100%; text-align: left; font: inherit; font-size: .9rem; font-weight: 500; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line); padding: 12px 18px; cursor: pointer; }
     .job-shm > :first-child { border-top: 0; }
+    .job-shm small { display: block; font-size: .72rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .job-shm a:hover small { color: inherit; }
     .job-shm a:hover, .job-shm button:hover { background: var(--ink); color: #fff; }
     .job h3 { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
     .job ul { list-style: none; }
@@ -1372,15 +1374,15 @@ const JOBS = [
       d: ['计算建筑与室内工程量', '编制工程量清单 (BoQ) 与预算 (RAB)', '调查材料价格与供应商', '现场进度核量及增减工程核算'] } }
 ]
 const CR = {
-  en: { q: 'Qualifications', d: 'Responsibilities', apply: 'Apply by email', share: 'Share', file: 'CV and portfolio in one PDF, max. 10 MB', copy: 'Copy link', copied: 'Link copied', ig: 'Instagram image',
+  en: { q: 'Qualifications', d: 'Responsibilities', apply: 'Apply by email', share: 'Share', file: 'CV and portfolio in one PDF, max. 10 MB', copy: 'Copy link', copied: 'Link copied', ig: 'Download poster', igs: 'For Instagram &amp; other social media', igm: 'Instagram &amp; more',
         wa: (t, u) => `BAE is hiring: ${t}, Bekasi. Details and how to apply: ${u}`, none: 'There are no open positions at the moment.', loc: 'en-GB',
         su: 'Application: ', body: p => `Hi BAE,\n\nI would like to apply for the ${p} position.\n\nName:\nPhone:\n\nMy CV and portfolio are attached.\n\nThank you.`,
         gsu: 'Career Inquiry', gbody: 'Hi BAE,\n\nI would like to introduce myself.\n\nName:\nPhone:\nField:\n\nMy CV and portfolio are attached.\n\nThank you.' },
-  id: { q: 'Kualifikasi', d: 'Tugas', apply: 'Lamar lewat email', share: 'Bagikan', file: 'CV dan portofolio dalam satu PDF, maks. 10 MB', copy: 'Salin tautan', copied: 'Tautan tersalin', ig: 'Gambar Instagram',
+  id: { q: 'Kualifikasi', d: 'Tugas', apply: 'Lamar lewat email', share: 'Bagikan', file: 'CV dan portofolio dalam satu PDF, maks. 10 MB', copy: 'Salin tautan', copied: 'Tautan tersalin', ig: 'Unduh poster', igs: 'Untuk Instagram &amp; media sosial lain', igm: 'Instagram &amp; lainnya',
         wa: (t, u) => `BAE membuka lowongan: ${t}, Bekasi. Detail dan cara melamar: ${u}`, none: 'Saat ini belum ada posisi yang dibuka.', loc: 'id-ID',
         su: 'Lamaran: ', body: p => `Halo BAE,\n\nSaya ingin melamar posisi ${p}.\n\nNama:\nNomor telepon:\n\nCV dan portofolio saya lampirkan.\n\nTerima kasih.`,
         gsu: 'Lamaran Kerja', gbody: 'Halo BAE,\n\nSaya ingin memperkenalkan diri.\n\nNama:\nNomor telepon:\nBidang:\n\nCV dan portofolio saya lampirkan.\n\nTerima kasih.' },
-  zh: { q: '任职要求', d: '工作职责', apply: '通过邮件申请', share: '分享', file: '简历与作品集请合并为一个 PDF，不超过 10 MB', copy: '复制链接', copied: '链接已复制', ig: 'Instagram 图片',
+  zh: { q: '任职要求', d: '工作职责', apply: '通过邮件申请', share: '分享', file: '简历与作品集请合并为一个 PDF，不超过 10 MB', copy: '复制链接', copied: '链接已复制', ig: '下载海报', igs: '适用于 Instagram 等社交平台', igm: 'Instagram 及更多',
         wa: (t, u) => `BAE 正在招聘：${t}，Bekasi。详情及申请方式：${u}`, none: '目前暂无招聘职位。', loc: 'zh-CN',
         su: '职位申请：', body: p => `您好 BAE，\n\n我想申请 ${p} 职位。\n\n姓名：\n电话：\n\n随信附上我的简历与作品集。\n\n谢谢。`,
         gsu: '求职咨询', gbody: '您好 BAE，\n\n我想向您介绍自己。\n\n姓名：\n电话：\n专业领域：\n\n随信附上我的简历与作品集。\n\n谢谢。' }
@@ -1405,8 +1407,8 @@ const gmailTo = (su, body) => 'https://mail.google.com/mail/?view=cm&fs=1&to=ban
           <a href="https://wa.me/?text=${encodeURIComponent(CR.wa(j.en.t, shareUrl(j)))}" target="_blank" rel="noopener">WhatsApp</a>
           <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl(j))}" target="_blank" rel="noopener">LinkedIn</a>
           <button type="button" data-copy="${shareUrl(j)}">${CR.copy}</button>
-          ${PHONE ? `<a href="careers/${j.slug}/instagram.jpg" data-img download="BAE - ${j.en.t}.jpg">Instagram</a>`
-            : `<a href="careers/${j.slug}/instagram.jpg" download="BAE - ${j.en.t}.jpg">${CR.ig}</a>`}
+          ${PHONE ? `<a href="careers/${j.slug}/instagram.jpg" data-img download="BAE - ${j.en.t}.jpg">${CR.igm}</a>`
+            : `<a href="careers/${j.slug}/instagram.jpg" download="BAE - ${j.en.t}.jpg">${CR.ig}<small>${CR.igs}</small></a>`}
           </div>
         </div>
       </div>
@@ -1421,6 +1423,8 @@ const gmailTo = (su, body) => 'https://mail.google.com/mail/?view=cm&fs=1&to=ban
     const t = e.target.closest('.job-shb'), c = e.target.closest('[data-copy]')
     if (t) {
       const m = t.nextElementSibling, was = m.hidden; shut(); m.hidden = !was; t.setAttribute('aria-expanded', String(was))
+      m.style.left = m.style.right = ''
+      if (was && m.getBoundingClientRect().right > innerWidth - 8) { m.style.left = 'auto'; m.style.right = '0' }
       if (was && navigator.share && navigator.canShare) m.querySelectorAll('[data-img]').forEach(a => {
         if (!IMG[a.href]) fetch(a.href).then(r => r.blob()).then(b => { IMG[a.href] = new File([b], a.download, { type: 'image/jpeg' }) }).catch(() => {})
       })
