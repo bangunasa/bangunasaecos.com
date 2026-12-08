@@ -259,6 +259,13 @@
     .job-s { color: var(--ink-2); margin-top: 4px; }
     .job-m { font-size: .85rem; color: var(--muted); margin-top: 14px; line-height: 1.6; }
     .job .btn { margin-top: 22px; }
+    .job-sh { position: relative; display: inline-block; vertical-align: top; margin-left: 6px; }
+    .job-shb { background: none; color: var(--ink); cursor: pointer; font-family: inherit; }
+    .job-shb:hover, .job-shb[aria-expanded="true"] { border-color: var(--blue); color: var(--blue); }
+    .job-shm { position: absolute; left: 0; top: 100%; margin-top: 6px; min-width: 100%; width: max-content; background: #fff; border: 1px solid var(--ink); z-index: 5; }
+    .job-shm a, .job-shm button { display: block; width: 100%; text-align: left; font: inherit; font-size: .9rem; font-weight: 500; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line); padding: 12px 18px; cursor: pointer; }
+    .job-shm > :first-child { border-top: 0; }
+    .job-shm a:hover, .job-shm button:hover { background: var(--ink); color: #fff; }
     .job h3 { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
     .job ul { list-style: none; }
     .job li { padding: 9px 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .95rem; }
@@ -679,7 +686,7 @@
     <div class="cr-gen">
       <div>
         <h2 class="cr-gh" data-i18n="cr.gen.h">No role that fits right now?</h2>
-        <p data-i18n="cr.gen.p">You are welcome to send your CV and portfolio at any time.</p>
+        <p data-i18n="cr.gen.p">You are welcome to send your CV and portfolio at any time, in one PDF of no more than 10 MB.</p>
       </div>
       <a class="btn btn-dark" id="crGen" target="_blank" rel="noopener"><span data-i18n="cr.gen.btn">Send your CV</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     </div>
@@ -763,7 +770,7 @@ const I18N = {
   'cr.p': { id: 'BAE mempertemukan perancang dan pelaksana di satu meja. Jika Anda ingin menjadi bagian darinya, kami ingin mengenal Anda.', zh: 'BAE 让设计师与建造者同坐一桌。如果您希望成为其中一员，我们期待认识您。' },
   'cr.open': { id: 'Posisi yang dibuka', zh: '招聘职位' },
   'cr.gen.h': { id: 'Belum ada posisi yang sesuai?', zh: '暂时没有合适的职位？' },
-  'cr.gen.p': { id: 'Anda dipersilakan mengirimkan CV dan portofolio kapan saja.', zh: '欢迎您随时发送简历与作品集。' },
+  'cr.gen.p': { id: 'Anda dipersilakan mengirimkan CV dan portofolio kapan saja, dalam satu PDF berukuran maksimal 10 MB.', zh: '欢迎您随时发送简历与作品集，请合并为一个不超过 10 MB 的 PDF。' },
   'cr.gen.btn': { id: 'Kirim CV', zh: '发送简历' },
   'cta.start': { id: 'Mulai proyek', zh: '洽谈项目' },
   'hero.label': { id: 'Arsitektur &middot; Interior &middot; Perencanaan &middot; Konstruksi &middot; Indonesia', zh: '建筑 &middot; 室内 &middot; 规划 &middot; 施工 &middot; 印度尼西亚' },
@@ -1353,7 +1360,7 @@ if (location.hash.startsWith('#project-')) openProject(location.hash.slice(9), f
 
 /* ─── Careers: open positions. No closing date is shown; take a position out of JOBS to close it ── */
 const JOBS = [
-  { key: 'qs', loc: 'Bekasi, Indonesia',
+  { key: 'qs', slug: 'quantity-surveyor', loc: 'Bekasi, Indonesia',
     en: { t: 'Quantity Surveyor', s: 'Architecture & Interior',
       q: ['Diploma (D3) or bachelor\'s degree in Civil Engineering, Architecture, or a related field', 'Fresh graduates are welcome', 'Able to read working drawings', 'Proficient in Excel; AutoCAD and BIM are a plus', 'Detail-oriented and ready to work on site'],
       d: ['Calculate work volumes for architecture and interior', 'Prepare the bill of quantities (BoQ) and cost estimate (RAB)', 'Survey material prices and vendors', 'Record site progress and variation orders'] },
@@ -1365,13 +1372,16 @@ const JOBS = [
       d: ['计算建筑与室内工程量', '编制工程量清单 (BoQ) 与预算 (RAB)', '调查材料价格与供应商', '现场进度核量及增减工程核算'] } }
 ]
 const CR = {
-  en: { q: 'Qualifications', d: 'Responsibilities', apply: 'Apply by email', none: 'There are no open positions at the moment.', loc: 'en-GB',
+  en: { q: 'Qualifications', d: 'Responsibilities', apply: 'Apply by email', share: 'Share', file: 'CV and portfolio in one PDF, max. 10 MB', copy: 'Copy link', copied: 'Link copied', post: 'Instagram post', story: 'Instagram story',
+        wa: (t, u) => `BAE is hiring: ${t}, Bekasi. Details and how to apply: ${u}`, none: 'There are no open positions at the moment.', loc: 'en-GB',
         su: 'Application: ', body: p => `Hi BAE,\n\nI would like to apply for the ${p} position.\n\nName:\nPhone:\n\nMy CV and portfolio are attached.\n\nThank you.`,
         gsu: 'Career Inquiry', gbody: 'Hi BAE,\n\nI would like to introduce myself.\n\nName:\nPhone:\nField:\n\nMy CV and portfolio are attached.\n\nThank you.' },
-  id: { q: 'Kualifikasi', d: 'Tugas', apply: 'Lamar lewat email', none: 'Saat ini belum ada posisi yang dibuka.', loc: 'id-ID',
+  id: { q: 'Kualifikasi', d: 'Tugas', apply: 'Lamar lewat email', share: 'Bagikan', file: 'CV dan portofolio dalam satu PDF, maks. 10 MB', copy: 'Salin tautan', copied: 'Tautan tersalin', post: 'Post Instagram', story: 'Story Instagram',
+        wa: (t, u) => `BAE membuka lowongan: ${t}, Bekasi. Detail dan cara melamar: ${u}`, none: 'Saat ini belum ada posisi yang dibuka.', loc: 'id-ID',
         su: 'Lamaran: ', body: p => `Halo BAE,\n\nSaya ingin melamar posisi ${p}.\n\nNama:\nNomor telepon:\n\nCV dan portofolio saya lampirkan.\n\nTerima kasih.`,
         gsu: 'Lamaran Kerja', gbody: 'Halo BAE,\n\nSaya ingin memperkenalkan diri.\n\nNama:\nNomor telepon:\nBidang:\n\nCV dan portofolio saya lampirkan.\n\nTerima kasih.' },
-  zh: { q: '任职要求', d: '工作职责', apply: '通过邮件申请', none: '目前暂无招聘职位。', loc: 'zh-CN',
+  zh: { q: '任职要求', d: '工作职责', apply: '通过邮件申请', share: '分享', file: '简历与作品集请合并为一个 PDF，不超过 10 MB', copy: '复制链接', copied: '链接已复制', post: 'Instagram 帖子', story: 'Instagram 快拍',
+        wa: (t, u) => `BAE 正在招聘：${t}，Bekasi。详情及申请方式：${u}`, none: '目前暂无招聘职位。', loc: 'zh-CN',
         su: '职位申请：', body: p => `您好 BAE，\n\n我想申请 ${p} 职位。\n\n姓名：\n电话：\n\n随信附上我的简历与作品集。\n\n谢谢。`,
         gsu: '求职咨询', gbody: '您好 BAE，\n\n我想向您介绍自己。\n\n姓名：\n电话：\n专业领域：\n\n随信附上我的简历与作品集。\n\n谢谢。' }
 }[LANG]
@@ -1379,20 +1389,43 @@ const gmailTo = (su, body) => 'https://mail.google.com/mail/?view=cm&fs=1&to=ban
 {
   const open = JOBS
   const ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
+  const shareUrl = j => 'https://bangunasaecos.com/careers/' + j.slug + '/'
   $('#jobs').innerHTML = open.length ? open.map(j => {
     const t = j[LANG] || j.en
     return `<article class="job">
       <div>
         <h2 class="job-t">${t.t}</h2>
         <p class="job-s">${t.s}</p>
-        <p class="job-m">${LANG === 'zh' ? 'Bekasi，印度尼西亚' : j.loc}</p>
+        <p class="job-m">${LANG === 'zh' ? 'Bekasi，印度尼西亚' : j.loc}<br>${CR.file}</p>
         <a class="btn btn-dark" href="${gmailTo(CR.su + j.en.t, CR.body(j.en.t))}" target="_blank" rel="noopener">${CR.apply} ${ARROW}</a>
+        <div class="job-sh"><button type="button" class="btn job-shb" aria-expanded="false">${CR.share} <svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg></button>
+          <div class="job-shm" hidden>
+          <a href="https://wa.me/?text=${encodeURIComponent(CR.wa(j.en.t, shareUrl(j)))}" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl(j))}" target="_blank" rel="noopener">LinkedIn</a>
+          <button type="button" data-copy="${shareUrl(j)}">${CR.copy}</button>
+          <a href="careers/${j.slug}/post.jpg" download="BAE - ${j.en.t} - post.jpg">${CR.post}</a>
+          <a href="careers/${j.slug}/story.jpg" download="BAE - ${j.en.t} - story.jpg">${CR.story}</a>
+          </div>
+        </div>
       </div>
       <div><h3>${CR.q}</h3><ul>${t.q.map(x => `<li>${x}</li>`).join('')}</ul></div>
       <div><h3>${CR.d}</h3><ul>${t.d.map(x => `<li>${x}</li>`).join('')}</ul></div>
     </article>`
   }).join('') : `<p class="jobs-none">${CR.none}</p>`
   $('#crGen').href = gmailTo(CR.gsu, CR.gbody)
+  const shut = () => document.querySelectorAll('.job-shm').forEach(m => { m.hidden = true; m.previousElementSibling.setAttribute('aria-expanded', 'false') })
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.job-shb'), c = e.target.closest('[data-copy]')
+    if (t) { const m = t.nextElementSibling, was = m.hidden; shut(); m.hidden = !was; t.setAttribute('aria-expanded', String(was)); return }
+    if (c) {
+      const done = () => { c.textContent = CR.copied; setTimeout(() => { c.textContent = CR.copy; shut() }, 1200) }
+      if (navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(done, () => prompt(CR.copy, c.dataset.copy))
+      else prompt(CR.copy, c.dataset.copy)
+      return
+    }
+    shut()
+  })
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') shut() })
 }
 
 /* ─── Nav ── */
