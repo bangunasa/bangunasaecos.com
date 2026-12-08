@@ -327,7 +327,7 @@
     /* ── index: every project as one sortable list, each row opens in place ── */
     .ix-count { font-size: .9rem; font-weight: 500; color: var(--muted); }
     .ix { border-top: 1px solid var(--ink); }
-    .ix-h, .ix-r { display: grid; grid-template-columns: 44px minmax(0, 2.4fr) minmax(0, 1.3fr) minmax(0, 1.1fr) minmax(0, 1.4fr) 32px; gap: 20px; align-items: center; }
+    .ix-h, .ix-r { display: grid; grid-template-columns: 44px minmax(0, 2.4fr) minmax(0, 1.3fr) minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, .6fr) 32px; gap: 20px; align-items: center; }
     .ix-no { font-size: .85rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
     .ix-h { padding: 12px 0; border-bottom: 1px solid var(--line); }
     .ix-h button { text-align: left; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; transition: color .2s; }
@@ -371,7 +371,7 @@
     /* ── responsive ── */
     @media (max-width: 1000px) {
       .ix-h, .ix-r { grid-template-columns: 40px minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1.5fr) 28px; }
-      .ix .ix-sc { display: none; }
+      .ix .ix-sc, .ix .ix-yr { display: none; }
       .nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px var(--gut) 16px; }
       .nav-menu.open { display: flex; }
       .nav-menu a { display: block; padding: 14px 0; font-size: 1rem; border-bottom: 1px solid var(--line); }
@@ -537,6 +537,7 @@
         <button data-k="cat" class="ix-ca" role="columnheader" data-i18n="ix.cat">Category <i></i></button>
         <button data-k="role" class="ix-sc" role="columnheader" data-i18n="ix.scope">Scope <i></i></button>
         <button data-k="state" role="columnheader" data-i18n="ix.status">Status <i></i></button>
+        <button data-k="year" class="ix-yr" role="columnheader" data-i18n="ix.year">Year <i></i></button>
         <span></span>
       </div>
       <div id="ixList"></div>
@@ -731,6 +732,7 @@ const I18N = {
   'ix.cat': { id: 'Kategori <i></i>', zh: '类别 <i></i>' },
   'ix.scope': { id: 'Lingkup <i></i>', zh: '范围 <i></i>' },
   'ix.status': { id: 'Status <i></i>', zh: '状态 <i></i>' },
+  'ix.year': { id: 'Tahun <i></i>', zh: '年份 <i></i>' },
   'about.label': { id: 'Tentang BAE', zh: '关于 BAE' },
   'about.h': { id: 'Satu tim, dari sketsa pertama hingga serah terima.', zh: '一个团队，从第一张草图到最终交付。' },
   'about.intro': {
@@ -822,6 +824,7 @@ const LBL = {
   'Masterplanning': { id: 'Master Plan', zh: '总体规划' },
   'Commercial': { id: 'Komersial', zh: '商业' },
   'Institutional': { id: 'Institusional', zh: '公共建筑' },
+  'Office': { id: 'Kantor', zh: '办公' },
   'Completed': { id: 'Selesai', zh: '已竣工' },
   'Ongoing construction': { id: 'Dalam pembangunan', zh: '施工中' },
   'In design': { id: 'Dalam desain', zh: '设计中' },
@@ -832,6 +835,7 @@ const LBL = {
   'Design & Build': { zh: '设计与施工' },
   'Category': { id: 'Kategori', zh: '类别' },
   'Status': { zh: '状态' },
+  'Year': { id: 'Tahun', zh: '年份' },
   'Scope': { id: 'Lingkup', zh: '范围' },
   'Site area': { id: 'Luas lahan', zh: '用地面积' },
   'View project': { id: 'Lihat proyek', zh: '查看项目' },
@@ -842,6 +846,12 @@ const T = s => (LBL[s] && LBL[s][LANG]) || s
 const TS = s => { const m = String(s).match(/^(.*?)(\s\d{4})?$/); return T(m[1]) + (m[2] || '') }   /* "Completed 2025": the year stays */
 /* project descriptions */
 const PROJ_T = {
+  southquarter: {
+    id: 'Dua lantai kantor pada denah berbentuk biji kacang, tinggi di dalam menara berfasad lengkung, dirancang untuk perusahaan dengan banyak departemen. Meja kerja disusun mengikuti lengkung fasad, sehingga setiap baris tetap mendapat cahaya alami dan pemandangan. Di antara baris-baris itu, satu keluarga furnitur modular membagi lantai menjadi tempat untuk bertemu, fokus, dan beristirahat sejenak: sofa bundar, bilik sudut, private box, dan bangku yang diselingi tanaman. Bentuknya diambil dari identitas perusahaan itu sendiri, yakni sudut lancip, segitiga, dan satu warna biru, lalu dilembutkan oleh lengkung bangunannya.',
+    zh: '位于弧形塔楼高处的两层办公空间，平面形如一粒豆子，为一家拥有多个部门的公司而设计。工位沿弧形立面排布，让每一排都能享有自然光与景观。在工位之间，一系列模块化家具将楼层划分为会面、专注与小憩的场所：圆形沙发、转角卡座、独立小间，以及穿插绿植的长凳。其造型取自公司自身的形象：锐角、三角形与单一的蓝色，并因建筑本身的弧线而变得柔和。' },
+  sschall: {
+    id: 'Sebuah aula untuk firma hukum di dalam menara perkantoran, yang harus menjadi banyak ruang sekaligus: seminar di satu hari, jamuan di hari berikutnya, dan lounge di antaranya. Jawabannya ada pada furnitur. Satu meja lengkung dan satu sofa lengkung dapat dirangkai menjadi busur, lingkaran, dan bentuk S, sehingga lantai yang sama bisa ditata berbaris menghadap panggung, berkumpul mengelilingi meja bundar, atau dilonggarkan menjadi kelompok kecil untuk berbincang. Panggung menjadi jangkar di satu ujung, sementara foyer dan dua ruang rapat berada di ujung lainnya, dibalut biru tua dan merah marun.',
+    zh: '位于写字楼内、为一家律师事务所设计的多功能厅，需要一室多用：今天是研讨会，明天是宴会，其间又是休憩交流的场所。答案就在家具之中。一张弧形桌与一张弧形沙发，可以组合成弧线、圆形与 S 形，让同一片地面既能排成面向舞台的座席，也能围绕圆桌而坐，或散开成适合交谈的小组。舞台居于一端，门厅与两间会议室位于另一端，整体以深蓝与酒红色包裹。' },
   strozzi: {
     id: 'Rumah dengan suasana hangat dan ramah, yang memberi penghuninya ruang untuk menikmati hidup, menemukan kenyamanan, bahkan menciptakan kenyamanannya sendiri. Ruang-ruangnya dibalut kabinet fungsional, sementara palet yang dipilih dengan cermat mempertegas rasa hangat yang mendalam. Pergeseran volume yang halus membentuk sudut-sudut intim dan ruang-ruang lapang, menghadirkan pengalaman ruang yang khas di setiap bagian rumah.',
     zh: '一座氛围温暖而亲切的住宅，让居住者享受生活、找到舒适，甚至创造属于自己的舒适。空间以实用的柜体包裹，细心挑选的色调加深了温暖的感受。体量的细微变化塑造出私密的角落与开阔的场景，让住宅的每一处都有独特的空间体验。' },
@@ -924,74 +934,84 @@ try { if (localStorage.getItem('bae-lang') === LANG && location.search.includes(
 /* ─── Project data (same as the live site) ───────────────────────── */
 const DIR = 'Image Project/_web/'
 const P = [
-  { id:'strozzi', name:'Strozzi', cat:'Residential', state:'done', status:'Completed 2025', role:'Design',
+  { id:'strozzi', name:'Strozzi', cat:'Residential', state:'done', status:'Completed', role:'Design', year:'2025',
     desc:'A home with a warm and inviting atmosphere, one that allows its residents to enjoy life, discover comfort, and even create their own. The spaces are wrapped with functional cabinetry, while a thoughtful palette reinforces a deep sense of warmth. Subtle shifts in volume shape intimate corners and generous moments, crafting a distinct spatial experience in every part of the house.',
     imgs:['Strozzi/1P5A4175-HDR-Pano.jpg','Strozzi/1P5A4202-HDR.jpg','Strozzi/1P5A4219-HDR.jpg','Strozzi/1P5A4248-HDR.jpg','Strozzi/1P5A4293-HDR.jpg','Strozzi/1P5A4306-HDR.jpg','Strozzi/1P5A4326-HDR-Pano.jpg','Strozzi/1P5A4353-HDR-Pano.jpg','Strozzi/1P5A4359-HDR.jpg','Strozzi/1P5A4402-HDR-Pano.jpg','Strozzi/1P5A4417-HDR.jpg','Strozzi/1P5A4439.jpg','Strozzi/1P5A4440.jpg','Strozzi/1P5A4444.jpg','Strozzi/1P5A4497-HDR.jpg','Strozzi/1P5A4501-HDR.jpg','Strozzi/1P5A4519-HDR-Pano.jpg'] },
-  { id:'bekasi', name:'Bekasi House', cat:'Residential', state:'done', status:'Completed', role:'Design & Build',
+  { id:'bekasi', name:'Bekasi House', cat:'Residential', state:'done', status:'Completed', role:'Design & Build', year:'2021',
     desc:'A white and green palette creates a refreshing and calming atmosphere. Geometric openings across multiple axes shape a dynamic spatial composition through contrast and layering. Carefully placed apertures enhance natural ventilation and daylight, creating a comfortable and immersive spatial experience.',
     imgs:['Bekasi House/BH-DSC00064-Pano.jpg','Bekasi House/BH-DSC00019.jpg','Bekasi House/BH-DSC00067.jpg','Bekasi House/BH-DSC00164.jpg','Bekasi House/BH-DSC00187.jpg','Bekasi House/BH-DSC00237.jpg','Bekasi House/BH-DSC00247.jpg','Bekasi House/BH-DSC00430-Pano.jpg','Bekasi House/BH-DSC00523.jpg','Bekasi House/BH-DSC00586.jpg','Bekasi House/BH-DSC00598.jpg','Bekasi House/BH-DSC00652.jpg','Bekasi House/BH-DSC00778.jpg','Bekasi House/BH-DSC00835-Pano.jpg'] },
-  { id:'schoolhall', name:'School Hall', cat:'Institutional', state:'done', status:'Completed 2025', role:'Design',
+  { id:'schoolhall', name:'School Hall', cat:'Institutional', state:'done', status:'Completed', role:'Design', year:'2025',
     desc:'A multifunctional space with a calm, layered atmosphere that introduces a new spatial typology within a school. It evokes a futuristic and modern impression, while its form subtly responds to acoustic comfort within the space.',
     imgs:['School Hall/SDH-DSC02202-Pano.jpg','School Hall/SDH-DSC02085-Pano.jpg','School Hall/SDH-DSC02211.jpg','School Hall/SDH-DSC02223.jpg','School Hall/SDH-DSC02275.jpg','School Hall/SDH-DSC02368.jpg','School Hall/SDH-DSC02395.jpg'] },
-  { id:'sunter', name:'Sunter House', cat:'Residential', state:'done', status:'Completed 2025', role:'Design',
+  { id:'sunter', name:'Sunter House', cat:'Residential', state:'done', status:'Completed', role:'Design', year:'2025',
     desc:'A modern house with a simple, minimalist, and elegant impression.',
     imgs:['Sunter House/0Z6A4143 copy.jpg','Sunter House/0Z6A4212 copy.jpg','Sunter House/0Z6A4281 copy.jpg'] },
-  { id:'fayt', name:'FAYT', cat:'Commercial', state:'done', status:'Completed 2024', role:'Design & Build',
+  { id:'fayt', name:'FAYT', cat:'Commercial', state:'done', status:'Completed', role:'Design & Build', year:'2024',
     desc:'A fun and thematic store, designed around the experience of its customers.',
     imgs:['FAYT/IMG_9261-1 HDR.jpg','FAYT/IMG_9204- 1 HDR.jpg','FAYT/IMG_9230- 1 HDR.jpg','FAYT/IMG_9264-1 HDR.jpg','FAYT/IMG_9270- 1 HDR.jpg','FAYT/IMG_9279-1 HDR.jpg','FAYT/IMG_9284-2 HDR.jpg'] },
-  { id:'jhouse', name:'J House', cat:'Residential', state:'done', status:'Completed 2025', role:'Design',
+  { id:'jhouse', name:'J House', cat:'Residential', state:'done', status:'Completed', role:'Design', year:'2025',
     desc:'One strong box becomes the focal point. Openness and spaciousness lead the design, while natural materials bring a more comfortable impression.',
     imgs:['J House/a.jpg','J House/d.jpg'] },
-  { id:'honolulu', name:'Honolulu', cat:'Residential', state:'done', status:'Completed 2024', role:'Design',
+  { id:'honolulu', name:'Honolulu', cat:'Residential', state:'done', status:'Completed', role:'Design', year:'2024',
     desc:'A compact apartment shaped by curved edges, with a simple and graceful touch.',
     imgs:['Honolulu/foto.jpeg'] },
-  { id:'kg', name:'KG', cat:'Residential', state:'done', status:'Completed 2026', role:'Design & Build',
+  { id:'kg', name:'KG', cat:'Residential', state:'done', status:'Completed', role:'Design & Build', year:'2026',
     desc:'An apartment transformed into a place of retreat, where every spatial component is optimized into a functional and purposeful space.',
     imgs:['KG/KGC-DSC05717.jpg','KG/KGC-DSC05381.jpg','KG/KGC-DSC05387.jpg','KG/KGC-DSC05595.jpg','KG/KGC-DSC05602.jpg','KG/KGC-DSC05603.jpg','KG/KGC-DSC05750.jpg','KG/KGC-DSC05804.jpg','KG/KGC-DSC05811.jpg','KG/KGC-DSC05827.jpg','KG/KGC-DSC05828.jpg','KG/KGC-DSC05844.jpg','KG/KGC-DSC05904.jpg'] },
-  { id:'tacondo', name:'TA Condo', cat:'Residential', state:'build', status:'Ongoing construction', role:'Design & Build',
+  { id:'tacondo', name:'TA Condo', cat:'Residential', state:'build', status:'Ongoing construction', role:'Design & Build', year:'2026',
     desc:'A condominium apartment conceived with a deliberate avoidance of sharp corners, favoring curved elements to shape its spatial and formal language. The design emphasizes a minimalist and modern expression, where fluid geometries are articulated with restraint to create a calm, refined identity.',
     imgs:['TA Condo/1.jpg','TA Condo/2.jpg','TA Condo/8.jpg','TA Condo/9.jpg','TA Condo/10.jpg'] },
-  { id:'padel', name:'Padel Club', cat:'Commercial', state:'idea', status:'Conceptual', role:'Design',
+  { id:'padel', name:'Padel Club', cat:'Commercial', state:'idea', status:'Conceptual', role:'Design', year:'2026',
     desc:'By lifting the main program upward, the building allows the lower level to operate more efficiently for operational needs while reducing its impact on the surrounding context. The facade is conceived as a critical interface, designed to capture public attention and define the identity of this commercial architecture.',
     imgs:['Padel Club/1.jpg','Padel Club/2.jpg','Padel Club/3.jpg','Padel Club/8.jpg','Padel Club/13.jpg'] },
-  { id:'bednco', name:'Bed n Co', cat:'Commercial', state:'build', status:'Ongoing construction', role:'Design',
+  { id:'bednco', name:'Bed n Co', cat:'Commercial', state:'build', status:'Ongoing construction', role:'Design', year:'2026',
     desc:'A composition of stacked building masses developed through an architectural massing study, in which each floor accommodates distinct functional programs. The building operates as a spatial framework for a multi-brand furniture company, while articulating an expression that balances warmth and monumentality.',
     imgs:['Bed n Co/1.jpg','Bed n Co/2.jpg'] },
-  { id:'piktwo', name:'PIK Two', cat:'Residential', state:'idea', status:'Conceptual', role:'Design & Build',
+  { id:'piktwo', name:'PIK Two', cat:'Residential', state:'idea', status:'Conceptual', role:'Design & Build', year:'2026',
     desc:'The house is articulated through layers of panels that sheath the interior spaces, bringing vitality to the architecture, while the color palette is curated to convey a subtle masculine character.',
     imgs:['PIK two/2.jpg','PIK two/3.jpg','PIK two/5.jpg'] },
-  { id:'bekasiboarding', name:'Living in a Cloud', cat:'Housing', state:'build', status:'Ongoing construction', role:'Design & Build',
+  { id:'bekasiboarding', name:'Living in a Cloud', cat:'Housing', state:'build', status:'Ongoing construction', role:'Design & Build', year:'2026',
     desc:'A boarding house in Bekasi, where the ground soaks up the sun all day. So the rooms leave the ground: the building starts as a simple box, then lifts off and hovers above the site, leaving a shaded, cooler space underneath. The box splits in two, bringing daylight into the middle and giving the breeze a path straight through. Then it softens. Rounded bays push out from the walls, so the rooms behind them gain a soft nook that feels different from an ordinary box room, while warm light frames every window. A cloud you can live in.',
     imgs:['Bekasi Boarding/1.jpg', 'Bekasi Boarding/2.mp4', 'Bekasi Boarding/3.jpg', 'Bekasi Boarding/4.jpg'] },
-  { id:'wangsa', name:'The Wangsa', cat:'Masterplanning', state:'build', status:'Ongoing construction', role:'Design', area:'2.6 ha',
+  { id:'wangsa', name:'The Wangsa', cat:'Masterplanning', state:'build', status:'Ongoing construction', role:'Design', year:'2026', area:'2.6 ha',
     desc:'A gated housing cluster in Singkawang, where rows of two-storey homes face quiet internal streets, set apart from the main road by a perimeter wall. Pitched roofs and a restrained palette give the neighbourhood a calm and unified character, while a shared pool at the corner offers residents a place to gather.',
     imgs:['The Wangsa/1.jpg'] },
-  { id:'grawisa', name:'Grawisa', cat:'Residential', state:'wip', status:'In design', role:'Design',
+  { id:'grawisa', name:'Grawisa', cat:'Residential', state:'wip', status:'In design', role:'Design', year:'2026',
     desc:'Three families living under one roof, each bringing its own character into a single building.',
     imgs:['Grawisa/3.jpg','Grawisa/7.jpg'] },
-  { id:'chouse', name:'C House', cat:'Residential', state:'build', status:'Ongoing construction', role:'Design',
+  { id:'chouse', name:'C House', cat:'Residential', state:'build', status:'Ongoing construction', role:'Design', year:'2026',
     desc:'Driven by the owner\'s dissatisfaction with the existing condition, the house was transformed through renovation, expanding its spatial capacity and embracing a more contemporary material expression.',
     imgs:['C House/1.jpg'] },
-  { id:'rrrhouse', name:'rrr House', cat:'Residential', state:'idea', status:'Conceptual', role:'Design',
+  { id:'rrrhouse', name:'rrr House', cat:'Residential', state:'idea', status:'Conceptual', role:'Design', year:'2026',
     desc:'A renovated house redefined with a modern architectural language, emphasizing a robust and solid presence.',
     imgs:['rrr House/6.jpg','rrr House/A.jpg','rrr House/3.jpg'] },
-  { id:'housingh', name:'HousingHousing', cat:'Housing', state:'idea', status:'Conceptual, ongoing', role:'Design',
+  { id:'housingh', name:'HousingHousing', cat:'Housing', state:'idea', status:'Conceptual, ongoing', role:'Design', year:'2025',
     desc:'',
     imgs:['HousingHousing/1.jpg'] },
-  { id:'java', name:'Somewhere in Java', cat:'Masterplanning', state:'idea', status:'Conceptual', role:'Design', area:'1.57 ha',
+  { id:'java', name:'Somewhere in Java', cat:'Masterplanning', state:'idea', status:'Conceptual', role:'Design', year:'2025', area:'1.57 ha',
     desc:'A housing concept that brings the warmth of village life into a planned neighbourhood. Clusters of pitched-roof homes are set along green-edged streets, while the edge of the site opens into a shared landscape of pavilions, a pool, and a greenhouse, a common ground for the community. A row of shophouses at the entrance welcomes everyday life into the neighbourhood.',
     imgs:['Somewhere in Java/1.jpg'] },
-  { id:'townhouse', name:'Town House in Singkawang', cat:'Housing', state:'idea', status:'Conceptual', role:'Design',
+  { id:'townhouse', name:'Town House in Singkawang', cat:'Housing', state:'idea', status:'Conceptual', role:'Design', year:'2025',
     desc:'A compact cluster of ten two-storey townhouses gathered around a single private lane. Each home is framed by a clean white volume and a sheltered carport, while a gated entrance keeps the lane quiet and safe for the families within.',
     imgs:['Town House in Singkawang/1.jpg'] },
-  { id:'musifork', name:'The Musi Fork', cat:'Housing', state:'wip', status:'In design', role:'Design',
+  { id:'musifork', name:'The Musi Fork', cat:'Housing', state:'wip', status:'In design', role:'Design', year:'2026',
     desc:'A boarding house in Palembang, a city that grew on water. The plan borrows the meeting of two rivers: two rows of rooms start out straight, then one steps inward toward the street, the way a river bends to join another. The gaps this leaves bring daylight down to the ground and let the breeze move through the middle of the building, while a round terracotta stair marks the meeting point at the entrance.', credit:'River map data © OpenStreetMap contributors',
-    imgs:['The Musi Fork/1.jpg', 'The Musi Fork/2.mp4', 'The Musi Fork/3.jpg', 'The Musi Fork/4.jpg'] }
+    imgs:['The Musi Fork/1.jpg', 'The Musi Fork/2.mp4', 'The Musi Fork/3.jpg', 'The Musi Fork/4.jpg'] },
+  { id:'southquarter', name:'The Blue Bean', cat:'Office', state:'idea', status:'Conceptual', role:'Design', year:'2026',
+    desc:'Two office floors on a bean-shaped plate, high in a curved tower, planned for a company of many departments. The desks follow the sweep of the facade, so every row keeps its daylight and its view. Between the rows, a family of modular furniture breaks the floor into places to meet, to focus, and to pause: round sofas, corner booths, private boxes, and benches threaded with planters. Its shapes are drawn from the company\'s own identity, sharp corners, triangles, and a single blue, softened by the curve of the building itself.',
+    imgs:['The Blue Bean/1.jpg', 'The Blue Bean/2.jpg', 'The Blue Bean/3.jpg', 'The Blue Bean/4.jpg', 'The Blue Bean/5.jpg', 'The Blue Bean/6.jpg', 'The Blue Bean/7.jpg', 'The Blue Bean/8.jpg', 'The Blue Bean/9.jpg', 'The Blue Bean/10.jpg', 'The Blue Bean/11.jpg'] },
+  { id:'sschall', name:'The Wiggle Room', cat:'Office', state:'idea', status:'Conceptual', role:'Design', year:'2026',
+    desc:'A hall for a law firm inside an office tower, asked to be many rooms in one: a seminar one day, a dinner the next, a lounge in between. The answer is in the furniture. One curved desk and one curved sofa combine into arcs, circles, and S-shapes, so the same floor can be set in rows facing the stage, gathered around round tables, or loosened into small clusters for conversation. A stage anchors one end, a foyer and two meeting rooms the other, wrapped in deep blue and maroon.',
+    imgs:['The Wiggle Room/1.jpg', 'The Wiggle Room/2.jpg', 'The Wiggle Room/3.jpg', 'The Wiggle Room/4.jpg', 'The Wiggle Room/5.jpg', 'The Wiggle Room/6.jpg', 'The Wiggle Room/7.jpg', 'The Wiggle Room/8.jpg', 'The Wiggle Room/9.jpg', 'The Wiggle Room/10.jpg'] }
 ]
 if (LANG !== 'en') P.forEach(p => { const t = PROJ_T[p.id]; if (t && t[LANG]) p.desc = t[LANG]; if (p.credit) p.credit = T(p.credit) })
 /* Project icons: one simple pictogram per project, drawn from the project's key form or idea.
    48x48 viewBox, ink only (currentColor), so they follow the text colour wherever they sit. */
 const ICONS = {
+  // a bean-shaped floor plate around a solid core, desks along the edge
+  southquarter: '<ellipse cx="24" cy="24" rx="20.5" ry="15.5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="13" y="16" width="22" height="8"/><path d="M12 28h4v4h-4zM19 29h4v4h-4zM26 29h4v4h-4zM33 28h4v4h-4z"/>',
+  // one curved desk, set as an S, a round table in each bend
+  sschall: '<path d="M5 26a9.5 9.5 0 0 1 19 0a9.5 9.5 0 0 0 19 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="14.5" cy="29" r="4"/><circle cx="33.5" cy="23" r="4"/>',
   // vertical wood slats wrapping the room + the stone island
   strozzi: '<path d="M7 6h3v36H7zM14 6h3v36h-3zM21 6h3v36h-3z"/><rect x="29" y="27" width="13" height="15"/>',
   // white box over a row of fins, breeze-block wall beside it
@@ -1058,9 +1078,9 @@ addEventListener('hashchange', () => { if (!location.hash.startsWith('#project-'
 show()
 
 /* ─── Works grid ── */
-const CATS = ['Residential','Housing','Masterplanning','Commercial','Institutional']
+const CATS = ['Residential','Housing','Masterplanning','Commercial','Office','Institutional']
 // Works order (what a first-time visitor sees first). The Index keeps the P order, so project numbers never change.
-const WORKS_ORDER = ['strozzi', 'musifork', 'rrrhouse', 'jhouse', 'schoolhall', 'bednco', 'fayt', 'chouse', 'bekasi', 'padel',
+const WORKS_ORDER = ['strozzi', 'musifork', 'rrrhouse', 'jhouse', 'schoolhall', 'bednco', 'southquarter', 'fayt', 'chouse', 'sschall', 'bekasi', 'padel',
   'grawisa', 'sunter', 'kg', 'bekasiboarding', 'piktwo', 'tacondo', 'honolulu', 'housingh', 'wangsa', 'java', 'townhouse']
 const WORKS = [...WORKS_ORDER.map(id => P.find(p => p.id === id)).filter(Boolean), ...P.filter(p => !WORKS_ORDER.includes(p.id))]
 const STATE_LABEL = { done:'Completed', build:'Ongoing construction', wip:'In design', idea:'Concept' }
@@ -1159,13 +1179,14 @@ function ixRender() {
         <span class="ix-ca">${T(p.cat)}</span>
         <span class="ix-sc">${p.role ? T(p.role) : '-'}</span>
         <span class="ix-st ${p.state}"><i></i>${T(STATE_LABEL[p.state])}</span>
+        <span class="ix-yr">${p.year || '-'}</span>
         <span class="ix-pl" aria-hidden="true"></span>
       </button>
       <div class="ix-d">
         <span class="ix-th"><img data-src="${card(p.imgs[0])}" alt="${p.name}, ${p.cat.toLowerCase()} project by BAE"></span>
         <div class="ix-tx">
           ${p.desc ? `<p>${p.desc}</p>` : ''}
-          <span class="ix-meta">${[T(p.cat), p.role && T(p.role), p.area ? T('Site area') + ' ' + p.area : '', TS(p.status)].filter(Boolean).join(' &middot; ')}</span>
+          <span class="ix-meta">${[T(p.cat), p.role && T(p.role), p.area ? T('Site area') + ' ' + p.area : '', TS(p.status), p.year].filter(Boolean).join(' &middot; ')}</span>
           <button class="ix-go" data-open="${p.id}">${T('View project')}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
         </div>
@@ -1239,7 +1260,7 @@ function openProject(id, push = true, start = 0) {
   $('#pm-cat').textContent = T(p.cat)
   $('#pm-name').textContent = p.name
   $('#pm-icon').innerHTML = icon(p.id, 'pi')
-  $('#pm-meta').innerHTML = `<div><small>${T('Category')}</small><b>${T(p.cat)}</b></div><div><small>${T('Status')}</small><b>${TS(p.status)}</b></div>` + (p.role ? `<div><small>${T('Scope')}</small><b>${T(p.role)}</b></div>` : '') + (p.area ? `<div><small>${T('Site area')}</small><b>${p.area}</b></div>` : '')
+  $('#pm-meta').innerHTML = `<div><small>${T('Category')}</small><b>${T(p.cat)}</b></div><div><small>${T('Status')}</small><b>${TS(p.status)}</b></div>` + (p.year ? `<div><small>${T('Year')}</small><b>${p.year}</b></div>` : '') + (p.role ? `<div><small>${T('Scope')}</small><b>${T(p.role)}</b></div>` : '') + (p.area ? `<div><small>${T('Site area')}</small><b>${p.area}</b></div>` : '')
   $('#pm-desc').textContent = p.desc
   $('#pm-desc').hidden = !p.desc
   $('#pm-credit').textContent = p.credit ? ' ' + p.credit + (LANG === 'zh' ? '。' : '.') : ''
