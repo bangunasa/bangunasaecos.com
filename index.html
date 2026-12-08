@@ -1389,6 +1389,8 @@ const gmailTo = (su, body) => 'https://mail.google.com/mail/?view=cm&fs=1&to=ban
 {
   const open = JOBS
   const ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
+  /* a phone has a share menu that Instagram sits in; a laptop does not, so there the pictures are simply downloaded */
+  const PHONE = !!(navigator.share && navigator.canShare) && matchMedia('(pointer: coarse)').matches
   const shareUrl = j => 'https://bangunasaecos.com/careers/' + j.slug + '/'
   $('#jobs').innerHTML = open.length ? open.map(j => {
     const t = j[LANG] || j.en
@@ -1403,8 +1405,9 @@ const gmailTo = (su, body) => 'https://mail.google.com/mail/?view=cm&fs=1&to=ban
           <a href="https://wa.me/?text=${encodeURIComponent(CR.wa(j.en.t, shareUrl(j)))}" target="_blank" rel="noopener">WhatsApp</a>
           <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl(j))}" target="_blank" rel="noopener">LinkedIn</a>
           <button type="button" data-copy="${shareUrl(j)}">${CR.copy}</button>
-          <a href="careers/${j.slug}/post.jpg" data-img download="BAE - ${j.en.t} - post.jpg">${CR.post}</a>
-          <a href="careers/${j.slug}/story.jpg" data-img download="BAE - ${j.en.t} - story.jpg">${CR.story}</a>
+          ${PHONE ? `<a href="careers/${j.slug}/post.jpg" data-img download="BAE - ${j.en.t}.jpg">Instagram</a>`
+            : `<a href="careers/${j.slug}/post.jpg" download="BAE - ${j.en.t} - post.jpg">${CR.post}</a>
+          <a href="careers/${j.slug}/story.jpg" download="BAE - ${j.en.t} - story.jpg">${CR.story}</a>`}
           </div>
         </div>
       </div>
