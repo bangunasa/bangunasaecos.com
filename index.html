@@ -67,6 +67,8 @@
     .btn-dark { background: var(--ink); color: #fff; }
     .btn-dark:hover { background: var(--blue); border-color: var(--blue); }
     .btn-line { background: transparent; }
+    .cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: clamp(32px, 4vw, 56px); }
+    .cp-note { font-size: .8rem; color: var(--muted); }
     .btn-line:hover { background: var(--ink); color: #fff; }
     .btn-light { background: #fff; color: var(--ink); border-color: #fff; }
     .btn-light:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
@@ -598,6 +600,8 @@
       </div>
     </div>
 
+    <div class="cp-row"><a class="btn btn-line" href="BAE-Company-Profile-2026.pdf" target="_blank" rel="noopener" data-i18n="about.cp">Company profile (PDF) <svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><span class="cp-note" data-i18n="about.cpn">PT. Bangun Asa Eksplorasi &middot; 2026 &middot; 24 pages</span></div>
+
     <div class="eco">
       <p class="label" data-i18n="eco.name">The BAE Ecosystem</p>
       <h2 class="eco-h" data-i18n="eco.h">One group, several studios. <span>Each with its own craft, all under BAE.</span></h2>
@@ -804,6 +808,8 @@ const I18N = {
   'nl.asa': { id: 'Dedikasi kami untuk mewujudkan visi setiap klien melalui desain yang matang dan pelaksanaan yang presisi.', zh: '我们致力于以周密的设计与精准的执行，将每一位客户的愿景变为现实。' },
   'nl.eks': { id: 'Semangat kami untuk terus belajar, berinovasi, dan berkembang, selalu mencari cara yang lebih baik untuk menciptakan ruang yang bermakna dan bertahan lama.', zh: '我们不断学习、创新与精进，始终寻找更好的方式，创造有意义且经久的空间。' },
   'eco.h': { id: 'Satu grup, beberapa studio. <span>Masing-masing dengan keahliannya, semua di bawah BAE.</span>', zh: '一个集团，多个工作室。<span>各有所长，同属 BAE。</span>' },
+  'about.cp': { id: 'Company profile (PDF) <svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>', zh: '公司简介 (PDF) <svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>' },
+  'about.cpn': { id: 'PT. Bangun Asa Eksplorasi &middot; 2026 &middot; 24 halaman', zh: 'PT. Bangun Asa Eksplorasi &middot; 2026 &middot; 24 页' },
   'dv1.kind': { id: 'Studio desain', zh: '设计工作室' },
   'dv1.line': { id: 'Arsitektur yang menjadi milik mereka yang menghuninya.', zh: '属于居住者的建筑。' },
   'dv1.tag': { id: 'Arsitektur &middot; Interior &middot; Master Plan', zh: '建筑 &middot; 室内 &middot; 总体规划' },
