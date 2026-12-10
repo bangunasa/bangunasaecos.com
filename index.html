@@ -105,7 +105,7 @@
     @keyframes wnNav { 0%, 100% { transform: none; } 50% { transform: translateY(calc(var(--y) * 1.6)) rotate(var(--r)); } }
     @media (prefers-reduced-motion: no-preference) {
       .nav-wonder:hover i { animation: wnNav .55s ease-in-out var(--d) infinite; }
-      .nav-wonder.on:hover i { animation-name: wnJig; }
+      .nav-wonder.on i { animation: wnJig .9s ease-in-out var(--d) infinite; }
     }
     .wn-lead { max-width: 30em; color: var(--ink-2); line-height: 1.55; }
     .wn-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px) clamp(24px, 4.5vw, 72px); padding-bottom: clamp(24px, 4vw, 64px); }
