@@ -1111,7 +1111,7 @@ const ICONS = {
 const icon = (id, cls = 'pi') => ICONS[id]
   ? `<svg class="${cls}" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${ICONS[id]}</svg>`
   : ''
-const IMG_V = 'wm21'   // bump when the photos are regenerated, so browsers fetch the new files
+const IMG_V = 'wm22'   // bump when the photos are regenerated, so browsers fetch the new files
 const src = (p, w) => encodeURI(DIR + (w ? '_' + w + '/' : '') + p) + '?v=' + IMG_V
 const card = p => src(p, 'card')   // 4:3 crop with its own corner mark
 const srcset = p => src(p, 700) + ' 700w, ' + src(p, 1200) + ' 1200w, ' + src(p) + ' 1920w'
