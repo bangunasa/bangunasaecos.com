@@ -1166,7 +1166,7 @@ const ICONS = {
 const icon = (id, cls = 'pi') => ICONS[id]
   ? `<svg class="${cls}" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${ICONS[id]}</svg>`
   : ''
-const IMG_V = 'wm23'   // bump when the photos are regenerated, so browsers fetch the new files
+const IMG_V = 'wm25'   // bump when the photos are regenerated, so browsers fetch the new files
 const src = (p, w) => encodeURI(DIR + (w ? '_' + w + '/' : '') + p) + '?v=' + IMG_V
 const card = p => src(p, 'card')   // 4:3 crop with its own corner mark
 const srcset = p => src(p, 700) + ' 700w, ' + src(p, 1200) + ' 1200w, ' + src(p) + ' 1920w'
@@ -1418,10 +1418,13 @@ const WONDER = [['sschall','The Wiggle Room/diagram.mp4','16/9'], ['musifork','T
 const wonk = t => [...t].map((c, i) => c === ' ' ? '<i class="sp"></i>' : `<i style="--r:${[-8, 5, -4, 9, -6, 4][(i * 7 + t.length) % 6]}deg;--y:${[-1.5, 1, -.5, 1.5][(i * 3) % 4]}px;--d:${i * .04}s">${c}</i>`).join('')
 const WN_ARW = '<svg class="wn-arw" viewBox="0 0 46 40" aria-hidden="true"><path d="M4 37C5 20 16 9 38 7M27 2l12 5-8 10"/></svg>'
 const WN_SQ = '<svg class="wn-sq" viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5c9-5 13 5 22 0s13 5 22 0 13 5 22 0 13 5 22 0 13 4 28 1"/></svg>'
-$('#wnGrid').innerHTML = WONDER.map(([id, f, ar], k) => { const p = P.find(x => x.id === id); return `<button class="wn-it wn-s${k % 6}${ar === '4/5' ? ' tall' : ''}" data-p="${id}" data-i="${p.imgs.indexOf(f)}" aria-label="${p.name}, diagram"><video data-src="${src(f.replace(/\.mp4$/i, '-s.mp4'))}" poster="${src(f.replace(/\.mp4$/i, '-poster.jpg'))}" style="aspect-ratio:${ar}" muted loop playsinline preload="none"></video><span class="wn-cap" aria-hidden="true">${WN_ARW}<span class="wn-nm">${wonk(p.name)}${WN_SQ}<small>no. ${k + 1}, ${p.year}</small></span></span></button>` }).join('')
+$('#wnGrid').innerHTML = WONDER.map(([id, f, ar], k) => { const p = P.find(x => x.id === id); return `<button class="wn-it wn-s${k % 6}${ar === '4/5' ? ' tall' : ''}" data-p="${id}" data-i="${p.imgs.indexOf(f)}" aria-label="${p.name}, diagram"><video data-src="${src(f.replace(/\.mp4$/i, '-s.mp4'))}" data-hi="${src(f.replace(/\.mp4$/i, '-m.mp4'))}" poster="${src(f.replace(/\.mp4$/i, '-s.jpg'))}" style="aspect-ratio:${ar}" muted loop playsinline preload="none" disablepictureinpicture></video><span class="wn-cap" aria-hidden="true">${WN_ARW}<span class="wn-nm">${wonk(p.name)}${WN_SQ}<small>no. ${k + 1}, ${p.year}</small></span></span></button>` }).join('')
 $('#wnGrid').addEventListener('click', e => { const b = e.target.closest('.wn-it'); if (b) openProject(b.dataset.p, true, Math.max(0, +b.dataset.i)) })
-const wnIO = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}) } else v.pause() }), { rootMargin: '200px 0px' })
-document.querySelectorAll('#wnGrid video').forEach(v => wnIO.observe(v))
+/* a film plays only while it is on screen; scrolled out of view it rests on its still, so the wall stays light however long it grows */
+const wnIO = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) { v.preload = 'auto'; v.src = wnHi(v) ? v.dataset.hi : v.dataset.src } if (v.paused) v.play().catch(() => {}) } else if (!v.paused) v.pause() }), { threshold: .15 })
+/* sharp screens (4K, Retina) get the larger film and still; everyone else keeps the light one */
+const wnHi = v => (devicePixelRatio || 1) * v.clientWidth > (v.closest('.tall') ? 480 : 640) * 1.05
+document.querySelectorAll('#wnGrid video').forEach(v => { if (wnHi(v)) v.poster = v.dataset.hi.replace('-m.mp4', '-m.jpg'); wnIO.observe(v) })
 
 if (location.hash.startsWith('#project-')) openProject(location.hash.slice(9), false)
 
