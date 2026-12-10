@@ -95,6 +95,41 @@
 
     /* ── tabs: one view at a time ── */
     main { padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); min-height: calc(100svh - 120px); }
+    /* Wonder Room: the one tab that misbehaves, and its wall of diagrams */
+    .nav-menu a.nav-wonder { white-space: nowrap; }
+    .nav-menu a.nav-wonder:hover, .nav-menu a.nav-wonder.on { color: var(--blue); border-bottom-color: var(--blue); }
+    .nav-wonder.on i { transform: translateY(calc(var(--y) * 1.3)) rotate(var(--r)); }
+    .nav-wonder i { display: inline-block; font-style: normal; }
+    .nav-wonder i.sp { width: .3em; }
+    @keyframes wnJig { 0%, 100% { transform: translateY(var(--y)) rotate(var(--r)); } 50% { transform: translateY(calc(var(--y) * -2)) rotate(calc(var(--r) * -1)); } }
+    @keyframes wnNav { 0%, 100% { transform: none; } 50% { transform: translateY(calc(var(--y) * 1.6)) rotate(var(--r)); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .nav-wonder:hover i { animation: wnNav .55s ease-in-out var(--d) infinite; }
+      .nav-wonder.on:hover i { animation-name: wnJig; }
+    }
+    .wn-lead { max-width: 30em; color: var(--ink-2); line-height: 1.55; }
+    .wn-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px) clamp(24px, 4.5vw, 72px); padding-bottom: clamp(24px, 4vw, 64px); }
+    .wn-it { position: relative; display: block; width: 29%; margin: var(--mt) 0 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; transform: rotate(var(--rot)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+    .wn-it.tall { width: 20%; }
+    .wn-it video { display: block; width: 100%; height: auto; background: #fff; }
+    .wn-s0 { --rot: -2.2deg; --mt: 0px; } .wn-s1 { --rot: 2.6deg; --mt: 64px; } .wn-s2 { --rot: -1.1deg; --mt: 22px; }
+    .wn-s3 { --rot: 1.8deg; --mt: 80px; } .wn-s4 { --rot: -2.8deg; --mt: 8px; } .wn-s5 { --rot: 1.2deg; --mt: 46px; }
+    .wn-it:hover { transform: rotate(0deg) scale(1.03); }
+    .wn-cap { display: flex; align-items: flex-start; gap: 6px; margin-top: 2px; padding-left: 8%; color: var(--blue); transform: rotate(-3deg); }
+    .wn-it:nth-child(even) .wn-cap { flex-direction: row-reverse; padding: 0 4% 0 0; transform: rotate(4deg); }
+    .wn-it:nth-child(even) .wn-arw { transform: scaleX(-1); }
+    .wn-nm { position: relative; font-size: clamp(.95rem, 1.2vw, 1.15rem); font-weight: 700; white-space: nowrap; padding-top: 16px; }
+    .wn-nm i { display: inline-block; font-style: normal; transform: translateY(calc(var(--y) * 1.3)) rotate(var(--r)); }
+    .wn-nm i.sp { width: .32em; }
+    .wn-nm small { display: block; font-size: .68em; font-weight: 600; color: var(--ink-2); transform: rotate(-2deg); margin-top: 2px; }
+    .wn-sq { display: block; width: 100%; height: 7px; margin-top: 1px; }
+    .wn-arw { flex: none; width: 30px; height: 26px; }
+    .wn-arw, .wn-sq { fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+    .wn-arw path, .wn-sq path { vector-effect: non-scaling-stroke; }
+    @media (prefers-reduced-motion: no-preference) { .wn-it:hover .wn-nm i { animation: wnJig .5s ease-in-out var(--d) infinite; } }
+    @media (max-width: 1000px) { .wn-it { width: 44%; } .wn-it.tall { width: 34%; } }
+    @media (max-width: 560px) { .wn-grid { gap: 30px 14px; } .wn-it { width: 54%; --mt: 0px; } .wn-it.tall { width: 38%; } .wn-it:nth-child(3n) { margin-left: 16%; } .wn-nm { font-size: .8rem; padding-top: 12px; } .wn-arw { width: 22px; height: 20px; } .wn-cap { padding-left: 2%; gap: 4px; } }
+    @media (min-width: 1001px) and (max-width: 1240px) { .nav-menu { gap: 16px; } .nav-menu a { font-size: .85rem; } .lang button { white-space: nowrap; } .nav-logo small { white-space: nowrap; } }
     .view { display: none; }
     .view.on { display: block; animation: vin .45s ease both; }
     @keyframes vin { from { opacity: 0; transform: translateY(10px); } }
@@ -505,6 +540,7 @@
     <ul class="nav-menu" id="navMenu">
       <li><a href="#works" data-i18n="nav.works">Works</a></li>
       <li><a href="#index" data-i18n="nav.index">Index</a></li>
+      <li><a href="#wonder" class="nav-wonder" aria-label="Wonder Room"><span aria-hidden="true"><i style="--r:-4deg;--y:-0.5px;--d:0.00s">W</i><i style="--r:4deg;--y:-1.5px;--d:0.04s">o</i><i style="--r:-9deg;--y:-1.5px;--d:0.08s">n</i><i style="--r:-4deg;--y:-1.5px;--d:0.12s">d</i><i style="--r:6deg;--y:-0.5px;--d:0.16s">e</i><i style="--r:-9deg;--y:-1.5px;--d:0.20s">r</i><i class="sp"></i><i style="--r:4deg;--y:1.5px;--d:0.28s">R</i><i style="--r:-9deg;--y:-0.5px;--d:0.32s">o</i><i style="--r:-9deg;--y:1.5px;--d:0.36s">o</i><i style="--r:-9deg;--y:-1.5px;--d:0.40s">m</i></span></a></li>
       <li><a href="#about" data-i18n="nav.about">About</a></li>
       <li><a href="#services" data-i18n="nav.services">Services</a></li>
 <li><a href="#careers" data-i18n="nav.careers">Careers</a></li>
@@ -573,6 +609,18 @@
       </div>
       <div id="ixList"></div>
     </div>
+  </div>
+</section>
+
+<section id="wonder" class="view sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 class="pg-h">The Wonder Room</h2>
+      </div>
+      <p class="wn-lead" data-i18n="wn.lead">A growing collection of the diagrams behind our projects. Each one begins with a simple question: what if?</p>
+    </div>
+    <div class="wn-grid" id="wnGrid"></div>
   </div>
 </section>
 
@@ -769,6 +817,7 @@ const I18N = {
   'nav.works': { id: 'Karya', zh: '作品' },
   'nav.index': { id: 'Indeks', zh: '索引' },
   'nav.about': { id: 'Tentang', zh: '关于' },
+  'wn.lead': { id: 'Kumpulan diagram di balik proyek-proyek kami, yang terus bertambah. Semuanya berawal dari satu pertanyaan sederhana: bagaimana kalau?', zh: '我们项目背后的图解合集，持续更新。每一张都始于一个简单的问题：如果……会怎样？' },
   'nav.services': { id: 'Layanan', zh: '服务' },
   'nav.contact': { id: 'Kontak', zh: '联系' },
   'nav.careers': { id: 'Karier', zh: '招聘' },
@@ -1125,7 +1174,7 @@ const $ = s => document.querySelector(s)
 const stacked = matchMedia('(max-width: 1000px)').matches   // project view as one scrolling column
 
 /* ─── Tabs: the hash picks the page (#works, #about, #services, #contact) ── */
-const VIEWS = ['works','index','about','services','careers','contact']
+const VIEWS = ['works','index','wonder','about','services','careers','contact']
 function show() {
   const h = location.hash.slice(1)
   const v = VIEWS.includes(h) ? h : 'works'
@@ -1364,6 +1413,16 @@ const wIdx = () => WORKS.findIndex(p => p.id === P[cur].id)
 $('#pm-nextp').addEventListener('click', () => openProject(WORKS[(wIdx() + 1) % WORKS.length].id))
 $('#pm-prevp').addEventListener('click', () => openProject(WORKS[(wIdx() - 1 + WORKS.length) % WORKS.length].id))
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pm.classList.contains('open')) closeProject() })
+/* ─── Wonder Room: every white-ground diagram, on one wall ───────────────── */
+const WONDER = [['sschall','The Wiggle Room/diagram.mp4','16/9'], ['musifork','The Musi Fork/2.mp4','4/5'], ['bekasiboarding','Bekasi Boarding/2.mp4','16/9']]
+const wonk = t => [...t].map((c, i) => c === ' ' ? '<i class="sp"></i>' : `<i style="--r:${[-8, 5, -4, 9, -6, 4][(i * 7 + t.length) % 6]}deg;--y:${[-1.5, 1, -.5, 1.5][(i * 3) % 4]}px;--d:${i * .04}s">${c}</i>`).join('')
+const WN_ARW = '<svg class="wn-arw" viewBox="0 0 46 40" aria-hidden="true"><path d="M4 37C5 20 16 9 38 7M27 2l12 5-8 10"/></svg>'
+const WN_SQ = '<svg class="wn-sq" viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5c9-5 13 5 22 0s13 5 22 0 13 5 22 0 13 5 22 0 13 4 28 1"/></svg>'
+$('#wnGrid').innerHTML = WONDER.map(([id, f, ar], k) => { const p = P.find(x => x.id === id); return `<button class="wn-it wn-s${k % 6}${ar === '4/5' ? ' tall' : ''}" data-p="${id}" data-i="${p.imgs.indexOf(f)}" aria-label="${p.name}, diagram"><video data-src="${src(f.replace(/\.mp4$/i, '-s.mp4'))}" poster="${src(f.replace(/\.mp4$/i, '-poster.jpg'))}" style="aspect-ratio:${ar}" muted loop playsinline preload="none"></video><span class="wn-cap" aria-hidden="true">${WN_ARW}<span class="wn-nm">${wonk(p.name)}${WN_SQ}<small>no. ${k + 1}, ${p.year}</small></span></span></button>` }).join('')
+$('#wnGrid').addEventListener('click', e => { const b = e.target.closest('.wn-it'); if (b) openProject(b.dataset.p, true, Math.max(0, +b.dataset.i)) })
+const wnIO = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}) } else v.pause() }), { rootMargin: '200px 0px' })
+document.querySelectorAll('#wnGrid video').forEach(v => wnIO.observe(v))
+
 if (location.hash.startsWith('#project-')) openProject(location.hash.slice(9), false)
 
 /* ─── Careers: open positions. No closing date is shown; take a position out of JOBS to close it ── */
