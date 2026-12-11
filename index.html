@@ -1414,7 +1414,7 @@ $('#pm-nextp').addEventListener('click', () => openProject(WORKS[(wIdx() + 1) % 
 $('#pm-prevp').addEventListener('click', () => openProject(WORKS[(wIdx() - 1 + WORKS.length) % WORKS.length].id))
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pm.classList.contains('open')) closeProject() })
 /* ─── Wonder Room: every white-ground diagram, on one wall ───────────────── */
-const WONDER = [['schoolhall','Layered Hall/diagram.mp4','16/9'], ['sschall','The Wiggle Room/diagram.mp4','16/9'], ['musifork','The Musi Fork/2.mp4','4/5'], ['bekasiboarding','Bekasi Boarding/2.mp4','16/9']]
+const WONDER = [['schoolhall','Layered Hall/diagram.mp4','16/9'], ['sschall','The Wiggle Room/diagram.mp4','16/9'], ['musifork','The Musi Fork/2.mp4','4/5'], ['bekasiboarding','Bekasi Boarding/2.mp4','16/9'], ['bekasi','Bekasi House/diagram.mp4','16/9']]
 const wonk = t => [...t].map((c, i) => c === ' ' ? '<i class="sp"></i>' : `<i style="--r:${[-8, 5, -4, 9, -6, 4][(i * 7 + t.length) % 6]}deg;--y:${[-1.5, 1, -.5, 1.5][(i * 3) % 4]}px;--d:${i * .04}s">${c}</i>`).join('')
 const WN_ARW = '<svg class="wn-arw" viewBox="0 0 46 40" aria-hidden="true"><path d="M4 37C5 20 16 9 38 7M27 2l12 5-8 10"/></svg>'
 const WN_SQ = '<svg class="wn-sq" viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5c9-5 13 5 22 0s13 5 22 0 13 5 22 0 13 5 22 0 13 4 28 1"/></svg>'
