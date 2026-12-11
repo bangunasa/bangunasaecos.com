@@ -1049,9 +1049,9 @@ const P = [
   { id:'bekasi', name:'Bekasi House', cat:'Residential', state:'done', status:'Completed', role:'Design & Build', year:'2021',
     desc:'A white and green palette creates a refreshing and calming atmosphere. Geometric openings across multiple axes shape a dynamic spatial composition through contrast and layering. Carefully placed apertures enhance natural ventilation and daylight, creating a comfortable and immersive spatial experience.',
     imgs:['Bekasi House/BH-DSC00064-Pano.jpg','Bekasi House/BH-DSC00019.jpg','Bekasi House/BH-DSC00067.jpg','Bekasi House/BH-DSC00164.jpg','Bekasi House/BH-DSC00187.jpg','Bekasi House/BH-DSC00237.jpg','Bekasi House/BH-DSC00247.jpg','Bekasi House/BH-DSC00430-Pano.jpg','Bekasi House/BH-DSC00523.jpg','Bekasi House/BH-DSC00586.jpg','Bekasi House/BH-DSC00598.jpg','Bekasi House/BH-DSC00652.jpg','Bekasi House/BH-DSC00778.jpg','Bekasi House/BH-DSC00835-Pano.jpg'] },
-  { id:'schoolhall', name:'School Hall', cat:'Institutional', state:'done', status:'Completed', role:'Design', year:'2025',
+  { id:'schoolhall', name:'Layered Hall', cat:'Institutional', state:'done', status:'Completed', role:'Design', year:'2025',
     desc:'A multifunctional space with a calm, layered atmosphere that introduces a new spatial typology within a school. It evokes a futuristic and modern impression, while its form subtly responds to acoustic comfort within the space.',
-    imgs:['School Hall/SDH-DSC02202-Pano.jpg','School Hall/SDH-DSC02085-Pano.jpg','School Hall/SDH-DSC02211.jpg','School Hall/SDH-DSC02223.jpg','School Hall/SDH-DSC02275.jpg','School Hall/SDH-DSC02368.jpg','School Hall/SDH-DSC02395.jpg'] },
+    imgs:['School Hall/SDH-DSC02202-Pano.jpg','School Hall/diagram.mp4','School Hall/SDH-DSC02085-Pano.jpg','School Hall/SDH-DSC02211.jpg','School Hall/SDH-DSC02223.jpg','School Hall/SDH-DSC02275.jpg','School Hall/SDH-DSC02368.jpg','School Hall/SDH-DSC02395.jpg'] },
   { id:'sunter', name:'Sunter House', cat:'Residential', state:'done', status:'Completed', role:'Design', year:'2025',
     desc:'A modern house with a simple, minimalist, and elegant impression.',
     imgs:['Sunter House/0Z6A4143 copy.jpg','Sunter House/0Z6A4212 copy.jpg','Sunter House/0Z6A4281 copy.jpg'] },
@@ -1166,7 +1166,7 @@ const ICONS = {
 const icon = (id, cls = 'pi') => ICONS[id]
   ? `<svg class="${cls}" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${ICONS[id]}</svg>`
   : ''
-const IMG_V = 'wm25'   // bump when the photos are regenerated, so browsers fetch the new files
+const IMG_V = 'wm26'   // bump when the photos are regenerated, so browsers fetch the new files
 const src = (p, w) => encodeURI(DIR + (w ? '_' + w + '/' : '') + p) + '?v=' + IMG_V
 const card = p => src(p, 'card')   // 4:3 crop with its own corner mark
 const srcset = p => src(p, 700) + ' 700w, ' + src(p, 1200) + ' 1200w, ' + src(p) + ' 1920w'
@@ -1414,7 +1414,7 @@ $('#pm-nextp').addEventListener('click', () => openProject(WORKS[(wIdx() + 1) % 
 $('#pm-prevp').addEventListener('click', () => openProject(WORKS[(wIdx() - 1 + WORKS.length) % WORKS.length].id))
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pm.classList.contains('open')) closeProject() })
 /* ─── Wonder Room: every white-ground diagram, on one wall ───────────────── */
-const WONDER = [['sschall','The Wiggle Room/diagram.mp4','16/9'], ['musifork','The Musi Fork/2.mp4','4/5'], ['bekasiboarding','Bekasi Boarding/2.mp4','16/9']]
+const WONDER = [['schoolhall','School Hall/diagram.mp4','16/9'], ['sschall','The Wiggle Room/diagram.mp4','16/9'], ['musifork','The Musi Fork/2.mp4','4/5'], ['bekasiboarding','Bekasi Boarding/2.mp4','16/9']]
 const wonk = t => [...t].map((c, i) => c === ' ' ? '<i class="sp"></i>' : `<i style="--r:${[-8, 5, -4, 9, -6, 4][(i * 7 + t.length) % 6]}deg;--y:${[-1.5, 1, -.5, 1.5][(i * 3) % 4]}px;--d:${i * .04}s">${c}</i>`).join('')
 const WN_ARW = '<svg class="wn-arw" viewBox="0 0 46 40" aria-hidden="true"><path d="M4 37C5 20 16 9 38 7M27 2l12 5-8 10"/></svg>'
 const WN_SQ = '<svg class="wn-sq" viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5c9-5 13 5 22 0s13 5 22 0 13 5 22 0 13 5 22 0 13 4 28 1"/></svg>'
