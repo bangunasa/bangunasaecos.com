@@ -87,11 +87,9 @@
   .hv3 svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .hvmsg{position:absolute;left:0;right:50%;bottom:4px;text-align:left;line-height:1.3;font-size:.56rem;font-weight:700;color:var(--mute);pointer-events:none}
   .hvo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-  .hvo .gl{fill:var(--c);opacity:.28}
-  .hvo .st{stroke:var(--c);stroke-width:.7;stroke-linecap:round}
+  .hvo .gl{fill:var(--c);opacity:.36;filter:blur(1.1px);pointer-events:auto;cursor:pointer}
   .hvo .co{fill:var(--c);stroke:#fff;stroke-width:.7}
-  .hvo .bd{fill:var(--c);stroke:#fff;stroke-width:.8;pointer-events:auto;cursor:pointer}
-  .hvo text{font-size:4.6px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .hvo text{font-size:5px;font-weight:800;fill:var(--c);stroke:#fff;stroke-width:.45px;paint-order:stroke;dominant-baseline:central;pointer-events:none}
   .lgd{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:8px}
   .lgd>div{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);cursor:pointer;min-width:0}
   .lgd i{font-style:normal;font-size:.78rem;font-weight:800;color:var(--c);min-width:.7em}
@@ -554,22 +552,21 @@ function house(){
   const L=EL.filter(e=>urg(e)>=1&&['talang','pipa','heater','pompa'].includes(e.id)).sort(byUrg), on=!!S.h3d;
   if(on) setTimeout(rumah3D,0);
   return `<div class="hv${on?' d3':''}" id="hv">${on?'':`<img src="3D/rumah/rumah2-view-3d.png" alt="Rumah Anda">`}
-    <svg class="hvo" viewBox="0 0 100 100">${L.map((e,i)=>{ const s=HVS[e.id]; if(urg(e)<2||!s) return ''; return `<g data-id="${e.id}" style="--c:${warnaK(e.kond)}"><circle class="gl" cx="${s[0]}" cy="${s[1]}" r="${HVS.r}"/><line class="st" x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}"/><circle class="co" cx="${s[0]}" cy="${s[1]}" r="1.5"/><circle class="bd" cx="${s[2]}" cy="${s[3]}" r="3.6" onclick="openEl('${e.id}')"/><text x="${s[2]}" y="${s[3]}">${i+1}</text></g>`; }).join('')}</svg>
+    <svg class="hvo" viewBox="0 0 100 100">${L.map((e,i)=>{ const s=HVS[e.id]; if(urg(e)<2||!s) return ''; return `<g data-id="${e.id}" style="--c:${warnaK(e.kond)}"><circle class="gl" cx="${s[0]}" cy="${s[1]}" r="${HVS.r}" onclick="openEl('${e.id}')"/><circle class="co" cx="${s[0]}" cy="${s[1]}" r="1.5"/><text x="${s[0]+3}" y="${s[1]}">${i+1}</text></g>`; }).join('')}</svg>
     <button class="hv3${on?' on':''}" onclick="S.h3d=!S.h3d;render()"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>${on?'Kembali ke gambar':'Putar 3D'}</button>
     ${on?`<div class="hvmsg" id="hvmsg">Memuat model 3D…</div>`:''}</div>
   <div class="lgd">${L.map((e,i)=>{const u=urg(e);return `<div onclick="openEl('${e.id}')"><i style="--c:${warnaK(e.kond)}">${u>=2?i+1:'•'}</i><div><b>${e.n}</b><span class="${URG[u][1]}">${URG[u][0]}</span></div></div>`;}).join('')}</div>
   <div class="hvcap"><b>3D sesuai kondisi terbangun</b> · Ilustrasi · © Bangun Asa Ekosistem</div>`;
 }
-const HVS = {talang:[55.3,24,55.3,8.4], pipa:[61.4,51.4,61.4,21], r:6.3};
+const HVS = {talang:[55.3,24,55.3,8.4], pipa:[61.4,51.4,61.4,21], r:8.4};
 const HV3P = {talang:[-12.71,6.6,-23.1], pipa:[-8.31,3.9,-15.9]}, HV3R = 1.1;   
 let H3=null;
 const muat=src=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
 function letak3D(e){   
-  const cam=H3.cam, rr=HV3R/(2*H3.r/cam.zoom)*100, P=(x,y,z)=>{ const q=new THREE.Vector3(x,y,z).project(cam); return [((q.x+1)*50).toFixed(2), ((1-q.y)*50).toFixed(2)]; };
-  e.querySelectorAll('.hvo g').forEach(g=>{ const p=HV3P[g.dataset.id]; if(!p) return; const a=P(p[0],p[1],p[2]), b=P(p[0],H3.top,p[2]), c=g.children;
+  const cam=H3.cam, rr=1.35*HV3R/(2*H3.r/cam.zoom)*100, P=(x,y,z)=>{ const q=new THREE.Vector3(x,y,z).project(cam); return [((q.x+1)*50).toFixed(2), ((1-q.y)*50).toFixed(2)]; };
+  e.querySelectorAll('.hvo g').forEach(g=>{ const p=HV3P[g.dataset.id]; if(!p) return; const a=P(p[0],p[1],p[2]), c=g.children;
     c[0].setAttribute('cx',a[0]); c[0].setAttribute('cy',a[1]); c[0].setAttribute('r',rr.toFixed(2));
-    c[1].setAttribute('x1',a[0]); c[1].setAttribute('y1',a[1]); c[1].setAttribute('x2',b[0]); c[1].setAttribute('y2',b[1]);
-    c[2].setAttribute('cx',a[0]); c[2].setAttribute('cy',a[1]); c[3].setAttribute('cx',b[0]); c[3].setAttribute('cy',b[1]); c[4].setAttribute('x',b[0]); c[4].setAttribute('y',b[1]); });
+    c[1].setAttribute('cx',a[0]); c[1].setAttribute('cy',a[1]); c[2].setAttribute('x',(+a[0]+3).toFixed(2)); c[2].setAttribute('y',a[1]); });
 }
 async function rumah3D(){
   const el=document.getElementById('hv'); if(!el||!S.h3d) return;
