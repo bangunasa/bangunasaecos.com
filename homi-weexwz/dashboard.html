@@ -303,7 +303,7 @@ function peta(){
   const sp=pi==0?(S.v=='site'?sitePlanModel(us,NW,DR):{svg:'',W:1,H:1}):siteplan(us,pi,NW,DR);
   const sumOf=i=>{const x=U.filter(u=>u.p==i&&u.app); return S.m=='btn' ? `${pct(x.filter(u=>u.st=='rawan').length,x.length)}% dengan 2+ tanda` : `skor rata-rata ${Math.round(x.reduce((t,u)=>t+u.skor,0)/x.length)}`;};
   const tabs=PRM.map((q,i)=>`<button class="ptab${i==pi?' on':''}" onclick="S.p=${i};render()"><b>${q.n.replace('Perumahan ','')}</b><small>${q.kota} · ${fmt(q.unit)} unit · ${sumOf(i)}</small></button>`).join('');
-  if(pi==0 && S.v=='3d') return `<div class="ptabs">${tabs}</div>${vsw()}<div id="m3d"><div class="load">Memuat model 3D...</div><div class="hint">Drag = putar · scroll = zoom · klik kanan = geser · klik penanda = rekam medis · klik rumah = detail unit</div></div>
+  if(pi==0 && S.v=='3d') return `<div class="ptabs">${tabs}</div>${vsw()}<div id="m3d"><div class="load">Memuat model 3D...</div><div class="hint">${matchMedia('(pointer:coarse)').matches?'Geser = putar · cubit = perbesar · dua jari = geser · ketuk penanda = rekam medis · ketuk rumah = detail unit':'Seret = putar · gulir = perbesar · klik kanan = geser · klik penanda = rekam medis · klik rumah = detail unit'}</div></div>
     <div class="legend" style="flex-wrap:wrap;gap:6px 14px;margin-top:8px"><span><i style="background:#E5170A"></i>Perawatan lewat jadwal</span><span><i style="background:#D99A00"></i>Jatuh tempo bulan ini</span><span><i style="background:#0443F0"></i>Terjadwal</span></div>`;
   return `<div class="ptabs">${tabs}</div>${pi==0?vsw():''}<div class="blk"><svg viewBox="0 0 ${sp.W} ${sp.H}">${sp.svg}</svg></div>`;
 }

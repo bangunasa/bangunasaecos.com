@@ -47,7 +47,7 @@
   .f2pill{background:var(--blue);color:#fff!important;font-size:.58rem;font-weight:700;letter-spacing:.1em;padding:2px 6px;margin-left:6px;vertical-align:middle;border-radius:3px}
   main{flex:1;overflow-y:auto;padding:2px 16px 20px;scrollbar-width:none}
   main::-webkit-scrollbar{display:none}
-  nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:0 6px 14px;background:var(--bg)}
+  nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:0 6px max(14px,env(safe-area-inset-bottom));background:var(--bg);position:relative;z-index:5;flex:none}
   nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.66rem;font-weight:600;color:var(--mute);padding:10px 0 4px;transition:color .2s}
   nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   nav button.on{color:var(--blue)}
@@ -81,6 +81,12 @@
   .h3tag{position:absolute;left:0;top:0;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:#fff;padding:4px 9px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
   .hv{position:relative;width:100%;max-width:260px;aspect-ratio:1/1;margin:6px auto 0}
   .hv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;filter:saturate(.55) brightness(1.04)}
+  .hv canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;border-radius:12px;cursor:grab}
+  .hv3{position:absolute;right:0;top:0;z-index:3;font-size:.62rem;font-weight:800;letter-spacing:.04em;padding:6px 10px;border-radius:99px;background:#fff;color:var(--blue);border:1.5px solid var(--blue);cursor:pointer;display:flex;align-items:center;gap:5px}
+  .hv3.on{background:var(--blue);color:#fff}
+  .hv3 svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hvmsg{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:.56rem;font-weight:700;color:var(--mute);pointer-events:none}
+  .hv.d3 .hvg{animation:none;opacity:.5}
   .hvg{position:absolute;transform:translate(-50%,-50%);width:26%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle,var(--c) 0%,var(--c) 9%,transparent 68%);opacity:.6;mix-blend-mode:multiply;pointer-events:none;animation:hvg 2.6s ease-in-out infinite}
   .hvp{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 0 var(--c);cursor:pointer}
   .hvp::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:1.5px solid var(--c);animation:hvr 2.6s ease-out infinite}
@@ -378,12 +384,12 @@
   @keyframes ripple{0%{transform:scale(.6);opacity:.35}100%{transform:scale(1.8);opacity:0}}
   .appbar .brand img{cursor:pointer}
   @media (max-width:760px){
-    body{display:block;padding:0;background:var(--bg)}
-    .side{width:100%;gap:0;padding:8px 10px 6px}
+    body{position:fixed;inset:0;display:flex;flex-direction:column;padding:0;margin:0;background:var(--bg);overflow:hidden}
+    .side{width:100%;gap:0;padding:8px 10px 6px;flex:none}
     .side>*:not(.demo-mode){display:none}
     .side .demo-mode{border:0;padding:0}.side .demo-mode h3{display:none}
     .fase button{padding:6px 10px;font-size:.8rem}.fase button br{display:none}.fase button span{margin-left:6px}
-    .phone{width:100%;height:calc(100dvh - 52px);min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none}
+    .phone{flex:1 1 auto;width:100%;height:auto;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none}
   }
 </style>
 </head>
@@ -546,13 +552,50 @@ function ring(v, size=86, label='skor'){
   return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 96 96"><circle cx="48" cy="48" r="${r}" stroke="rgba(17,17,17,.08)" stroke-width="7" fill="none"/><circle cx="48" cy="48" r="${r}" stroke="${col}" stroke-width="7" stroke-linecap="round" fill="none" stroke-dasharray="${c*v/100} ${c}"/></svg><div class="in"><b>${v}</b><span>${label}</span></div></div>`;
 }
 function house(){   
-  const L=EL.filter(e=>urg(e)>=1&&HVP[e.id]).sort(byUrg);
-  return `<div class="hv"><img src="3D/rumah/rumah2-view-kanan.png" alt="Rumah Anda">
-    ${L.map((e,i)=>{if(urg(e)<2) return ''; const p=HVP[e.id], c=warnaK(e.kond); return `<i class="hvg" style="left:${p[0]}%;top:${p[1]}%;--c:${c}"></i><div class="hvp" style="left:${p[0]}%;top:${p[1]}%;--c:${c}" onclick="openEl('${e.id}')"><b>${i+1}</b></div>`;}).join('')}</div>
+  const L=EL.filter(e=>urg(e)>=1&&HVP[e.id]).sort(byUrg), on=!!S.h3d;
+  if(on) setTimeout(rumah3D,0);
+  return `<div class="hv${on?' d3':''}" id="hv">${on?'':`<img src="3D/rumah/rumah2-view-kanan.png" alt="Rumah Anda">`}
+    <button class="hv3${on?' on':''}" onclick="S.h3d=!S.h3d;render()"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>${on?'Kembali ke gambar':'Putar 3D'}</button>
+    ${L.map((e,i)=>{if(urg(e)<2) return ''; const p=HVP[e.id], c=warnaK(e.kond); return `<i class="hvg" data-id="${e.id}" style="left:${p[0]}%;top:${p[1]}%;--c:${c}"></i><div class="hvp" data-id="${e.id}" style="left:${p[0]}%;top:${p[1]}%;--c:${c}" onclick="openEl('${e.id}')"><b>${i+1}</b></div>`;}).join('')}
+    ${on?`<div class="hvmsg" id="hvmsg">Memuat model 3D…</div>`:''}</div>
   <div class="lgd">${L.map((e,i)=>{const u=urg(e);return `<div onclick="openEl('${e.id}')"><i style="--c:${warnaK(e.kond)}">${u>=2?i+1:'•'}</i><div><b>${e.n}</b><span class="${URG[u][1]}">${URG[u][0]}</span></div></div>`;}).join('')}</div>
   <div class="hvcap"><b>3D sesuai kondisi terbangun</b> · Ilustrasi · © Bangun Asa Ekosistem</div>`;
 }
 const HVP = {talang:[56.7,21.1], pipa:[63.3,51.4], heater:[66.1,38.7], pompa:[67.0,49.8]};
+const HV3P = {talang:[-12.71,6.6,-23.1], pipa:[-8.31,3.9,-15.9]};
+let H3=null;
+const muat=src=>new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
+async function rumah3D(){
+  const el=document.getElementById('hv'); if(!el||!S.h3d) return;
+  try{
+    if(!H3){
+      if(!window.THREE){ await muat('3D/lib/three.min.js'); await muat('3D/lib/OrbitControls.js'); await muat('3D/lib/GLTFLoader.js'); await muat('3D/lib/BufferGeometryUtils.js'); }
+      if(!window.RUMAH_GLB) await muat('3D/rumah-model.js');
+      const bin=Uint8Array.from(atob(window.RUMAH_GLB),c=>c.charCodeAt(0)).buffer;
+      const g=await new Promise((ok,no)=>new THREE.GLTFLoader().parse(bin,'',ok,no));
+      const src=g.scene; src.updateMatrixWorld(true); const grp=new Map();
+      src.traverse(o=>{ if(!o.isMesh) return; const x=o.material, c=x.color?x.color.getHex():0xcccccc, op=x.opacity<.95?.35:1, key=c+'|'+op; let geo=o.geometry.clone(); geo.applyMatrix4(o.matrixWorld);
+        Object.keys(geo.attributes).forEach(k=>{ if(k!='position') geo.deleteAttribute(k); }); if(!geo.index) geo.setIndex([...Array(geo.attributes.position.count).keys()]); geo.clearGroups();
+        if(!grp.has(key)) grp.set(key,{c,op,geos:[]}); grp.get(key).geos.push(geo); });
+      const m=new THREE.Group();
+      grp.forEach(({c,op,geos})=>{ const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(geos,false); if(!mg) return;
+        m.add(new THREE.Mesh(mg,new THREE.MeshStandardMaterial({color:c,flatShading:true,side:THREE.DoubleSide,roughness:.9,metalness:0,transparent:op<1,opacity:op,depthWrite:op==1}))); });
+      const box=new THREE.Box3().setFromObject(m), C=box.getCenter(new THREE.Vector3()), Z=box.getSize(new THREE.Vector3()), r=Z.length()/2;
+      const scene=new THREE.Scene(); scene.add(m);
+      scene.add(new THREE.HemisphereLight(0xffffff,0xb9bec7,.62));
+      const sun=new THREE.DirectionalLight(0xfff4e6,.85); sun.position.set(C.x+r,C.y+r*1.6,C.z+r*1.2); scene.add(sun);
+      const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.outputEncoding=THREE.sRGBEncoding;
+      const cam=new THREE.OrthographicCamera(-r,r,r,-r,.1,r*20); cam.position.copy(C).add(new THREE.Vector3(.45,.3,1).normalize().multiplyScalar(r*5)); cam.zoom=1.5; cam.updateProjectionMatrix();
+      const ctl=new THREE.OrbitControls(cam,renderer.domElement); ctl.target.copy(C); ctl.enableDamping=true; ctl.dampingFactor=.12; ctl.rotateSpeed=.7; ctl.enablePan=false; ctl.minZoom=1; ctl.maxZoom=5; ctl.maxPolarAngle=Math.PI*.5; ctl.update();
+      H3={renderer,scene,cam,ctl,dirty:true}; ctl.addEventListener('change',()=>H3.dirty=true);
+      (function loop(){ requestAnimationFrame(loop); const e=document.getElementById('hv'); if(!e||!S.h3d||!renderer.domElement.isConnected) return; ctl.update(); if(!H3.dirty) return; H3.dirty=false; renderer.render(scene,cam);
+        e.querySelectorAll('.hvg,.hvp').forEach(d=>{ const p=HV3P[d.dataset.id]; if(!p) return; const q=new THREE.Vector3(p[0],p[1],p[2]).project(cam); d.style.left=((q.x+1)*50)+'%'; d.style.top=((1-q.y)*50)+'%'; }); })();
+    }
+    const now=document.getElementById('hv'); if(!now||!S.h3d) return;
+    H3.renderer.setSize(now.clientWidth,now.clientWidth,false); now.insertBefore(H3.renderer.domElement,now.firstChild); H3.dirty=true;
+    const msg=document.getElementById('hvmsg'); if(msg) msg.textContent='Geser untuk memutar · cubit untuk memperbesar';
+  }catch(err){ const msg=document.getElementById('hvmsg'); if(msg) msg.textContent='Model 3D tidak dapat dimuat. Silakan kembali ke gambar.'; }
+}
 function setHV(k){}   
 function flow(){
   const d=SPLIT(), tot=d.reduce((t,s)=>t+s.v,0), x0=70, x1=200, band=118, top=(200-band)/2;
