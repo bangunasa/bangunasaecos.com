@@ -587,6 +587,10 @@
     .eco-co b { color: var(--ink); font-weight: 600; }
     .ft-grp { color: rgba(255,255,255,.55); font-size: .82rem; margin-top: 4px; }
     .nav-logo img, .ft-brand img { object-fit: contain; }
+    /* nav: clear over the hero, fading to white with the scroll */
+    body.navfx #nav, body.navfx.over #nav { background-color: rgba(255,255,255,var(--nb,1)); border-bottom-color: rgba(226,226,222,var(--nb,1)); transition: none; }
+    body.navfx #nav::before, body.navfx.over #nav::before { opacity: calc(1 - var(--nb,1)); transition: none; }
+    #nav .nav-logo span, #nav .nav-logo small, #nav .nav-menu a, #nav .lang button, #nav .btn-dark, .hamburger, .hamburger span { transition: color .45s var(--ease), background-color .45s var(--ease), border-color .45s var(--ease), transform .25s; }
   </style>
 </head>
 <body>
@@ -1484,8 +1488,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && pm.classLi
 
 /* ─── nav over the hero: transparent until the photo scrolls away ── */
 const navOver = () => {
-  const onWorks = $('#works').classList.contains('on'), hh = $('#works .hero').offsetHeight
-  document.body.classList.toggle('over', onWorks && scrollY < hh - $('#nav').offsetHeight - 8 && !$('#navMenu').classList.contains('open'))
+  const nav = $('#nav'), fx = $('#works').classList.contains('on') && !$('#navMenu').classList.contains('open')
+  const hh = $('#works .hero').offsetHeight, nh = nav.offsetHeight, run = 220
+  const a = fx ? Math.min(1, Math.max(0, (scrollY - (hh - nh - run)) / run)) : 1   // 0 = clear over the photo, 1 = solid white
+  nav.style.setProperty('--nb', a.toFixed(3))
+  document.body.classList.toggle('navfx', fx)
+  document.body.classList.toggle('over', a < .55)
 }
 addEventListener('scroll', navOver, { passive: true }); addEventListener('resize', navOver)
 addEventListener('hashchange', () => setTimeout(navOver, 0)); $('#hamburger').addEventListener('click', () => setTimeout(navOver, 0)); navOver()
