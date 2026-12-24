@@ -25,6 +25,7 @@
   <meta name="twitter:image" content="https://bangunasaecos.com/Image%20Project/_web/Strozzi/1P5A4175-HDR-Pano.jpg">
   <link rel="icon" type="image/png" sizes="any" href="ekosistem-icon.png">
   <link rel="apple-touch-icon" href="ekosistem-icon.png">
+  <link rel="preload" as="image" fetchpriority="high" imagesizes="100vw" imagesrcset="Image%20Project/_web/_700/Layered%20Hall/SDH-DSC02085-Pano.jpg?v=wm28 700w, Image%20Project/_web/_1200/Layered%20Hall/SDH-DSC02085-Pano.jpg?v=wm28 1200w, Image%20Project/_web/Layered%20Hall/SDH-DSC02085-Pano.jpg?v=wm28 1920w">
   <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
   <script>(function(){var l="en";try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="id"||q==="zh")localStorage.setItem("bae-lang",q);l=q||localStorage.getItem("bae-lang")||"en"}catch(e){}if(l!=="id"&&l!=="zh")l="en";window.BAE_LANG=l;var h=document.documentElement;h.lang=l==="zh"?"zh-Hans":l;if(l!=="en")h.classList.add("i18n-wait")})()</script>
@@ -534,13 +535,14 @@
     /* hero: full screen, behind the nav, a slow settle on each photo and a quiet slide counter */
     #works .hero { margin-top: calc(-1 * (var(--nav-h) + env(safe-area-inset-top, 0px))); height: 100svh; min-height: 560px; }
     .hero::after { background: linear-gradient(180deg, rgba(0,0,0,.22) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 48%, rgba(0,0,0,.58) 100%); }
-    .hero img { transform: scale(1.045); transition: opacity 1.4s var(--ease), transform 7.5s linear; }
+    .hero img { transform: scale(1.045); transition: opacity 1s var(--ease), transform 6s linear; }
+    .hero.wait { background: #222 var(--ic) center / 64px 64px no-repeat; }
     .hero img.on { transform: scale(1); }
     .hero h1 { font-size: clamp(2.6rem, 6.4vw, 6.2rem); font-weight: 500; letter-spacing: -.045em; line-height: .98; max-width: 12ch; }
     .hero .label { color: rgba(255,255,255,.78); margin-bottom: 18px; }
     .hero-ct { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 16px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; color: rgba(255,255,255,.88); }
     .hero-ct i { position: relative; width: 72px; height: 1px; background: rgba(255,255,255,.32); overflow: hidden; }
-    .hero-ct b { position: absolute; inset: 0; background: #fff; transform-origin: left; animation: heroBar 6s linear both; }
+    .hero-ct b { position: absolute; inset: 0; background: #fff; transform-origin: left; animation: heroBar 4.5s linear both; }
     .hero-ct span:last-child { color: rgba(255,255,255,.5); }
     @keyframes heroBar { from { transform: scaleX(0); } }
 
@@ -1537,25 +1539,32 @@ const HERO = [
   { id: 'strozzi',    f: 'Strozzi/1P5A4175-HDR-Pano.jpg' },
   { id: 'kg',         f: 'KG/KGC-DSC05717.jpg' }
 ]
-const HERO_MS = 6000
+const HERO_MS = 4500
+const heroLoad = (im, h) => { if (im.src) return; im.sizes = '100vw'; im.srcset = srcset(h.f); im.src = src(h.f, 1200) }
 const heroImgs = HERO.map((h, i) => {
   const im = new Image()
   im.alt = P.find(p => p.id === h.id).name + ', project by BAE'
-  im.sizes = '100vw'; im.srcset = srcset(h.f); im.src = src(h.f, 1200)
-  if (i) im.loading = 'lazy'; else im.fetchPriority = 'high'
+  if (!i) { im.fetchPriority = 'high'; heroLoad(im, h) }
   $('#heroImgs').append(im); return im
 })
 let heroI = -1, heroT = null
 function hero(i) {
   heroI = (i + HERO.length) % HERO.length
   heroImgs.forEach((im, k) => im.classList.toggle('on', k === heroI))
-  const next = heroImgs[(heroI + 1) % HERO.length]; next.loading = 'eager'   // warm up the next one
+  const next = heroImgs[(heroI + 1) % HERO.length]; if (heroImgs[0].complete) heroLoad(next, HERO[(heroI + 1) % HERO.length])   // one photo ahead, never all at once
   $('#heroName').textContent = P.find(p => p.id === HERO[heroI].id).name
   $('#heroNo').textContent = String(heroI + 1).padStart(2, '0'); $('#heroTot').textContent = String(HERO.length).padStart(2, '0')
   const hb = $('#heroBar'); hb.style.animation = 'none'; void hb.offsetWidth; hb.style.animation = ''
 }
-const heroRun = () => { clearInterval(heroT); if (!document.hidden && $('#works').classList.contains('on')) heroT = setInterval(() => hero(heroI + 1), HERO_MS) }
+const heroRun = () => { clearInterval(heroT); if (!document.hidden && $('#works').classList.contains('on')) heroT = setInterval(() => { const n = heroImgs[(heroI + 1) % HERO.length]; if (n.complete && n.naturalWidth) hero(heroI + 1) }, HERO_MS) }   // a photo that is not ready is waited for
 hero(0); heroRun()
+{ const first = heroImgs[0], h = $('#works .hero')
+  if (!first.complete) {   // slow connection: the project icon stands in until the first photo is there
+    h.style.setProperty('--ic', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#fff" color="#fff">${ICONS[HERO[0].id]}</svg>`)}")`)
+    h.classList.add('wait')
+  }
+  const ready = () => { h.classList.remove('wait'); heroLoad(heroImgs[1], HERO[1]); if (heroI === 0) { hero(0); heroRun() } }
+  if (first.complete) ready(); else first.addEventListener('load', ready, { once: true }) }
 document.addEventListener('visibilitychange', heroRun)
 addEventListener('hashchange', heroRun)
 $('#heroCap').addEventListener('click', e => { lastFocus = e.currentTarget; clearInterval(heroT); openProject(HERO[heroI].id) })
