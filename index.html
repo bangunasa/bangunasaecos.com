@@ -25,12 +25,11 @@
   <meta name="twitter:image" content="https://bangunasaecos.com/Image%20Project/_web/Strozzi/1P5A4175-HDR-Pano.jpg">
   <link rel="icon" type="image/png" sizes="any" href="ekosistem-icon.png">
   <link rel="apple-touch-icon" href="ekosistem-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
   <script>(function(){var l="en";try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="id"||q==="zh")localStorage.setItem("bae-lang",q);l=q||localStorage.getItem("bae-lang")||"en"}catch(e){}if(l!=="id"&&l!=="zh")l="en";window.BAE_LANG=l;var h=document.documentElement;h.lang=l==="zh"?"zh-Hans":l;if(l!=="en")h.classList.add("i18n-wait")})()</script>
   <style>
+    @font-face { font-family: 'Inter Tight'; src: url(fonts/inter-tight.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
     :root {
       --bg: #FFFFFF;
       --bg-2: #F4F4F2;
@@ -591,6 +590,69 @@
     body.navfx #nav, body.navfx.over #nav { background-color: rgba(255,255,255,var(--nb,1)); border-bottom-color: rgba(226,226,222,var(--nb,1)); transition: none; }
     body.navfx #nav::before, body.navfx.over #nav::before { opacity: calc(1 - var(--nb,1)); transition: none; }
     #nav .nav-logo span, #nav .nav-logo small, #nav .nav-menu a, #nav .lang button, #nav .btn-dark, .hamburger, .hamburger span { transition: color .45s var(--ease), background-color .45s var(--ease), border-color .45s var(--ease), transform .25s; }
+    /* ═══ v4 (24 Des 2026): one lead photo, a shorter works page, photos and a plain list on Services ═══ */
+    .pg-h { max-width: 24ch; }
+    #works .sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
+    @media (hover: hover) { .cg-dots { opacity: 0; transition: opacity .25s var(--ease); } .card:hover .cg-dots, .card:focus-visible .cg-dots { opacity: 1; } }
+
+    .svc-ph { margin-top: clamp(32px, 4vw, 56px); }
+    .svc-ph img { width: 100%; aspect-ratio: 2400 / 1088; max-height: 62svh; object-fit: cover; background: #E6E6E2; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+    .svc-ph figcaption { font-size: .82rem; color: var(--muted); margin-top: 10px; }
+    .how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(28px, 3vw, 40px); margin-top: clamp(64px, 8vw, 120px); }
+    .how-h { font-size: clamp(1.9rem, 3.2vw, 3rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; }
+    .how-p { color: var(--muted); margin-top: 14px; max-width: 30ch; }
+    .hw { list-style: none; border-top: 1px solid var(--ink); }
+    .hw li { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.5fr); align-items: baseline; gap: 20px; padding: clamp(18px, 1.9vw, 26px) 0; border-bottom: 1px solid var(--line); }
+    .hw span { font-size: .85rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .hw h3 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+    .hw p { color: var(--ink-2); }
+
+    #about .intro { margin-top: clamp(32px, 4vw, 56px); }
+    #about .about, #about .eco, #about .founders { margin-top: clamp(56px, 6.5vw, 96px) !important; }
+    .about .cp-row { margin-top: 32px; }
+    .sbu-w { margin-top: clamp(40px, 4vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); border-top: 1px solid var(--ink); padding-top: 22px; }
+    .sbu div { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .sbu div:first-child { padding-top: 0; }
+    .sbu dt, .sbu dd span { font-size: .85rem; color: var(--muted); }
+    .sbu dd { display: contents; }
+    .sbu dd b { font-weight: 500; }
+    html[lang="zh-Hans"] :is(.how-h, .hw h3) { letter-spacing: 0; }
+    @media (max-width: 1000px) { .sbu-w { grid-template-columns: 1fr; } .how { grid-template-columns: 1fr; } .svc-ph img { aspect-ratio: 16 / 9; } .card.big:first-child { grid-column: span 1; } }
+    @media (max-width: 640px) { .svc-ph img { aspect-ratio: 4 / 3; } .hw li { grid-template-columns: 34px minmax(0, 1fr); gap: 4px 10px; } .hw p { grid-column: 2; } .sbu div { grid-template-columns: 60px minmax(0, 1fr); } .sbu dd span { grid-column: 2; margin-top: -14px; } .grid { row-gap: 36px; } }
+    /* works grid: every project the same size, four in a row (two on a phone) */
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 2.8vw, 44px) clamp(14px, 1.4vw, 22px); }
+    .card { grid-column: span 1; }
+    .grid .card-meta { padding-top: 12px; align-items: start; column-gap: 10px; }
+    .card .card-name { font-size: 1.02rem; } .card .card-sub { font-size: .8rem; } .card .card-st { font-size: .74rem; padding-top: 3px; }
+    .card .card-pi { width: 16px; height: 16px; margin-right: 7px; vertical-align: -2px; }
+    @media (max-width: 1000px) {
+      .grid .card-meta { grid-template-columns: minmax(0, 1fr); } .card .card-st { justify-self: start; order: 3; padding-top: 0; }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+      .grid .card-meta { padding-top: 9px; row-gap: 3px; }
+      .card .card-name { font-size: .95rem; } .card .card-pi { width: 15px; height: 15px; margin-right: 6px; }
+      .card .card-sub { font-size: .76rem; } .card .card-st { font-size: .72rem; }
+      .cg-dots { display: none; }
+    }
+    /* motion on click: one quiet move everywhere */
+    .grid { align-content: start; position: relative; }
+    .card.leave { position: absolute; z-index: 0; pointer-events: none; } .card { z-index: 1; }
+    .filters { position: relative; } .fbtn.active { border-bottom-color: transparent; }
+    .fbar { position: absolute; left: 0; top: 0; height: 1.5px; background: var(--ink); pointer-events: none; }
+    .fbar.go { transition: transform .5s var(--ease), width .5s var(--ease); }
+    .ix-it.open .ix-d { animation: none; }
+    html { scrollbar-gutter: stable; }   /* the page keeps its width when a project opens */
+    body { overflow-anchor: none; }
+    .view.on { animation: viewIn .32s ease-out both; }
+    @keyframes viewIn { from { opacity: 0; } }
+    .grid.moving .card { pointer-events: none; }
+    .grid.moving .card:not(.leave) { will-change: transform; }
+    /* photos: soft grey while loading, then a short fade; never a white gap */
+    .cg img { background: #E6E6E2; }
+    .pm-swiper .swiper-slide img { width: 100%; height: 100%; opacity: 0; transition: opacity .2s ease-out; }
+    .pm-swiper .swiper-slide img.ok { opacity: 1; }
+    @media (max-width: 1000px) { .pm-swiper .swiper-slide img { height: auto; min-height: 40vw; } }
   </style>
 </head>
 <body>
@@ -631,13 +693,6 @@
       </div>
       <div><div class="hero-ct" aria-hidden="true"><span id="heroNo">01</span><i><b id="heroBar"></b></i><span id="heroTot">04</span></div><button class="hero-cap" id="heroCap"><span id="heroName"></span><span data-i18n="hero.view">&middot; View project</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></button><p class="hero-copy">&copy; PT. Bangun Asa Ekosistem</p></div>
-    </div>
-  </div>
-  <div class="eco-strip">
-    <div class="wrap">
-      <div class="es-lead"><img class="es-eco" src="ekosistem-logo.png" alt="The BAE Ecosystem logo"><div><b data-i18n="eco.name">The BAE Ecosystem</b></div></div>
-      <a class="es-dv" href="https://instagram.com/andretecture" target="_blank" rel="noopener"><img src="andretecture-logo.png" alt="ANDRETECTURE logo"><div><div class="es-n">ANDRETECTURE</div><div class="es-r" data-i18n="es.design">Design studio<span class="es-more"> &middot; Architecture, Interior, Master Planning</span></div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a class="es-dv" href="https://instagram.com/baeconstruction___" target="_blank" rel="noopener"><span class="es-box"><img class="es-wide" src="bae-construction-logo.png" alt="BAE Construction logo"></span><div><div class="es-n">BAE CONSTRUCTION</div><div class="es-r" data-i18n="es.build">Building contractor<span class="es-more"> &middot; Construction, Design &amp; Build</span></div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
   <div class="wrap">
@@ -692,6 +747,7 @@
       <div class="lead">
         <p data-i18n="about.p1">BAE brings designers and builders to the same table. We draw it, then we build it, so what is decided on paper is carried through on site.</p>
         <p data-i18n="about.p2">Our name carries what we stand for.</p>
+        <div class="cp-row"><a class="btn btn-line" href="BAE-Company-Profile-2026.pdf" target="_blank" rel="noopener" data-i18n="about.cp">Company profile (PDF) <svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><span class="cp-note" data-i18n="about.cpn">PT. Bangun Asa Ekosistem &middot; 2026 &middot; 24 pages</span></div>
       </div>
       <div class="name-list">
         <div class="nl"><div class="nl-w">Bangun<small data-i18n="nl.bangun.w">to build</small></div><p data-i18n="nl.bangun">Our commitment to actively shaping and building every project with purpose and care.</p></div>
@@ -700,7 +756,6 @@
       </div>
     </div>
 
-    <div class="cp-row"><a class="btn btn-line" href="BAE-Company-Profile-2026.pdf" target="_blank" rel="noopener" data-i18n="about.cp">Company profile (PDF) <svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><span class="cp-note" data-i18n="about.cpn">PT. Bangun Asa Ekosistem &middot; 2026 &middot; 24 pages</span></div>
 
     <div class="eco">
       <p class="label" data-i18n="eco.name">The BAE Ecosystem</p>
@@ -720,6 +775,13 @@
           <div class="dv-meta"><span data-i18n="indonesia">Indonesia</span><a href="https://instagram.com/baeconstruction___" target="_blank" rel="noopener">@baeconstruction___</a></div>
         </article>
       </div>
+    </div>
+    <div class="sbu-w">
+      <p class="label" data-i18n="sbu.h">Business Entity Certificate (SBU) &middot; PT. Bangun Asa Eksplorasi</p>
+      <dl class="sbu">
+        <div><dt>BG003</dt><dd><b data-i18n="sbu.1">Industrial Building Construction</b><span>KBLI 41013</span></dd></div>
+        <div><dt>BG009</dt><dd><b data-i18n="sbu.2">Other Building Construction</b><span>KBLI 41019</span></dd></div>
+      </dl>
     </div>
     <div class="founders">
       <article class="fd">
@@ -747,6 +809,7 @@
   <div class="wrap">
     <p class="label" data-i18n="nav.services">Services</p>
     <h1 class="pg-h" data-i18n="svc.h">Three ways to work with us.</h1>
+    <figure class="svc-ph"><img id="svcImg" alt="Layered Hall, institutional project by BAE" loading="lazy"><figcaption data-i18n="svc.cap">Layered Hall &middot; Design</figcaption></figure>
     <div class="svc" style="margin-top:clamp(40px,5vw,72px)">
       <article class="sv">
         <div class="sv-n">01</div>
@@ -771,13 +834,15 @@
       </article>
     </div>
 
-    <p class="label proc-h" data-i18n="proc.h">How we work</p>
-    <div class="proc">
-      <div class="ps"><div class="ps-n">01</div><div class="ps-h" data-i18n="ps1.h">Survey</div><p data-i18n="ps1.p">We visit the site and listen to what you need.</p></div>
-      <div class="ps"><div class="ps-n">02</div><div class="ps-h" data-i18n="ps2.h">Proposal</div><p data-i18n="ps2.p">A clear scope and offer, before anything starts.</p></div>
-      <div class="ps"><div class="ps-n">03</div><div class="ps-h" data-i18n="ps3.h">Design</div><p data-i18n="ps3.p">Concept, design, and detailed working drawings.</p></div>
-      <div class="ps"><div class="ps-n">04</div><div class="ps-h" data-i18n="ps4.h">Build</div><p data-i18n="ps4.p">Construction on site, following the drawings.</p></div>
-      <div class="ps"><div class="ps-n">05</div><div class="ps-h" data-i18n="ps5.h">Handover</div><p data-i18n="ps5.p">Keys in your hands. Welcome home.</p></div>
+    <div class="how">
+      <div><h2 class="how-h" data-i18n="proc.h">How we work</h2><p class="how-p" data-i18n="proc.l">Five steps, from the first visit to the handover.</p></div>
+      <ol class="hw">
+        <li><span>01</span><h3 data-i18n="ps1.h">Survey</h3><p data-i18n="ps1.p">We visit the site and listen to what you need.</p></li>
+        <li><span>02</span><h3 data-i18n="ps2.h">Proposal</h3><p data-i18n="ps2.p">A clear scope and offer, before anything starts.</p></li>
+        <li><span>03</span><h3 data-i18n="ps3.h">Design</h3><p data-i18n="ps3.p">Concept, design, and detailed working drawings.</p></li>
+        <li><span>04</span><h3 data-i18n="ps4.h">Build</h3><p data-i18n="ps4.p">Construction on site, following the drawings.</p></li>
+        <li><span>05</span><h3 data-i18n="ps5.h">Handover</h3><p data-i18n="ps5.p">The finished project, handed over to you.</p></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -962,6 +1027,11 @@ const I18N = {
     zh: '我们建造自己设计的作品。设计师与建造者同坐一桌，从第一张草图到最终交付。' },
   'sv3.tag': { id: 'Desain &middot; Konstruksi', zh: '设计 &middot; 施工' },
   'sv3.by': { id: 'oleh <b>ANDRETECTURE</b> + <b>BAE CONSTRUCTION</b>', zh: '由 <b>ANDRETECTURE</b> + <b>BAE CONSTRUCTION</b> 负责' },
+  'svc.cap': { id: 'Layered Hall &middot; Desain', zh: 'Layered Hall &middot; 设计' },
+  'proc.l': { id: 'Lima tahap, dari kunjungan pertama hingga serah terima.', zh: '五个步骤，从首次现场勘察到最终交付。' },
+  'sbu.h': { id: 'Sertifikat Badan Usaha (SBU) &middot; PT. Bangun Asa Eksplorasi', zh: '企业资质证书 (SBU) &middot; PT. Bangun Asa Eksplorasi' },
+  'sbu.1': { id: 'Konstruksi Gedung Industri', zh: '工业建筑施工' },
+  'sbu.2': { id: 'Konstruksi Gedung Lainnya', zh: '其他建筑施工' },
   'proc.h': { id: 'Cara kami bekerja', zh: '工作流程' },
   'ps1.h': { id: 'Survei', zh: '现场勘察' },
   'ps1.p': { id: 'Kami mengunjungi lokasi dan mendengarkan kebutuhan Anda.', zh: '我们到现场勘察，倾听您的需求。' },
@@ -972,7 +1042,7 @@ const I18N = {
   'ps4.h': { id: 'Pembangunan', zh: '施工' },
   'ps4.p': { id: 'Pembangunan di lokasi, mengikuti gambar.', zh: '按图纸进行现场施工。' },
   'ps5.h': { id: 'Serah terima', zh: '交付' },
-  'ps5.p': { id: 'Kunci di tangan Anda. Selamat datang di rumah.', zh: '钥匙交到您手中。欢迎回家。' },
+  'ps5.p': { id: 'Proyek yang telah selesai, diserahkan kepada Anda.', zh: '项目竣工，正式交付给您。' },
   'ct.h': { id: 'Mari diskusikan proyek Anda.', zh: '聊聊您的项目。' },
   'ct.p': { id: 'Ceritakan lokasi, kebutuhan, dan jadwal Anda. Kami akan menghubungi Anda kembali untuk mengatur percakapan pertama.', zh: '请告诉我们您的场地、需求与时间安排。我们会与您联系，安排第一次沟通。' },
   'ct.email': { zh: '邮箱' },
@@ -1245,15 +1315,31 @@ const stacked = matchMedia('(max-width: 1000px)').matches   // project view as o
 
 /* ─── Tabs: the hash picks the page (#works, #about, #services, #contact) ── */
 const VIEWS = ['works','index','about','services','careers','contact']
+const EASE = 'cubic-bezier(.2,.7,.2,1)', MOVE = 'cubic-bezier(.65,0,.15,1)'
+let viewRun = 0
+history.scrollRestoration = 'manual'
 function show() {
   const h = location.hash.slice(1)
   const v = VIEWS.includes(h) ? h : 'works'
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === v))
   document.querySelectorAll('.nav-menu a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + v))
   document.body.classList.toggle('dark', v === 'contact')
-  if (!h.startsWith('project-')) scrollTo(0, 0)
+  if (!h.startsWith('project-')) scrollTo({ top: 0, behavior: 'instant' })
 }
-addEventListener('hashchange', () => { if (!location.hash.startsWith('#project-')) show() })
+addEventListener('hashchange', () => {
+  const h = location.hash.slice(1)
+  if (h.startsWith('project-')) { openProject(h.slice(8), false); pmPushed = true; return }   // forward button
+  if (pm.classList.contains('open') && !pmOut) {   // back button: the project fades away, the page under it stays put
+    fadeProject()
+    if ((VIEWS.includes(h) ? h : 'works') === document.querySelector('.view.on').id) return
+  }
+  const after = () => { show(); navOver(); heroRun() }
+  const old = document.querySelector('.view.on'), run = ++viewRun
+  if (document.hidden) return after()
+  old.getAnimations().forEach(a => a.cancel())
+  const out = old.animate({ opacity: [1, 0] }, { duration: 150, easing: 'ease-out', fill: 'forwards' })
+  out.onfinish = () => { if (run === viewRun) after(); out.cancel() }
+})
 show()
 
 /* ─── Works grid ── */
@@ -1320,20 +1406,49 @@ const filters = $('#filters')
 filters.innerHTML = [['all',T('All'),P.length], ...CATS.map(c => [c, T(c), P.filter(p => p.cat === c).length])]
   .map(([k,l,n], i) => `<button class="fbtn${i ? '' : ' active'}" data-cat="${k}" aria-pressed="${!i}">${l}<sup>${n}</sup></button>`).join('')
 
-// the first two visible projects get the wide slots
-function layout() {
-  const cards = [...grid.querySelectorAll('.card:not([hidden])')]
-  grid.querySelectorAll('.card').forEach(c => c.classList.remove('big'))
-  if (cards.length > 2) cards.forEach((c, i) => { if (i % 5 < 2) c.classList.add('big') })
-}
-layout()
 
+/* one line slides under the chosen filter */
+const fbar = document.createElement('i'); fbar.className = 'fbar'; filters.append(fbar)
+const fbarTo = () => { const b = filters.querySelector('.active'); if (b.offsetWidth) { fbar.style.width = b.offsetWidth + 'px'; fbar.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop + b.offsetHeight - 1.5}px)` } }
+fbarTo(); new ResizeObserver(fbarTo).observe(filters); if (document.fonts) document.fonts.ready.then(fbarTo)
+requestAnimationFrame(() => requestAnimationFrame(() => fbar.classList.add('go')))
+
+/* changing the filter: chosen projects travel to their new place like puzzle pieces, the others fade where they stand */
+let moveT = 0
 filters.addEventListener('click', e => {
-  const b = e.target.closest('.fbtn'); if (!b) return
+  const b = e.target.closest('.fbtn'); if (!b || b.classList.contains('active')) return
   filters.querySelectorAll('.fbtn').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b) })
-  const cat = b.dataset.cat
-  grid.querySelectorAll('.card').forEach(c => c.hidden = cat !== 'all' && c.dataset.cat !== cat)
-  layout()
+  fbarTo()
+  if (filters.scrollWidth > filters.clientWidth) filters.scrollTo({ left: b.offsetLeft - (filters.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' })
+  const cat = b.dataset.cat, cards = [...grid.children], fits = c => cat === 'all' || c.dataset.cat === cat
+  cards.filter(fits).slice(0, 12).forEach(c => { const i = c.querySelector('img'); if (i) i.loading = 'eager' })   // photos ready before they appear
+  // where every card is right now, also when it is still moving from an earlier click
+  const spot = c => { const r = c.getBoundingClientRect(), g = grid.getBoundingClientRect(); return { x: r.left + r.width / 2 - g.left, y: r.top + r.height / 2 - g.top } }
+  const h0 = grid.offsetHeight, was = new Map()
+  cards.forEach(c => { if (!c.hidden) was.set(c, { ...spot(c), w: c.offsetWidth, h: c.offsetHeight, o: fits(c) && !c.classList.contains('leave') ? 1 : +getComputedStyle(c).opacity }) })
+  grid.getAnimations().forEach(a => a.cancel())
+  grid.style.height = h0 + 'px'   // hold the page still while the cards are rearranged
+  cards.forEach(c => {
+    c.getAnimations().forEach(a => { a.onfinish = null; a.cancel() })
+    c.classList.remove('rv')
+    const r = was.get(c)
+    if (fits(c)) { c.classList.remove('leave'); c.style.cssText = ''; if (c.hidden) c.hidden = false }
+    else if (r) { c.classList.add('leave'); c.style.cssText = `width:${r.w}px;left:${r.x - r.w / 2}px;top:${r.y - r.h / 2}px` }
+  })
+  const h1 = Math.max(...cards.filter(fits).map(c => c.offsetTop + c.offsetHeight))
+  grid.classList.add('moving'); clearTimeout(moveT); moveT = setTimeout(() => grid.classList.remove('moving'), 1000)
+  grid.animate({ height: [h0 + 'px', h1 + 'px'] }, { duration: h0 === h1 ? 1 : 800, easing: MOVE })
+  grid.style.height = ''
+  cards.filter(fits).map(c => [c, spot(c)]).forEach(([c, to], i) => {
+    const from = was.get(c), delay = Math.min(i, 11) * 22
+    if (from) c.animate({ transform: [`translate(${from.x - to.x}px, ${from.y - to.y}px)`, 'none'], opacity: [from.o, 1] }, { duration: 800, delay, easing: MOVE, fill: 'backwards' })
+    else c.animate({ opacity: [0, 1], transform: ['scale(.94)', 'none'] }, { duration: 520, delay: 300 + delay, easing: EASE, fill: 'backwards' })
+  })
+  was.forEach((r, c) => {
+    if (fits(c)) return
+    c.animate({ opacity: [r.o, 0], transform: ['none', 'scale(.94)'] }, { duration: 300, easing: 'ease-out', fill: 'forwards' })
+      .onfinish = () => { c.hidden = true; c.classList.remove('leave'); c.style.cssText = ''; c.getAnimations().forEach(a => a.cancel()) }
+  })
 })
 
 /* ─── Index: all projects in one list, sortable, each row opens in place ── */
@@ -1386,13 +1501,22 @@ $('#ixHead').addEventListener('click', e => {
   else if (ixDir > 0) ixDir = -1
   else { ixKey = ''; ixDir = 1 }
   ixRender()
+  ixList.animate({ opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 420, easing: EASE })
 })
 ixList.addEventListener('click', e => {
   const go = e.target.closest('.ix-go')
   if (go) { lastFocus = go; returnView = 'index'; openProject(go.dataset.open); return }
   const r = e.target.closest('.ix-r'); if (!r) return
   const it = r.parentElement, open = !it.classList.contains('open')
-  it.classList.toggle('open', open); r.setAttribute('aria-expanded', open)
+  r.setAttribute('aria-expanded', open)
+  const d = it.querySelector('.ix-d'), shut = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 }
+  d.getAnimations().forEach(a => a.cancel())
+  if (open) it.classList.add('open')
+  const cs = getComputedStyle(d), full = { height: d.offsetHeight + 'px', paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1 }
+  if (!open) it.classList.remove('open')
+  d.style.display = 'grid'; d.style.overflow = 'hidden'
+  const an = d.animate(open ? [shut, full] : [full, shut], { duration: 420, easing: EASE })
+  an.onfinish = an.oncancel = () => { d.style.display = d.style.overflow = '' }
   const im = it.querySelector('img[data-src]')
   if (open && im) { im.src = im.dataset.src; im.removeAttribute('data-src') }   // load the photo only when the row opens
 })
@@ -1401,7 +1525,7 @@ ixList.addEventListener('click', e => {
 // slow crossfade, one real photo per project; object-fit: cover fills the frame, so no bars
 const HERO = [
   { id: 'schoolhall', f: 'Layered Hall/SDH-DSC02085-Pano.jpg' },
-  { id: 'bekasi',     f: 'Bekasi House/BH-DSC00586.jpg' },
+  { id: 'bekasi',     f: 'Bekasi House/BH-DSC00835-Pano.jpg' },
   { id: 'strozzi',    f: 'Strozzi/1P5A4175-HDR-Pano.jpg' },
   { id: 'kg',         f: 'KG/KGC-DSC05717.jpg' }
 ]
@@ -1430,11 +1554,24 @@ $('#heroCap').addEventListener('click', e => { lastFocus = e.currentTarget; clea
 
 /* ─── About photo ── */
 { const f = 'Bekasi House/BH-DSC00652.jpg', i = $('#aboutImg'); i.src = card(f) }
+{ const f = 'Layered Hall/SDH-DSC02202-Pano.jpg', i = $('#svcImg'); i.sizes = '100vw'; i.srcset = srcset(f); i.src = src(f, 1200) }
 
 /* ─── Modal ── */
 const pm = $('#pm')
 let sw = null, cur = -1, lastFocus = null, returnView = 'works'
+/* photos are fetched a moment before they are needed: when the pointer or finger reaches a project */
+const PM_SIZES = '(max-width: 1000px) 100vw, 70vw', warmed = new Map()
+function warm(p, i = 0) {
+  const f = p && p.imgs[i]; if (!f || /\.mp4$/i.test(f) || warmed.has(f)) return
+  const a = new Image(); a.src = src(f, 700); a.decode().catch(() => {}); warmed.set(f, a)   // kept, so it is there at once
+}
+;['pointerover', 'pointerdown', 'focusin'].forEach(ev => document.addEventListener(ev, e => {
+  const c = e.target.closest && e.target.closest('#grid .card, .ix-it'); if (!c) return
+  const p = P.find(p => p.id === c.dataset.id); warm(p)
+  if (!c.dataset.w) { c.dataset.w = 1; c.querySelectorAll('.cg img').forEach((im, k) => { if (k) im.loading = 'eager' }); if (p.imgs[1]) warm(p, 1) }
+}, { passive: true }))
 function openProject(id, push = true, start = 0) {
+  if (push && pmLeaving) return   // still on its way back from the previous project
   const idx = P.findIndex(p => p.id === id); if (idx < 0) return
   const p = P[idx]; cur = idx
   lastFocus = lastFocus || document.activeElement
@@ -1447,29 +1584,59 @@ function openProject(id, push = true, start = 0) {
   $('#pm-credit').textContent = p.credit ? ' ' + p.credit + (LANG === 'zh' ? '。' : '.') : ''
   $('#pm-slides').innerHTML = p.imgs.map((s, i) => /\.mp4$/i.test(s)
     ? `<div class="swiper-slide"><video src="${src(s)}" poster="${src(s.replace(/\.mp4$/i, '-poster.jpg'))}" autoplay muted loop playsinline preload="metadata" aria-label="${p.name}, diagram animation" controlslist="nodownload" disablepictureinpicture></video></div>`
-    : `<div class="swiper-slide"><img src="${src(s, 1200)}" srcset="${srcset(s)}" sizes="(max-width: 1000px) 100vw, 70vw" alt="${p.name}, photo ${i + 1}" ${i ? 'loading="lazy"' : ''}></div>`).join('')
+    : `<div class="swiper-slide" data-n="${i}"><img src="${src(s, 700)}" data-full="${srcset(s)}" alt="${p.name}, photo ${i + 1}" fetchpriority="${i === start ? 'high' : 'low'}"></div>`).join('')
+  $('#pm-slides').querySelectorAll('img').forEach(im => {
+    const ok = () => im.classList.add('ok')
+    if (im.complete) { im.style.transition = 'none'; ok() } else { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }) }
+  })
+  const sharpen = i => [i, i + 1, i - 1].forEach(k => {   // the photo on screen and its neighbours
+    const im = $('#pm-slides').querySelector(`[data-n="${(k + p.imgs.length) % p.imgs.length}"] img[data-full]`); if (!im) return
+    const full = im.dataset.full; im.removeAttribute('data-full')
+    const up = () => { im.sizes = PM_SIZES; im.srcset = full }   // the light photo stays up until the sharp one is ready
+    if (im.complete) up(); else im.addEventListener('load', up, { once: true })
+  })
   const many = p.imgs.length > 1
   $('#pm-prev').hidden = $('#pm-next').hidden = !many
+  if (push) {
+    if (pm.classList.contains('open') && !pmOut) history.replaceState(null, '', '#project-' + p.id)
+    else { history.pushState(null, '', '#project-' + p.id); pmPushed = true }
+  }
+  if (pmOut) { pmOut.onfinish = null; pmOut.cancel(); pmOut = null }
   pm.classList.add('open')
+  ;[...document.querySelectorAll('.pm-info > *')].forEach((el, i) => el.classList.contains('pm-bar') || el.animate({ opacity: [0, 1], transform: ['translateY(14px)', 'none'] }, { duration: 520, delay: 60 + i * 45, easing: EASE, fill: 'backwards' }))
+  $('.pm-swiper').animate({ opacity: [0, 1] }, { duration: 220, easing: 'ease-out' })
   document.body.style.overflow = 'hidden'
-  if (push) history.replaceState(null, '', '#project-' + p.id)
   if (sw) { sw.destroy(true, true); sw = null }
   sw = new Swiper('.pm-swiper', {
     loop: many, speed: 500, keyboard: { enabled: true }, initialSlide: start,
     navigation: many ? { prevEl: '#pm-prev', nextEl: '#pm-next' } : false,
     autoHeight: stacked,   // phones/tablets: the gallery takes each photo's own height
-    on: { init: s => count(s.realIndex, p.imgs.length), slideChange: s => count(s.realIndex, p.imgs.length) }
+    on: { init: s => { count(s.realIndex, p.imgs.length); sharpen(s.realIndex) }, slideChange: s => { count(s.realIndex, p.imgs.length); sharpen(s.realIndex) } }
   })
   if (stacked) $('#pm-slides').querySelectorAll('img').forEach(i => i.addEventListener('load', () => sw && sw.updateAutoHeight(0)))
+  const at = WORKS.indexOf(p); setTimeout(() => [1, -1].forEach(d => warm(WORKS[(at + d + WORKS.length) % WORKS.length])), 600)
   pm.scrollTop = 0
   $('#pm-x').focus()
 }
 function count(i, n) { $('#pm-count').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0') }
+let pmOut = null, pmBusy = false, pmPushed = false, pmLeaving = false
+/* Close and Escape do the same as the browser's Back button */
 function closeProject() {
+  if (pmOut || pmLeaving) return
+  if (pmPushed) {
+    pmLeaving = true; history.back()
+    setTimeout(() => { if (pmLeaving) { history.replaceState(null, '', '#' + returnView); fadeProject() } }, 700)   // the browser did not answer: close anyway
+    return
+  }
+  history.replaceState(null, '', '#' + returnView)   // opened from a direct link: stay on the site
+  fadeProject()
+}
+function fadeProject() {
+  pmPushed = pmLeaving = false
   typeof heroRun === 'function' && heroRun()
-  pm.classList.remove('open')
+  pmOut = pm.animate({ opacity: [1, 0] }, { duration: 260, easing: 'ease-out', fill: 'forwards' })
+  pmOut.onfinish = () => { pm.classList.remove('open'); pmOut.onfinish = null; pmOut.cancel(); pmOut = null }
   document.body.style.overflow = ''
-  history.replaceState(null, '', '#' + returnView)   // back to the tab the project was opened from
   returnView = 'works'
   if (lastFocus) { lastFocus.focus({ preventScroll: true }); lastFocus = null }
 }
@@ -1481,9 +1648,18 @@ grid.addEventListener('click', e => {
   openProject(c.dataset.id, true, start)
 })
 $('#pm-x').addEventListener('click', closeProject)
+/* next / previous project: the current one fades out first */
+async function swapProject(step) {
+  if (pmBusy || pmOut) return; pmBusy = true
+  const o = { duration: 180, easing: 'ease-out', fill: 'forwards' }
+  const outs = [...document.querySelectorAll('.pm-info > *:not(.pm-bar), .pm-swiper')].map(el => el.animate({ opacity: [1, 0] }, o))
+  await Promise.all(outs.map(a => a.finished)).catch(() => {})
+  outs.forEach(a => a.cancel()); pmBusy = false
+  if (!pmOut && pm.classList.contains('open')) openProject(WORKS[(wIdx() + step + WORKS.length) % WORKS.length].id)
+}
 const wIdx = () => WORKS.findIndex(p => p.id === P[cur].id)
-$('#pm-nextp').addEventListener('click', () => openProject(WORKS[(wIdx() + 1) % WORKS.length].id))
-$('#pm-prevp').addEventListener('click', () => openProject(WORKS[(wIdx() - 1 + WORKS.length) % WORKS.length].id))
+$('#pm-nextp').addEventListener('click', () => swapProject(1))
+$('#pm-prevp').addEventListener('click', () => swapProject(-1))
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pm.classList.contains('open')) closeProject() })
 
 /* ─── nav over the hero: transparent until the photo scrolls away ── */
@@ -1499,10 +1675,10 @@ addEventListener('scroll', navOver, { passive: true }); addEventListener('resize
 addEventListener('hashchange', () => setTimeout(navOver, 0)); $('#hamburger').addEventListener('click', () => setTimeout(navOver, 0)); navOver()
 
 /* ─── calm reveal: each block fades up once as it enters the screen ── */
-const RV = '.sec-head, .card, .pg-h, .intro > *, .about > *, .name-list, .dv, .fd, .sv, .proc, .ix-r, .contact-grid, .cta-row, .job, .cr-gen, .eco-strip'
+const RV = '.sec-head, .svc-ph, .how-h, .hw li, .sbu-w, .card, .pg-h, .intro > *, .about > *, .name-list, .dv, .fd, .sv, .ix-r, .contact-grid, .cta-row, .job, .cr-gen'
 const rvIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target) } }), { rootMargin: '0px 0px -6% 0px' })
 document.querySelectorAll(RV).forEach(el => { if (el.closest('#pm')) return; el.classList.add('rv'); rvIO.observe(el) })
-document.querySelectorAll('#grid .card').forEach((c, i) => c.style.setProperty('--rd', (i % 3) * .08 + 's'))
+document.querySelectorAll('#grid .card').forEach((c, i) => c.style.setProperty('--rd', (i % 4) * .06 + 's'))
 document.querySelectorAll('.ix-r').forEach((r, i) => r.style.setProperty('--rd', Math.min(i, 8) * .03 + 's'))
 
 if (location.hash.startsWith('#project-')) openProject(location.hash.slice(9), false)
@@ -1608,7 +1784,7 @@ $('#yr').textContent = new Date().getFullYear()
 }
 
 /* copyright deterrent: no right-click save / drag on photos */
-document.addEventListener('contextmenu', e => { if (e.target.closest('.card-img, .pm-gal, .about-img, .hero, .ix-th')) e.preventDefault() })
+document.addEventListener('contextmenu', e => { if (e.target.closest('.card-img, .svc-ph, .pm-gal, .about-img, .hero, .ix-th')) e.preventDefault() })
 document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault() })
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') e.preventDefault() })   // no "Save page"
 
