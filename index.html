@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BAE Group | Bangun Asa Ekosistem, Bangun Asa Eksplorasi &amp; ANDRETECTURE</title>
   <meta name="description" content="BAE Group, PT. Bangun Asa Ekosistem and PT. Bangun Asa Eksplorasi, is a Design and Build group in Indonesia, with ANDRETECTURE as its design studio and BAE Construction as its contractor. Architecture, interior design, master planning and construction.">
@@ -12,6 +13,10 @@
   <meta name="author" content="PT. Bangun Asa Ekosistem">
   <meta name="copyright" content="&copy; PT. Bangun Asa Ekosistem. All rights reserved.">
   <link rel="canonical" href="https://bangunasaecos.com/">
+  <link rel="alternate" hreflang="en" href="https://bangunasaecos.com/">
+  <link rel="alternate" hreflang="id" href="https://bangunasaecos.com/id/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://bangunasaecos.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://bangunasaecos.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bangunasaecos.com/">
   <meta property="og:title" content="BAE Group | Bangun Asa Ekosistem, Bangun Asa Eksplorasi &amp; ANDRETECTURE">
@@ -23,15 +28,15 @@
   <meta name="twitter:title" content="BAE Group | Bangun Asa Ekosistem, Bangun Asa Eksplorasi &amp; ANDRETECTURE">
   <meta name="twitter:description" content="BAE Group: PT. Bangun Asa Ekosistem, PT. Bangun Asa Eksplorasi and ANDRETECTURE. Design and Build in Indonesia.">
   <meta name="twitter:image" content="https://bangunasaecos.com/Image%20Project/_web/Strozzi/1P5A4175-HDR-Pano.jpg">
-  <link rel="icon" type="image/png" sizes="any" href="ekosistem-icon.png">
-  <link rel="apple-touch-icon" href="ekosistem-icon.png">
-  <link rel="preload" as="image" fetchpriority="high" imagesizes="(max-aspect-ratio: 16/9) 178vh, 100vw" imagesrcset="Image%20Project/_web/_hero/1200/Layered%20Hall/SDH-DSC02085-Pano.webp?v=wm28 1200w, Image%20Project/_web/_hero/1920/Layered%20Hall/SDH-DSC02085-Pano.webp?v=wm28 1920w">
-  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" sizes="any" href="/ekosistem-icon.png">
+  <link rel="apple-touch-icon" href="/ekosistem-icon.png">
+  <link rel="preload" as="image" fetchpriority="high" imagesizes="(max-aspect-ratio: 16/9) 178vh, 100vw" imagesrcset="/Image%20Project/_web/_hero/1200/Layered%20Hall/SDH-DSC02085-Pano.webp?v=wm28 1200w, /Image%20Project/_web/_hero/1920/Layered%20Hall/SDH-DSC02085-Pano.webp?v=wm28 1920w">
+  <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css" media="print" onload="this.media='all'">
-  <script>(function(){var l="en";try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="id"||q==="zh")localStorage.setItem("bae-lang",q);l=q||localStorage.getItem("bae-lang")||"en"}catch(e){}if(l!=="id"&&l!=="zh")l="en";window.BAE_LANG=l;var h=document.documentElement;h.lang=l==="zh"?"zh-Hans":l;if(l!=="en")h.classList.add("i18n-wait")})()</script>
+  <script>(function(){var m=location.pathname.match(/^\/(id|zh)(\/|$)/),l=m?m[1]:"en",q=new URLSearchParams(location.search).get("lang"),s;try{if(/^(en|id|zh)$/.test(q))localStorage.setItem("bae-lang",q);s=q||localStorage.getItem("bae-lang")}catch(e){}if(!m&&(q||location.pathname==="/")&&(s==="id"||s==="zh")){document.documentElement.style.visibility="hidden";return location.replace("/"+s+location.pathname+location.hash)}window.BAE_LANG=l;document.documentElement.lang=l==="zh"?"zh-Hans":l})()</script>
   <style>
-    @font-face { font-family: 'Inter Tight'; src: url(fonts/inter-tight.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: 'Inter Tight'; src: url(/fonts/inter-tight.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
     :root {
       --bg: #FFFFFF;
       --bg-2: #F4F4F2;
@@ -668,7 +673,7 @@
 <nav id="nav">
   <div class="wrap">
     <a href="#works" class="nav-logo" aria-label="BAE home">
-      <img src="ekosistem-logo.png" alt="BAE Group logo, PT. Bangun Asa Ekosistem" width="26" height="34">
+      <img src="/ekosistem-logo.png" alt="BAE Group logo, PT. Bangun Asa Ekosistem" width="26" height="34">
       <span>BAE<small>PT. Bangun Asa Ekosistem</small></span>
     </a>
     <ul class="nav-menu" id="navMenu">
@@ -692,7 +697,7 @@
 <!-- WORKS (home) -->
 <section id="works" class="view sec">
   <div class="hero">
-    <div id="heroImgs"><img class="on" alt="Layered Hall, project by BAE" fetchpriority="high" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" srcset="Image%20Project/_web/_hero/1200/Layered%20Hall/SDH-DSC02085-Pano.webp?v=wm28 1200w, Image%20Project/_web/_hero/1920/Layered%20Hall/SDH-DSC02085-Pano.webp?v=wm28 1920w" src="Image%20Project/_web/_hero/1200/Layered%20Hall/SDH-DSC02085-Pano.webp?v=wm28"></div>
+    <div id="heroImgs"><img class="on" alt="Layered Hall, project by BAE" fetchpriority="high" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" srcset="/Image%20Project/_web/_hero/1200/Layered%20Hall/SDH-DSC02085-Pano.webp?v=wm28 1200w, /Image%20Project/_web/_hero/1920/Layered%20Hall/SDH-DSC02085-Pano.webp?v=wm28 1920w" src="/Image%20Project/_web/_hero/1200/Layered%20Hall/SDH-DSC02085-Pano.webp?v=wm28"></div>
     <div class="wrap hero-in">
       <div>
         <p class="label" data-i18n="hero.label">Architecture &middot; Interior &middot; Planning &middot; Construction &middot; Indonesia</p>
@@ -754,7 +759,7 @@
       <div class="lead">
         <p data-i18n="about.p1">BAE brings designers and builders to the same table. We draw it, then we build it, so what is decided on paper is carried through on site.</p>
         <p data-i18n="about.p2">Our name carries what we stand for.</p>
-        <div class="cp-row"><a class="btn btn-line" href="BAE-Company-Profile-2026.pdf" target="_blank" rel="noopener" data-i18n="about.cp">Company profile (PDF) <svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><span class="cp-note" data-i18n="about.cpn">PT. Bangun Asa Ekosistem &middot; 2026 &middot; 24 pages</span></div>
+        <div class="cp-row"><a class="btn btn-line" href="/BAE-Company-Profile-2026.pdf" target="_blank" rel="noopener" data-i18n="about.cp">Company profile (PDF) <svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><span class="cp-note" data-i18n="about.cpn">PT. Bangun Asa Ekosistem &middot; 2026 &middot; 24 pages</span></div>
       </div>
       <div class="name-list">
         <div class="nl"><div class="nl-w">Bangun<small data-i18n="nl.bangun.w">to build</small></div><p data-i18n="nl.bangun">Our commitment to actively shaping and building every project with purpose and care.</p></div>
@@ -770,13 +775,13 @@
       <p class="eco-co" data-i18n="eco.co">BAE Group brings together two companies, <b>PT. Bangun Asa Ekosistem</b> and <b>PT. Bangun Asa Eksplorasi</b>. Both work through the same studios, ANDRETECTURE and BAE Construction, under one standard, and each project is contracted through the company that best suits it.</p>
       <div class="eco-grid">
         <article class="dv">
-          <div class="dv-top"><img class="dv-logo" src="andretecture-logo.png" alt="ANDRETECTURE logo"><div><div class="dv-name">ANDRETECTURE</div><div class="dv-kind" data-i18n="dv1.kind">Design studio</div></div></div>
+          <div class="dv-top"><img class="dv-logo" src="/andretecture-logo.png" alt="ANDRETECTURE logo"><div><div class="dv-name">ANDRETECTURE</div><div class="dv-kind" data-i18n="dv1.kind">Design studio</div></div></div>
           <p class="dv-line" data-i18n="dv1.line">Architecture that belongs to the people who inhabit it.</p>
           <div class="dv-tag" data-i18n="dv1.tag">Architecture &middot; Interior &middot; Master Planning</div>
           <div class="dv-meta"><span data-i18n="indonesia">Indonesia</span><a href="https://instagram.com/andretecture" target="_blank" rel="noopener">@andretecture</a></div>
         </article>
         <article class="dv">
-          <div class="dv-top"><span class="es-box"><img class="es-wide" src="bae-construction-logo.png" alt="BAE Construction logo"></span><div><div class="dv-name">BAE CONSTRUCTION</div><div class="dv-kind" data-i18n="dv2.kind">Building contractor</div></div></div>
+          <div class="dv-top"><span class="es-box"><img class="es-wide" src="/bae-construction-logo.png" alt="BAE Construction logo"></span><div><div class="dv-name">BAE CONSTRUCTION</div><div class="dv-kind" data-i18n="dv2.kind">Building contractor</div></div></div>
           <p class="dv-line" data-i18n="dv2.line">Building with care, from the ground up.</p>
           <div class="dv-tag" data-i18n="construction">Construction</div>
           <div class="dv-meta"><span data-i18n="indonesia">Indonesia</span><a href="https://instagram.com/baeconstruction___" target="_blank" rel="noopener">@baeconstruction___</a></div>
@@ -897,7 +902,7 @@
 <footer>
   <div class="wrap ft-top">
     <div class="ft-brand">
-      <img src="ekosistem-logo.png" alt="BAE Group logo, PT. Bangun Asa Ekosistem" width="26" height="34">
+      <img src="/ekosistem-logo.png" alt="BAE Group logo, PT. Bangun Asa Ekosistem" width="26" height="34">
       <p class="ft-co">PT. Bangun Asa Ekosistem</p>
       <p class="ft-grp" data-i18n="ft.grp">Part of BAE Group, with PT. Bangun Asa Eksplorasi.</p>
       <p class="ft-tag" data-i18n="ft.tag">Architecture, interior, planning and construction. Connected from the first sketch to the final handover.</p>
@@ -1170,7 +1175,6 @@ try {
     document.querySelectorAll('[data-i18n]').forEach(el => { const t = I18N[el.dataset.i18n]; if (t && t[LANG]) el.innerHTML = t[LANG] })
     document.querySelectorAll('a[href*="wa.me"]').forEach(a => { a.href = 'https://wa.me/6287880345945?text=' + encodeURIComponent(MSG.wa) })
     document.querySelectorAll('[data-email]').forEach(a => { a.href = 'mailto:bangunasa@bangunasaecos.com?subject=' + encodeURIComponent(MSG.su) + '&body=' + encodeURIComponent(MSG.body) })
-    if (LANG === 'zh') document.title = 'BAE 集团 | Bangun Asa Ekosistem、Bangun Asa Eksplorasi 与 ANDRETECTURE'
   }
 } finally { document.documentElement.classList.remove('i18n-wait') }
 document.querySelectorAll('[data-lang]').forEach(b => {
@@ -1178,7 +1182,8 @@ document.querySelectorAll('[data-lang]').forEach(b => {
   b.classList.toggle('on', on); b.setAttribute('aria-pressed', on)
   b.addEventListener('click', () => {
     if (on) return
-    const u = new URL(location.href); u.searchParams.set('lang', b.dataset.lang); location.href = u.href
+    try { localStorage.setItem('bae-lang', b.dataset.lang) } catch (e) {}
+    location.href = (b.dataset.lang === 'en' ? '' : '/' + b.dataset.lang) + location.pathname.replace(/^\/(id|zh)(?=\/)/, '') + location.hash
   })
 })
 /* the choice is remembered, so the address can stay clean */
@@ -1188,7 +1193,7 @@ try { if (localStorage.getItem('bae-lang') === LANG && location.search.includes(
 <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
 <script>
 /* ─── Project data (same as the live site) ───────────────────────── */
-const DIR = 'Image Project/_web/'
+const DIR = '/Image Project/_web/'
 const P = [
   { id:'strozzi', name:'Strozzi', cat:'Residential', state:'done', status:'Completed', role:'Design', year:'2025',
     desc:'A home with a warm and inviting atmosphere, one that allows its residents to enjoy life, discover comfort, and even create their own. The spaces are wrapped with functional cabinetry, while a thoughtful palette reinforces a deep sense of warmth. Subtle shifts in volume shape intimate corners and generous moments, crafting a distinct spatial experience in every part of the house.',
@@ -1323,21 +1328,25 @@ const srcset = p => src(p, 700) + ' 700w, ' + src(p, 1200) + ' 1200w, ' + src(p)
 const $ = s => document.querySelector(s)
 const stacked = matchMedia('(max-width: 1000px)').matches   // project view as one scrolling column
 
+/* every project has its own address: /projects/<name>/ */
+const slug = p => p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const HOME_T = {"en": "BAE Group | Bangun Asa Ekosistem, Bangun Asa Eksplorasi & ANDRETECTURE", "id": "BAE Group | Arsitek, Interior & Kontraktor Design and Build - Bangun Asa Ekosistem", "zh": "BAE 集团 | Bangun Asa Ekosistem、Bangun Asa Eksplorasi 与 ANDRETECTURE"}[LANG], ROOT = LANG === 'en' ? '/' : '/' + LANG + '/'
+const here = () => { const m = location.pathname.match(/^(?:\/(?:id|zh))?\/projects\/([^/]+)/), p = m && P.find(p => slug(p) === m[1]); return p ? 'project-' + p.id : location.hash.slice(1) }
 /* ─── Tabs: the hash picks the page (#works, #about, #services, #contact) ── */
 const VIEWS = ['works','index','about','services','careers','contact']
 const EASE = 'cubic-bezier(.2,.7,.2,1)', MOVE = 'cubic-bezier(.65,0,.15,1)'
 let viewRun = 0
 history.scrollRestoration = 'manual'
 function show() {
-  const h = location.hash.slice(1)
+  const h = here()
   const v = VIEWS.includes(h) ? h : 'works'
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === v))
   document.querySelectorAll('.nav-menu a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + v))
   document.body.classList.toggle('dark', v === 'contact')
   if (!h.startsWith('project-')) scrollTo({ top: 0, behavior: 'instant' })
 }
-addEventListener('hashchange', () => {
-  const h = location.hash.slice(1)
+addEventListener('popstate', () => {
+  const h = here()
   if (h.startsWith('project-')) { openProject(h.slice(8), false); pmPushed = true; return }   // forward button
   if (pm.classList.contains('open') && !pmOut) {   // back button: the project fades away, the page under it stays put
     fadeProject()
@@ -1563,7 +1572,7 @@ hero(0); heroRun()
   const ready = () => { heroLoad(heroImgs[1], HERO[1]); if (heroI === 0) { hero(0); heroRun() } }
   if (first.complete) ready(); else first.addEventListener('load', ready, { once: true }) }
 document.addEventListener('visibilitychange', heroRun)
-addEventListener('hashchange', heroRun)
+addEventListener('popstate', heroRun)
 $('#heroCap').addEventListener('click', e => { lastFocus = e.currentTarget; clearInterval(heroT); openProject(HERO[heroI].id) })
 
 /* ─── About photo ── */
@@ -1613,11 +1622,11 @@ function openProject(id, push = true, start = 0) {
   const many = p.imgs.length > 1
   $('#pm-prev').hidden = $('#pm-next').hidden = !many
   if (push) {
-    if (pm.classList.contains('open') && !pmOut) history.replaceState(null, '', '#project-' + p.id)
-    else { history.pushState(null, '', '#project-' + p.id); pmPushed = true }
+    if (pm.classList.contains('open') && !pmOut) history.replaceState(null, '', ROOT + 'projects/' + slug(p) + '/')
+    else { history.pushState(null, '', ROOT + 'projects/' + slug(p) + '/'); pmPushed = true }
   }
   if (pmOut) { pmOut.onfinish = null; pmOut.cancel(); pmOut = null }
-  pm.classList.add('open')
+  pm.classList.add('open'); document.title = p.name + ' | BAE Group'
   ;[...document.querySelectorAll('.pm-info > *')].forEach((el, i) => el.classList.contains('pm-bar') || el.animate({ opacity: [0, 1], transform: ['translateY(14px)', 'none'] }, { duration: 520, delay: 60 + i * 45, easing: EASE, fill: 'backwards' }))
   $('.pm-swiper').animate({ opacity: [0, 1] }, { duration: 220, easing: 'ease-out' })
   document.body.style.overflow = 'hidden'
@@ -1647,6 +1656,7 @@ function closeProject() {
   fadeProject()
 }
 function fadeProject() {
+  document.title = HOME_T
   pmPushed = pmLeaving = false
   typeof heroRun === 'function' && heroRun()
   pmOut = pm.animate({ opacity: [1, 0] }, { duration: 260, easing: 'ease-out', fill: 'forwards' })
@@ -1687,7 +1697,7 @@ const navOver = () => {
   document.body.classList.toggle('over', a < .55)
 }
 addEventListener('scroll', navOver, { passive: true }); addEventListener('resize', navOver)
-addEventListener('hashchange', () => setTimeout(navOver, 0)); $('#hamburger').addEventListener('click', () => setTimeout(navOver, 0)); navOver()
+addEventListener('popstate', () => setTimeout(navOver, 0)); $('#hamburger').addEventListener('click', () => setTimeout(navOver, 0)); navOver()
 
 /* ─── calm reveal: each block fades up once as it enters the screen ── */
 const RV = '.sec-head, .svc-ph, .how-h, .hw li, .sbu-w, .card, .pg-h, .intro > *, .about > *, .name-list, .dv, .fd, .sv, .ix-r, .contact-grid, .cta-row, .job, .cr-gen'
@@ -1696,7 +1706,7 @@ document.querySelectorAll(RV).forEach(el => { if (el.closest('#pm')) return; el.
 document.querySelectorAll('#grid .card').forEach((c, i) => c.style.setProperty('--rd', (i % 4) * .06 + 's'))
 document.querySelectorAll('.ix-r').forEach((r, i) => r.style.setProperty('--rd', Math.min(i, 8) * .03 + 's'))
 
-if (location.hash.startsWith('#project-')) openProject(location.hash.slice(9), false)
+if (here().startsWith('project-')) openProject(here().slice(8), false)
 
 /* ─── Careers: open positions. No closing date is shown; take a position out of JOBS to close it ── */
 const JOBS = [
@@ -1745,8 +1755,8 @@ const gmailTo = (su, body) => 'https://mail.google.com/mail/?view=cm&fs=1&to=ban
           <a href="https://wa.me/?text=${encodeURIComponent(CR.wa(j.en.t, shareUrl(j)))}" target="_blank" rel="noopener">WhatsApp</a>
           <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl(j))}" target="_blank" rel="noopener">LinkedIn</a>
           <button type="button" data-copy="${shareUrl(j)}">${CR.copy}</button>
-          ${PHONE ? `<a href="careers/${j.slug}/instagram.jpg" data-img download="BAE - ${j.en.t}.jpg">${CR.igm}</a>`
-            : `<a href="careers/${j.slug}/instagram.jpg" download="BAE - ${j.en.t}.jpg">${CR.ig}<small>${CR.igs}</small></a>`}
+          ${PHONE ? `<a href="/careers/${j.slug}/instagram.jpg" data-img download="BAE - ${j.en.t}.jpg">${CR.igm}</a>`
+            : `<a href="/careers/${j.slug}/instagram.jpg" download="BAE - ${j.en.t}.jpg">${CR.ig}<small>${CR.igs}</small></a>`}
           </div>
         </div>
       </div>
