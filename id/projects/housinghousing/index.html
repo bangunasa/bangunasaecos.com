@@ -570,6 +570,11 @@
       .hero-ct { justify-content: flex-start; }
     }
 
+    /* privacy note */
+    .ft-pv { color: inherit; font: inherit; padding: 0; cursor: pointer; transition: color .2s; } .ft-pv:hover { color: #fff; }
+    #pv { margin: auto; width: min(560px, calc(100vw - 40px)); max-height: calc(100svh - 40px); overflow-y: auto; border: 0; padding: clamp(24px, 4vw, 40px); background: #fff; color: var(--ink-2); line-height: 1.6; }
+    #pv::backdrop { background: rgba(17,17,17,.6); }
+    #pv h2 { color: var(--ink); font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: 14px; } #pv p { margin-bottom: 12px; overflow-wrap: anywhere; } #pv a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; } #pv .btn { margin-top: 10px; }
     /* polish: aligned service columns, contact page without repeated footer, calmer project viewer */
     ::selection { background: var(--blue); color: #fff; }
     html { -webkit-tap-highlight-color: transparent; }
@@ -666,6 +671,17 @@
     .pm-swiper .swiper-slide img:not(.ok) { background-size: 64px 64px; }
     @media (max-width: 1000px) { .pm-swiper .swiper-slide img { height: auto; } .pm-swiper .swiper-slide img:not(.ok) { height: 66vw; } }
   </style>
+  <!-- Google Analytics: runs only on the live address, after the page has loaded; no advertising features -->
+  <script>
+  if (location.hostname === 'bangunasaecos.com') {
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments) }
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' })
+    /* Europe: no analytics cookies */
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] })
+    gtag('js', new Date()); gtag('config', 'G-GRCY5Y2ME1', { allow_google_signals: false, allow_ad_personalization_signals: false })
+    addEventListener('load', function () { setTimeout(function () { var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-GRCY5Y2ME1'; document.head.appendChild(g) }, 800) })
+  }
+  </script>
 </head>
 <body>
 
@@ -917,11 +933,22 @@
       <div class="ft-links">
         <a href="https://instagram.com/baeconstruction___" target="_blank" rel="noopener">Instagram @baeconstruction___</a>
         <a href="https://instagram.com/andretecture" target="_blank" rel="noopener">Instagram @andretecture</a>
+        <button type="button" class="ft-pv" id="pvOpen" data-i18n="pv.link">Privasi</button>
       </div>
     </div>
     <div class="wrap"><p class="ft-legal" data-i18n="ft.legal">Seluruh foto, gambar, dan desain di situs web ini merupakan kekayaan intelektual PT. Bangun Asa Ekosistem dan dilindungi hak cipta. Dilarang memperbanyak, menyebarluaskan, atau menggunakannya untuk tujuan apa pun tanpa izin tertulis.</p></div>
   </div>
 </footer>
+
+<dialog id="pv" aria-labelledby="pvH">
+  <h2 id="pvH" data-i18n="pv.h">Privasi</h2>
+  <p data-i18n="pv.1">Kami menggunakan Google Analytics untuk memahami bagaimana website ini digunakan: berapa banyak pengunjung, halaman apa yang dibuka, perkiraan lokasi, dan jenis perangkat yang dipakai.</p>
+  <p data-i18n="pv.2">Google Analytics dapat menyimpan cookie di browser Anda dan memproses informasi ini atas nama kami. Kami tidak menggunakannya untuk iklan, dan kami tidak dapat melihat nama maupun kontak Anda.</p>
+  <p data-i18n="pv.3">Anda dapat memblokir atau menghapus cookie kapan saja melalui pengaturan browser. Website tetap berfungsi seperti biasa.</p>
+  <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" data-i18n="pv.4">Bagaimana Google menggunakan informasi ini</a></p>
+  <p><span data-i18n="pv.5">Pertanyaan:</span> bangunasa@bangunasaecos.com</p>
+  <button type="button" class="btn btn-dark" id="pvX" data-i18n="pm.close">Tutup</button>
+</dialog>
 
 <!-- PROJECT MODAL -->
 <div id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-name">
@@ -1064,6 +1091,13 @@ const I18N = {
   'ct.send': { id: 'Kirim email', zh: '发送邮件' },
   'ft.tag': { id: 'Arsitektur, interior, perencanaan, dan konstruksi. Terhubung dari sketsa pertama sampai serah terima.', zh: '建筑、室内、规划与施工。从第一张草图到最终交付，环环相扣。' },
   'ft.dir': { id: 'Petunjuk arah', zh: '获取路线' },
+  'pv.link': { id: 'Privasi', zh: '隐私' },
+  'pv.h': { id: 'Privasi', zh: '隐私说明' },
+  'pv.1': { id: 'Kami menggunakan Google Analytics untuk memahami bagaimana website ini digunakan: berapa banyak pengunjung, halaman apa yang dibuka, perkiraan lokasi, dan jenis perangkat yang dipakai.', zh: '我们使用 Google Analytics 了解本网站的使用情况：访问人数、浏览的页面、大致所在地区以及所用设备类型。' },
+  'pv.2': { id: 'Google Analytics dapat menyimpan cookie di browser Anda dan memproses informasi ini atas nama kami. Kami tidak menggunakannya untuk iklan, dan kami tidak dapat melihat nama maupun kontak Anda.', zh: 'Google Analytics 可能会在您的浏览器中存储 Cookie，并代表我们处理这些信息。我们不会将其用于广告，也无法看到您的姓名或联系方式。' },
+  'pv.3': { id: 'Anda dapat memblokir atau menghapus cookie kapan saja melalui pengaturan browser. Website tetap berfungsi seperti biasa.', zh: '您可以随时在浏览器设置中阻止或删除 Cookie，网站仍可正常使用。' },
+  'pv.4': { id: 'Bagaimana Google menggunakan informasi ini', zh: 'Google 如何使用这些信息' },
+  'pv.5': { id: 'Pertanyaan:', zh: '如有疑问：' },
   'ft.contact': { id: 'Kontak', zh: '联系方式' },
   'ft.studios': { id: 'Studio', zh: '工作室' },
   'eco.co': { id: 'BAE Group menaungi dua perusahaan, <b>PT. Bangun Asa Ekosistem</b> dan <b>PT. Bangun Asa Eksplorasi</b>. Keduanya bekerja melalui studio yang sama, ANDRETECTURE dan BAE Construction, dengan satu standar, dan setiap proyek dikontrakkan melalui perusahaan yang paling sesuai.', zh: 'BAE 集团旗下有两家公司：<b>PT. Bangun Asa Ekosistem</b> 与 <b>PT. Bangun Asa Eksplorasi</b>。两家公司通过同样的工作室 ANDRETECTURE 与 BAE Construction、以统一的标准运作，每个项目均由最合适的公司签约承接。' },
@@ -1621,12 +1655,13 @@ function openProject(id, push = true, start = 0) {
   })
   const many = p.imgs.length > 1
   $('#pm-prev').hidden = $('#pm-next').hidden = !many
+  document.title = p.name + ' | BAE Group'
   if (push) {
     if (pm.classList.contains('open') && !pmOut) history.replaceState(null, '', ROOT + 'projects/' + slug(p) + '/')
     else { history.pushState(null, '', ROOT + 'projects/' + slug(p) + '/'); pmPushed = true }
   }
   if (pmOut) { pmOut.onfinish = null; pmOut.cancel(); pmOut = null }
-  pm.classList.add('open'); document.title = p.name + ' | BAE Group'
+  pm.classList.add('open')
   ;[...document.querySelectorAll('.pm-info > *')].forEach((el, i) => el.classList.contains('pm-bar') || el.animate({ opacity: [0, 1], transform: ['translateY(14px)', 'none'] }, { duration: 520, delay: 60 + i * 45, easing: EASE, fill: 'backwards' }))
   $('.pm-swiper').animate({ opacity: [0, 1] }, { duration: 220, easing: 'ease-out' })
   document.body.style.overflow = 'hidden'
@@ -1682,6 +1717,8 @@ async function swapProject(step) {
   outs.forEach(a => a.cancel()); pmBusy = false
   if (!pmOut && pm.classList.contains('open')) openProject(WORKS[(wIdx() + step + WORKS.length) % WORKS.length].id)
 }
+$('#pvOpen').addEventListener('click', () => $('#pv').showModal()); $('#pvX').addEventListener('click', () => $('#pv').close())
+$('#pv').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close() })
 const wIdx = () => WORKS.findIndex(p => p.id === P[cur].id)
 $('#pm-nextp').addEventListener('click', () => swapProject(1))
 $('#pm-prevp').addEventListener('click', () => swapProject(-1))
